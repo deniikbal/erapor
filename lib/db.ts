@@ -1,4 +1,4 @@
-import { neon } from '@neondatabase/serverless';
+import { neon } from '@/lib/sql';
 
 export type User = {
   id: string;
@@ -200,15 +200,6 @@ export function getDbClient() {
     throw new Error('DATABASE_URL must be set in environment variables');
   }
 
-  // Configure Neon with longer timeout and fetch options
-  return neon(process.env.DATABASE_URL, {
-    fetchOptions: {
-      // Increase timeout to 30 seconds (default is 15s)
-      cache: 'no-store',
-      // Add headers for better connection handling
-    },
-    // Enable connection pooling for better performance
-    fullResults: false,
-    arrayMode: false,
-  });
+  // PostgreSQL lokal memakai pool pg; wrapper mempertahankan gaya query Neon.
+  return neon(process.env.DATABASE_URL);
 }

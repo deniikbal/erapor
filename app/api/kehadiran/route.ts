@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { neon } from '@/lib/sql';
 import type { Kehadiran } from '@/lib/db';
 import { retryQuery } from '@/lib/dbRetryHelper';
 

@@ -2,7 +2,7 @@
 // Navigate to: http://localhost:3000/api/debug/check-enrollment?peserta_didik_id=XXX
 
 import { NextRequest, NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
+import { neon } from '@/lib/sql';
 
 const sql = neon(process.env.DATABASE_URL!);
 
