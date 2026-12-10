@@ -260,9 +260,9 @@ export default function AdminPelengkapRaportPage() {
 
     if (loading) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Pelengkap Raport</h1>
+                    <h1 className="text-base font-semibold">Pelengkap Raport</h1>
                     <p className="text-muted-foreground">Generate PDF identitas siswa (Semua Kelas Reguler)</p>
                 </div>
                 <Card>
@@ -279,9 +279,9 @@ export default function AdminPelengkapRaportPage() {
 
     if (error) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Pelengkap Raport</h1>
+                    <h1 className="text-base font-semibold">Pelengkap Raport</h1>
                     <p className="text-muted-foreground">Generate PDF identitas siswa</p>
                 </div>
                 <Alert variant="destructive">
@@ -292,25 +292,25 @@ export default function AdminPelengkapRaportPage() {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3">
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                    <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+                    <div className="h-6 w-1 bg-primary rounded-full" />
+                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
                         Cetak Pelengkap Raport
                     </h1>
                 </div>
-                <p className="text-slate-500 text-[11px] ml-3 italic">
+                <p className="text-muted-foreground text-[11px] ml-3 italic">
                     Generate PDF identitas siswa - Semua Kelas Reguler ({filteredSiswa.length} dari {siswaList.length} siswa)
                 </p>
             </div>
 
             {/* Class Filter Card */}
-            <Card className="rounded-sm shadow-sm border border-blue-100">
-                <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+            <Card className="rounded-md border bg-card">
+                <CardHeader className="py-3 px-4 bg-background/50 border-b">
                     <div className="flex items-center gap-2">
-                        <Filter className="h-4 w-4 text-[#1e3a8a]" />
-                        <CardTitle className="text-sm font-bold text-[#1e3a8a]">Filter Kelas</CardTitle>
+                        <Filter className="h-4 w-4 text-foreground" />
+                        <CardTitle className="text-sm font-bold text-foreground">Filter Kelas</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent className="py-3 px-4">
@@ -321,7 +321,7 @@ export default function AdminPelengkapRaportPage() {
                                     variant="outline"
                                     role="combobox"
                                     aria-expanded={openCombobox}
-                                    className="h-9 w-full justify-between text-sm font-bold text-[#1e3a8a] bg-slate-50 border-blue-100"
+                                    className="h-9 w-full justify-between text-sm font-bold text-foreground bg-background border-input"
                                 >
                                     {selectedKelas === 'all'
                                         ? 'Pilih Kelas ......'
@@ -378,10 +378,10 @@ export default function AdminPelengkapRaportPage() {
 
             {/* Instruction Card - Show when no class selected */}
             {selectedKelas === 'all' && (
-                <Card className="border-blue-100 bg-blue-50/30">
-                    <CardContent className="py-3">
-                        <p className="text-[11px] text-[#1e3a8a] font-medium flex items-center gap-2">
-                            <span className="text-base text-indigo-500">📌</span>
+                <Card className="rounded-md border bg-muted/50">
+                    <CardContent className="py-1.5">
+                        <p className="text-[11px] text-foreground font-medium flex items-center gap-2">
+                            <span className="text-base text-muted-foreground"></span>
                             <span>Silakan pilih kelas terlebih dahulu untuk menampilkan daftar siswa</span>
                         </p>
                     </CardContent>
@@ -395,7 +395,7 @@ export default function AdminPelengkapRaportPage() {
                         <div className="flex items-center justify-between">
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <FileText className="h-5 w-5 text-primary" />
+                                    <FileText className="h-5 w-5 text-foreground" />
                                     <CardTitle>Daftar Siswa</CardTitle>
                                 </div>
                                 <CardDescription>Klik tombol "Cetak PDF" untuk generate dokumen identitas siswa</CardDescription>
@@ -407,7 +407,7 @@ export default function AdminPelengkapRaportPage() {
                                     onClick={handleGenerateBulkPDFs}
                                     size="sm"
                                     variant="default"
-                                    className="bg-blue-600 hover:bg-blue-700"
+                                    className="bg-primary hover:bg-primary/90"
                                     disabled={generatingBulk || filteredSiswa.length === 0}
                                 >
                                     {generatingBulk ? (
@@ -433,13 +433,13 @@ export default function AdminPelengkapRaportPage() {
                     <CardContent className="pt-4">
                         <div className="rounded-md border mt-2">
                             <Table>
-                                <TableHeader className="bg-[#1e3a8a]">
+                                <TableHeader className="bg-muted/50">
                                     <TableRow className="hover:bg-transparent border-none">
-                                        <TableHead className="text-white font-bold w-[50px] border-r border-white/10 text-center uppercase text-[10px] py-1.5 px-2">No</TableHead>
-                                        <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3">Nama Lengkap</TableHead>
-                                        <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3">NIS</TableHead>
-                                        <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3 text-center">Kelas</TableHead>
-                                        <TableHead className="text-white font-bold w-[120px] text-right uppercase text-[10px] py-1.5 px-3">Aksi</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold w-[50px]  text-center uppercase text-[10px] py-1.5 px-2">No</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3">Nama Lengkap</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3">NIS</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3 text-center">Kelas</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold w-[120px] text-right uppercase text-[10px] py-1.5 px-3">Aksi</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -451,18 +451,18 @@ export default function AdminPelengkapRaportPage() {
                                         </TableRow>
                                     ) : (
                                         paginatedSiswa.map((siswa, index) => (
-                                            <TableRow key={siswa.peserta_didik_id} className="hover:bg-slate-50/50">
-                                                <TableCell className="py-1.5 text-xs font-bold text-slate-500 text-center border-r">
+                                            <TableRow key={siswa.peserta_didik_id} className="hover:bg-background/50">
+                                                <TableCell className="py-1.5 text-xs font-bold text-muted-foreground text-center border-r">
                                                     {startIndex + index + 1}
                                                 </TableCell>
-                                                <TableCell className="py-1.5 font-bold text-sm text-[#1e3a8a] border-r">{siswa.nm_siswa}</TableCell>
-                                                <TableCell className="py-1.5 text-xs font-medium text-slate-600 border-r">{siswa.nis}</TableCell>
-                                                <TableCell className="py-1.5 text-xs font-bold text-indigo-600 text-center border-r">{siswa.nm_kelas || '-'}</TableCell>
+                                                <TableCell className="py-1.5 font-bold text-sm text-foreground border-r">{siswa.nm_siswa}</TableCell>
+                                                <TableCell className="py-1.5 text-xs font-medium text-muted-foreground border-r">{siswa.nis}</TableCell>
+                                                <TableCell className="py-1.5 text-xs font-bold text-foreground text-center border-r">{siswa.nm_kelas || '-'}</TableCell>
                                                 <TableCell className="text-right py-1 px-3">
                                                     <Button
                                                         onClick={() => handleGeneratePDF(siswa)}
                                                         size="sm"
-                                                        className="h-7 px-3 bg-[#1e3a8a] hover:bg-indigo-900 text-white text-[10px] font-bold shadow-sm"
+                                                        className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-[11px]"
                                                         disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                     >
                                                         {generatingPdf === siswa.peserta_didik_id ? (
@@ -514,7 +514,7 @@ export default function AdminPelengkapRaportPage() {
                                                         variant={currentPage === page ? "default" : "outline"}
                                                         size="sm"
                                                         onClick={() => handlePageChange(page)}
-                                                        className={currentPage === page ? "bg-[#1e3a8a] hover:bg-indigo-900" : "h-8 w-8 text-xs"}
+                                                        className={currentPage === page ? "bg-primary hover:bg-primary/90" : "h-8 w-8 text-xs"}
                                                     >
                                                         {page}
                                                     </Button>

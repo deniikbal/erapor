@@ -490,24 +490,25 @@ export default function NilaiRaporPage() {
                 const url = URL.createObjectURL(blob);
                 addLog(`URL Blob dibuat: ${url}`);
 
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = fileName;
-                addLog('Menambahkan link download ke dokumen dan mensimulasikan klik...');
-                
-                document.body.appendChild(link);
-                link.click();
-                
-                addLog('Klik simulasi berhasil. Menghapus link.');
-                document.body.removeChild(link);
-                
+                // Preview dulu di tab baru; browser menyediakan unduh/cetak dari viewer
+                const win = window.open(url, '_blank');
+                if (!win) {
+                    addLog('Popup diblokir browser, fallback ke unduhan langsung...');
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+
                 // Keep URL alive for 1 minute for manual access if needed
                 setTimeout(() => {
                     URL.revokeObjectURL(url);
                     addLog('URL Blob dibersihkan (revoke).');
                 }, 60000);
 
-                toast.success(`PDF Nilai Rapor untuk ${siswa.nm_siswa} berhasil diunduh`);
+                toast.success(`Preview PDF ${siswa.nm_siswa} dibuka di tab baru`);
                 addLog('=== PROSES SELESAI DENGAN SUKSES ===');
             } catch (saveErr) {
                 const errMsg = saveErr instanceof Error ? saveErr.message : String(saveErr);
@@ -872,9 +873,9 @@ export default function NilaiRaporPage() {
 
     if (loading) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Nilai Rapor</h1>
+                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
                     <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
                 </div>
                 <Card>
@@ -891,9 +892,9 @@ export default function NilaiRaporPage() {
 
     if (error) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Nilai Rapor</h1>
+                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
                     <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
                 </div>
                 <Alert variant="destructive">
@@ -906,18 +907,18 @@ export default function NilaiRaporPage() {
     return (
         <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
             <div className="flex flex-col gap-1.5 pl-1">
-                <h1 className="text-2xl font-black tracking-tight text-[#1e3a8a] uppercase">
+                <h1 className="text-base font-semibold">
                     Nilai Rapor (Halaman Nilai)
                 </h1>
-                <p className="text-[13px] text-slate-500 font-medium italic">
+                <p className="text-[13px] text-muted-foreground font-medium italic">
                     Generate dokumen nilai capaian hasil belajar siswa ({siswaList.length} siswa siap cetak).
                 </p>
                 {activeSemester && (
                     <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[10px] font-bold text-white bg-[#1e3a8a] px-2 py-0.5 rounded uppercase">
+                        <span className="text-[10px] font-bold bg-primary text-foreground-foreground px-1.5 py-0 rounded-sm">
                             Semester Aktif
                         </span>
-                        <span className="text-[11px] font-bold text-[#1e3a8a]">
+                        <span className="text-[11px] font-bold text-foreground">
                             {activeSemester.nama || activeSemester.semester_id} (ID: {activeSemester.semester_id})
                         </span>
                     </div>
@@ -925,68 +926,68 @@ export default function NilaiRaporPage() {
             </div>
 
             {/* Margin Settings Card */}
-            <Card className="rounded-sm shadow-sm border border-blue-100 bg-white">
-                <CardHeader className="py-3 px-4 border-b border-blue-50">
+            <Card className="rounded-md border bg-card">
+                <CardHeader className="py-3 px-4 border-b border-input">
                     <div className="flex items-center gap-2">
-                        <SettingsIcon className="h-4 w-4 text-[#1e3a8a]" />
-                        <CardTitle className="text-sm font-black text-[#1e3a8a] uppercase">Pengaturan Margin & Tata Letak</CardTitle>
+                        <SettingsIcon className="h-4 w-4 text-foreground" />
+                        <CardTitle className="text-sm font-semibold text-foreground uppercase">Pengaturan Margin & Tata Letak</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent className="py-3 px-4">
                     <div className="grid gap-4 md:grid-cols-5">
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_top" className="text-[10px] font-bold text-slate-500 uppercase">Atas (mm)</Label>
+                            <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase">Atas (mm)</Label>
                             <Input
                                 id="margin_top"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_top}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-slate-500 uppercase">Bawah (mm)</Label>
+                            <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase">Bawah (mm)</Label>
                             <Input
                                 id="margin_bottom"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_bottom}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_left" className="text-[10px] font-bold text-slate-500 uppercase">Kiri (mm)</Label>
+                            <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase">Kiri (mm)</Label>
                             <Input
                                 id="margin_left"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_left}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_right" className="text-[10px] font-bold text-slate-500 uppercase">Kanan (mm)</Label>
+                            <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase">Kanan (mm)</Label>
                             <Input
                                 id="margin_right"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_right}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-slate-500 uppercase">Layout TTD</Label>
+                            <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-muted-foreground uppercase">Layout TTD</Label>
                             <select
                                 id="ttd_layout"
-                                className="flex h-8 w-full rounded-md border border-blue-50 bg-slate-50 px-3 py-1 text-[11px] font-bold text-[#1e3a8a] focus:outline-none focus:ring-1 focus:ring-[#1e3a8a] disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-[11px] font-bold text-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                                 value={marginSettings.ttd_layout || 'classic'}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, ttd_layout: e.target.value })}
                                 disabled={savingMargin}
@@ -998,7 +999,7 @@ export default function NilaiRaporPage() {
                     </div>
 
                     <div className="mt-3 flex justify-end px-1">
-                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-[#1e3a8a] hover:bg-blue-800 h-8 px-4 text-[11px] font-bold uppercase tracking-wider">
+                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-8 px-4 text-[11px] font-bold tracking-normal">
                             {savingMargin ? (
                                 <>
                                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -1013,15 +1014,15 @@ export default function NilaiRaporPage() {
             </Card>
 
             {/* Student List Card */}
-            <Card className="rounded-sm shadow-md border-none overflow-hidden bg-white">
-                <CardHeader className="py-3 px-4 border-b border-blue-50">
+            <Card className="rounded-md border bg-card overflow-hidden">
+                <CardHeader className="py-3 px-4 border-b border-input">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div>
                             <div className="flex items-center gap-2">
-                                <FileText className="h-4 w-4 text-[#1e3a8a]" />
-                                <CardTitle className="text-sm font-black text-[#1e3a8a] uppercase">Daftar Siswa</CardTitle>
+                                <FileText className="h-4 w-4 text-foreground" />
+                                <CardTitle className="text-sm font-semibold text-foreground uppercase">Daftar Siswa</CardTitle>
                             </div>
-                            <p className="text-[11px] text-slate-500 font-medium italic">Pilih siswa untuk mengunduh laporan hasil belajar.</p>
+                            <p className="text-[11px] text-muted-foreground font-medium italic">Pilih siswa untuk mengunduh laporan hasil belajar.</p>
                         </div>
 
                         {/* Bulk Generate Button */}
@@ -1029,7 +1030,7 @@ export default function NilaiRaporPage() {
                             <Button
                                 onClick={handleOpenBulkModal}
                                 size="sm"
-                                className="bg-blue-700 hover:bg-blue-800 w-full sm:w-auto h-8 text-[11px] font-bold uppercase tracking-wider"
+                                className="bg-primary hover:bg-primary/90 w-full sm:w-auto h-8 text-[11px] font-bold tracking-normal"
                                 disabled={generatingBulk || siswaList.length === 0}
                             >
                                 {generatingBulk ? (
@@ -1045,40 +1046,40 @@ export default function NilaiRaporPage() {
                                 )}
                             </Button>
                             {generatingBulk && bulkProgress.total > 0 && (
-                                <div className="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded truncate max-w-[200px]">
+                                <div className="text-[10px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
                                     {bulkProgress.currentStudent}
                                 </div>
                             )}
                         </div>
                     </div>
                 </CardHeader>
-                <CardContent className="p-0">
+                <CardContent className="p-0 px-4 pb-4">
                     {/* Desktop Table - Hidden on mobile */}
                     <div className="hidden md:block">
                         <Table>
-                            <TableHeader className="bg-[#1e3a8a]">
+                            <TableHeader className="bg-muted/50">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="w-[50px] text-white font-black text-[10px] uppercase text-center h-10 border-r border-white/10 px-1">No</TableHead>
-                                    <TableHead className="text-white font-black text-[10px] uppercase h-10 border-r border-white/10 px-3">Nama Lengkap Siswa</TableHead>
-                                    <TableHead className="text-center text-white font-black text-[10px] uppercase h-10 border-r border-white/10 px-1">NIS</TableHead>
-                                    <TableHead className="text-center text-white font-black text-[10px] uppercase h-10 border-r border-white/10 px-1">Kelas</TableHead>
-                                    <TableHead className="text-center text-white font-black text-[10px] uppercase h-10 px-1">Unduh Rapor</TableHead>
+                                     <TableHead className="w-[50px] text-muted-foreground font-semibold text-[10px] uppercase text-center h-10  px-1">No</TableHead>
+                                     <TableHead className="text-muted-foreground font-semibold text-[10px] uppercase h-10  px-3">Nama Lengkap Siswa</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10  px-1">NIS</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10  px-1">Kelas</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 px-1">Unduh Rapor</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {currentItems.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={5} className="h-24 text-center text-slate-400 font-medium italic">
+                                        <TableCell colSpan={5} className="h-24 text-center text-muted-foreground font-medium italic">
                                             Data siswa belum tersedia atau rombel kosong.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     currentItems.map((siswa, index) => (
-                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-slate-50 transition-colors border-b border-slate-100">
-                                            <TableCell className="text-center font-bold text-slate-500 text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
-                                            <TableCell className="font-bold text-[#1e3a8a] text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
-                                            <TableCell className="text-center text-slate-600 font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
-                                            <TableCell className="text-center text-slate-600 font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
+                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors border-b border-border">
+                                            <TableCell className="text-center font-bold text-muted-foreground text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
+                                            <TableCell className="font-bold text-foreground text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
+                                            <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
+                                            <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
                                             <TableCell className="text-center py-1.5">
                                                 <Button
                                                     onClick={() => handleGeneratePDF(siswa)}
@@ -1119,7 +1120,7 @@ export default function NilaiRaporPage() {
                                 <Card key={siswa.peserta_didik_id} className="overflow-hidden">
                                     <CardContent className="p-4">
                                         <div className="flex items-start gap-3 mb-3">
-                                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold flex-shrink-0">
+                                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-foreground font-semibold flex-shrink-0">
                                                 {indexOfFirstItem + index + 1}
                                             </div>
                                             <div className="flex-1 min-w-0">
@@ -1155,19 +1156,19 @@ export default function NilaiRaporPage() {
 
                     {/* Pagination */}
                     {totalPages > 1 && (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
-                            <div className="text-sm text-muted-foreground text-center sm:text-left">
-                                Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} siswa
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-3 border-t pt-3">
+                            <div className="text-[11px] text-muted-foreground text-center sm:text-left">
+                                {indexOfFirstItem + 1}–{Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} siswa
                             </div>
-                            <div className="flex items-center space-x-2">
+                            <div className="flex items-center gap-1">
                                 <Button
                                     variant="outline"
                                     size="sm"
                                     onClick={prevPage}
                                     disabled={currentPage === 1}
-                                    className="h-8"
+                                    className="h-7 text-[11px]"
                                 >
-                                    Previous
+                                    Sebelumnya
                                 </Button>
 
                                 <div className="flex items-center gap-1">
@@ -1191,7 +1192,7 @@ export default function NilaiRaporPage() {
                                                 variant={currentPage === pageNum ? 'default' : 'outline'}
                                                 size="sm"
                                                 onClick={() => paginate(pageNum)}
-                                                className={`w-8 h-8 p-0 ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
+                                                className={`h-7 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
                                             >
                                                 {pageNum}
                                             </Button>
@@ -1204,9 +1205,9 @@ export default function NilaiRaporPage() {
                                     size="sm"
                                     onClick={nextPage}
                                     disabled={currentPage === totalPages}
-                                    className="h-8"
+                                    className="h-7 text-[11px]"
                                 >
-                                    Next
+                                    Berikutnya
                                 </Button>
                             </div>
                         </div>
@@ -1277,7 +1278,7 @@ export default function NilaiRaporPage() {
                     </DialogHeader>
                     <div className="bg-slate-950 text-slate-50 p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-slate-800">
                         {debugLogs.length === 0 ? (
-                            <p className="text-slate-500 italic">Belum ada log. Silakan coba generate PDF terlebih dahulu.</p>
+                            <p className="text-muted-foreground italic">Belum ada log. Silakan coba generate PDF terlebih dahulu.</p>
                         ) : (
                             debugLogs.map((log, i) => (
                                 <div key={i} className={

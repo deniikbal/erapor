@@ -73,21 +73,16 @@ export default function DataSekolahPage() {
 
   const InfoItem = ({ label, value }: { label: string; value: string | null }) => (
     <div className="space-y-0.5">
-      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{label}</p>
-      <p className="text-[12px] font-semibold text-[#1e3a8a]">{value || '-'}</p>
+      <p className="text-[10px] text-muted-foreground">{label}</p>
+      <p className="text-xs font-medium text-foreground">{value || '-'}</p>
     </div>
   );
 
   if (loading) {
     return (
-      <div className="space-y-6 pb-6">
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#3b5fc0] p-6 shadow-lg">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-          <Skeleton className="h-4 w-24 bg-white/20 mb-2" />
-          <Skeleton className="h-8 w-48 bg-white/20 mb-1" />
-          <Skeleton className="h-4 w-64 bg-white/10" />
-        </div>
-        <div className="rounded-xl border border-slate-100 bg-white shadow-md p-4 space-y-3 animate-pulse">
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-4 w-40" />
+        <div className="rounded-md border bg-card p-4 space-y-3 animate-pulse">
           <Skeleton className="h-4 w-32 bg-slate-100" />
           <Skeleton className="h-10 w-full bg-slate-50" />
           <Skeleton className="h-10 w-full bg-slate-50" />
@@ -98,44 +93,29 @@ export default function DataSekolahPage() {
 
   if (error || !sekolah) {
     return (
-      <div className="space-y-6 pb-6">
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#3b5fc0] p-6 shadow-lg">
-          <h1 className="text-2xl font-black text-white">Data Sekolah</h1>
-        </div>
-        <div className="flex items-center gap-3 rounded-xl border border-red-100 bg-red-50 p-4 shadow-md">
-          <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />
-          <p className="text-[12px] text-red-700">{error || 'Data sekolah tidak ditemukan'}</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-base font-semibold">Data Sekolah</h1>
+        <div className="flex items-center gap-3 rounded-md border border-destructive/30 bg-destructive/10 p-3">
+          <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
+          <p className="text-xs text-destructive">{error || 'Data sekolah tidak ditemukan'}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 pb-6">
+    <div className="space-y-3 pb-4">
 
-      {/* ── Hero Banner ── */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#3b5fc0] p-6 shadow-lg">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute -bottom-6 right-20 h-28 w-28 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-14 w-14 rounded-full bg-white/10" />
-        <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-200/80">Referensi</p>
-          <h1 className="mt-1 text-2xl font-black text-white">Data Sekolah</h1>
-          <p className="mt-1 text-sm text-blue-200/70">Informasi lengkap profil dan identitas sekolah.</p>
-          {sekolah.nama && (
-            <div className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">
-              <Building2 className="h-3.5 w-3.5 text-blue-200" />
-              <span className="text-[12px] font-bold text-white">{sekolah.nama}</span>
-            </div>
-          )}
-        </div>
+      {/* ── Header ── */}
+      <div>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Referensi</p>
+        <h1 className="text-base font-semibold">Data Sekolah</h1>
       </div>
 
-      {/* ── Informasi Umum ── */}
-      <div className="rounded-xl border border-slate-100 bg-white shadow-md overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/50 px-4 py-3">
-          <Building2 className="h-3.5 w-3.5 text-[#1e3a8a]" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a]">Informasi Umum</h3>
+      <div className="rounded-md border bg-card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-b px-3 py-2 bg-muted/50">
+          <Building2 className="h-3.5 w-3.5 text-foreground" />
+          <h3 className="text-xs font-medium">Informasi Umum</h3>
         </div>
         <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
           <InfoItem label="Nama Sekolah" value={sekolah.nama} />
@@ -146,10 +126,10 @@ export default function DataSekolahPage() {
       </div>
 
       {/* ── Alamat & Kontak ── */}
-      <div className="rounded-xl border border-slate-100 bg-white shadow-md overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50/50 px-4 py-3">
-          <MapPin className="h-3.5 w-3.5 text-[#1e3a8a]" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a]">Alamat &amp; Kontak</h3>
+      <div className="rounded-md border bg-card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-b px-3 py-2 bg-muted/50">
+          <MapPin className="h-3.5 w-3.5 text-foreground" />
+          <h3 className="text-xs font-medium">Alamat &amp; Kontak</h3>
         </div>
         <div className="p-4 space-y-4">
           {/* Alamat */}
@@ -167,7 +147,7 @@ export default function DataSekolahPage() {
           {/* divider */}
           <div className="flex items-center gap-2">
             <div className="h-px flex-1 bg-slate-100" />
-            <span className="text-[9px] font-bold uppercase tracking-widest text-slate-300">Informasi Kontak</span>
+            <span className="text-[9px] font-bold tracking-wide text-slate-300">Informasi Kontak</span>
             <div className="h-px flex-1 bg-slate-100" />
           </div>
 
@@ -179,7 +159,7 @@ export default function DataSekolahPage() {
               { icon: Globe, label: 'Website', value: sekolah.website },
             ].map((item) => (
               <div key={item.label} className="flex items-start gap-2 rounded-lg border border-blue-50 bg-slate-50/50 p-3">
-                <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#1e3a8a]" />
+                <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
                 <InfoItem label={item.label} value={item.value} />
               </div>
             ))}
@@ -188,17 +168,17 @@ export default function DataSekolahPage() {
       </div>
 
       {/* ── Kepala Sekolah ── */}
-      <div className="rounded-xl border border-slate-100 bg-white shadow-md overflow-hidden">
-        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/50 px-4 py-3">
+      <div className="rounded-md border bg-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-b px-3 py-2 bg-muted/50">
           <div className="flex items-center gap-2">
-            <User className="h-3.5 w-3.5 text-[#1e3a8a]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a]">Kepala Sekolah</h3>
+            <User className="h-3.5 w-3.5 text-foreground" />
+            <h3 className="text-xs font-medium">Kepala Sekolah</h3>
           </div>
           <Button
             onClick={handleEditClick}
             size="sm"
             variant="outline"
-            className="h-7 gap-1.5 border-blue-200 px-3 text-[10px] font-bold text-[#1e3a8a] hover:bg-blue-50 uppercase"
+            className="h-7 gap-1.5 border-input px-3 text-[10px] font-bold text-foreground hover:bg-accent uppercase"
           >
             <Pencil className="h-3 w-3" />
             Edit Data
@@ -231,7 +211,7 @@ export default function DataSekolahPage() {
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} disabled={isSaving}>Batal</Button>
-            <Button type="button" onClick={handleSaveKepsek} disabled={isSaving} className="bg-[#1e3a8a] hover:bg-black text-white">
+            <Button type="button" onClick={handleSaveKepsek} disabled={isSaving} className="bg-primary text-primary-foreground hover:bg-primary/90">
               {isSaving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Menyimpan...</> : 'Simpan'}
             </Button>
           </DialogFooter>

@@ -142,15 +142,15 @@ export default function DataMapelPage() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3">
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                    <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+                    <div className="h-6 w-1 bg-primary rounded-full" />
+                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
                         Data Mata Pelajaran
                     </h1>
                 </div>
-                <p className="text-slate-500 text-[11px] ml-3 italic">
+                <p className="text-muted-foreground text-[11px] ml-3 italic">
                     Kelola nama mata pelajaran dan nama ringkas untuk e-Rapor.
                 </p>
             </div>
@@ -158,10 +158,10 @@ export default function DataMapelPage() {
             <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
                 <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b flex flex-row items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <BookOpen className="h-4 w-4 text-[#1e3a8a]" />
-                        <CardTitle className="text-sm font-bold text-[#1e3a8a]">Daftar Mata Pelajaran</CardTitle>
+                        <BookOpen className="h-4 w-4 text-foreground" />
+                        <CardTitle className="text-sm font-bold text-foreground">Daftar Mata Pelajaran</CardTitle>
                     </div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">TOTAL: {mapelList.length}</p>
+                    <p className="text-[11px] text-muted-foreground uppercase tracking-tight">TOTAL: {mapelList.length}</p>
                 </CardHeader>
                 <CardContent className="pt-4">
                     {/* Search Input */}
@@ -170,18 +170,18 @@ export default function DataMapelPage() {
                             placeholder="Cari mapel..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="max-w-xs h-8 text-xs border-slate-200"
+                            className="max-w-xs h-8 text-xs border-border"
                         />
                     </div>
 
-                    <div className="rounded-sm border border-slate-100 overflow-hidden">
+                    <div className="rounded-sm border border-border overflow-hidden">
                         <Table>
-                            <TableHeader className="bg-[#1e3a8a]">
-                                <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="w-[60px] text-white font-bold text-[10px] h-9 uppercase tracking-wider pl-4">No</TableHead>
-                                    <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Nama Mata Pelajaran</TableHead>
-                                    <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Nama Ringkas</TableHead>
-                                    <TableHead className="w-[80px] text-center text-white font-bold text-[10px] h-9 uppercase tracking-wider pr-4">Aksi</TableHead>
+                            <TableHeader className="bg-muted/50">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="w-[60px]">No</TableHead>
+                                    <TableHead>Nama Mata Pelajaran</TableHead>
+                                    <TableHead>Nama Ringkas</TableHead>
+                                    <TableHead className="w-[80px] text-center pr-3">Aksi</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -200,15 +200,15 @@ export default function DataMapelPage() {
                                 ) : (
                                     currentMapelList.map((mapel, index) => (
                                         <TableRow key={mapel.mata_pelajaran_id} className="hover:bg-slate-50 transition-colors">
-                                            <TableCell className="py-1.5 pl-4 text-xs font-medium text-slate-400">{startIndex + index + 1}</TableCell>
-                                            <TableCell className="py-1.5 font-bold text-[#1e3a8a] text-xs">{mapel.nm_mapel || '-'}</TableCell>
-                                            <TableCell className="py-1.5 text-xs text-slate-600 italic font-medium">{mapel.nm_ringkas || '-'}</TableCell>
-                                            <TableCell className="text-center py-1.5 pr-4">
+                                            <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">{startIndex + index + 1}</TableCell>
+                                            <TableCell className="py-1.5 text-xs font-medium">{mapel.nm_mapel || '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-xs text-muted-foreground italic font-medium">{mapel.nm_ringkas || '-'}</TableCell>
+                                            <TableCell className="text-center py-1.5 pr-3">
                                                 <Button
                                                     size="sm"
                                                     variant="ghost"
                                                     onClick={() => handleEdit(mapel)}
-                                                    className="h-7 w-7 p-0 text-[#1e3a8a] hover:bg-blue-50 hover:text-blue-700"
+                                                    className="h-7 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
                                                 >
                                                     <Pencil className="h-3 w-3" />
                                                 </Button>
@@ -233,7 +233,7 @@ export default function DataMapelPage() {
                                     size="sm"
                                     onClick={() => goToPage(currentPage - 1)}
                                     disabled={currentPage === 1}
-                                    className="h-7 text-[10px] font-bold border-slate-200"
+                                    className="h-7 text-[11px] border-border"
                                 >
                                     <ChevronLeft className="h-3 w-3 mr-1" />
                                     Prev
@@ -252,7 +252,7 @@ export default function DataMapelPage() {
                                                     variant={currentPage === page ? 'default' : 'outline'}
                                                     size="sm"
                                                     onClick={() => goToPage(page)}
-                                                    className={currentPage === page ? "bg-[#1e3a8a] hover:bg-black h-7 w-7 p-0 text-[10px] font-bold" : "h-7 w-7 p-0 text-[10px] border-slate-200"}
+                                                    className={currentPage === page ? "bg-primary hover:bg-black h-7 w-7 p-0 text-[11px]" : "h-7 w-7 p-0 text-[11px] border-border"}
                                                 >
                                                     {page}
                                                 </Button>
@@ -269,7 +269,7 @@ export default function DataMapelPage() {
                                     size="sm"
                                     onClick={() => goToPage(currentPage + 1)}
                                     disabled={currentPage === totalPages}
-                                    className="h-7 text-[10px] font-bold border-slate-200"
+                                    className="h-7 text-[11px] border-border"
                                 >
                                     Next
                                     <ChevronRight className="h-3 w-3 ml-1" />
@@ -282,40 +282,40 @@ export default function DataMapelPage() {
 
             <Dialog open={editDialog} onOpenChange={setEditDialog}>
                 <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden border-none shadow-2xl">
-                    <DialogHeader className="py-3 px-6 bg-[#1e3a8a] text-white">
-                        <DialogTitle className="text-white text-base">Edit Mata Pelajaran</DialogTitle>
+                    <DialogHeader className="border-b px-4 py-3">
+                        <DialogTitle className="text-sm font-semibold">Edit Mata Pelajaran</DialogTitle>
                         <DialogDescription className="text-blue-100 text-[11px]">
                             Sesuaikan nama dan singkatan mata pelajaran.
                         </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 px-6 py-4">
                         <div className="space-y-1.5">
-                            <Label htmlFor="nm_mapel" className="text-[11px] font-bold uppercase text-slate-500">Nama Mata Pelajaran</Label>
+                            <Label htmlFor="nm_mapel" className="text-[11px] font-bold uppercase text-muted-foreground">Nama Mata Pelajaran</Label>
                             <Input
                                 id="nm_mapel"
                                 value={formData.nm_mapel}
                                 onChange={(e) => setFormData({ ...formData, nm_mapel: e.target.value })}
                                 placeholder="Masukkan nama mata pelajaran"
-                                className="h-9 text-xs border-slate-200"
+                                className="h-9 text-xs border-border"
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="nm_ringkas" className="text-[11px] font-bold uppercase text-slate-500">Nama Ringkas</Label>
+                            <Label htmlFor="nm_ringkas" className="text-[11px] font-bold uppercase text-muted-foreground">Nama Ringkas</Label>
                             <Input
                                 id="nm_ringkas"
                                 value={formData.nm_ringkas}
                                 onChange={(e) => setFormData({ ...formData, nm_ringkas: e.target.value })}
                                 placeholder="Masukkan nama ringkas"
-                                className="h-9 text-xs border-slate-200"
+                                className="h-9 text-xs border-border"
                             />
                         </div>
                     </div>
                     <DialogFooter className="px-6 py-3 bg-slate-50 border-t">
-                        <Button variant="outline" onClick={handleCancel} disabled={saving} className="h-8 text-[11px] font-bold uppercase border-slate-200">
+                        <Button variant="outline" onClick={handleCancel} disabled={saving} className="h-8 text-[11px] font-bold uppercase border-border">
                             <X className="mr-1.5 h-3.5 w-3.5" />
                             Batal
                         </Button>
-                        <Button onClick={handleSave} disabled={saving} className="h-8 text-[11px] font-bold uppercase bg-[#1e3a8a] text-white hover:bg-black">
+                        <Button onClick={handleSave} disabled={saving} className="h-8 text-[11px]">
                             {saving ? (
                                 'Menyimpan...'
                             ) : (

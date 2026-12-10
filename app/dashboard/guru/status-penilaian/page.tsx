@@ -104,9 +104,9 @@ export default function StatusPenilaianPage() {
 
     if (loading) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <Skeleton className="h-10 w-64" />
-                <Card className="rounded-sm border-l-4 border-l-blue-600">
+                <Card className="rounded-md border bg-card">
                     <CardHeader>
                         <Skeleton className="h-6 w-48" />
                     </CardHeader>
@@ -119,25 +119,24 @@ export default function StatusPenilaianPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-3">
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                    <ClipboardCheck className="h-5 w-5 text-[#1e3a8a]" />
-                    <h1 className="text-xl font-black tracking-tight text-[#1e3a8a] uppercase">
-                        Status Penilaian Guru
+                    <ClipboardCheck className="h-5 w-5 text-foreground" />
+                    <h1 className="text-base font-semibold">Status Penilaian Guru
                     </h1>
                 </div>
-                <p className="text-slate-500 text-[11px] italic ml-7">
+                <p className="text-muted-foreground text-[11px] italic ml-7">
                     Pantau kelengkapan penginputan nilai rapor dan deskripsi kompetensi per mata pelajaran.
                 </p>
             </div>
 
-            <Card className="rounded-sm shadow-sm border border-blue-100 bg-white">
+            <Card className="rounded-sm shadow-sm border border-input bg-white">
                 <CardContent className="py-3 px-4">
                     <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="flex items-center gap-2 min-w-[120px]">
-                            <Search className="h-3.5 w-3.5 text-blue-500" />
-                            <Label htmlFor="class-select" className="text-xs font-bold text-gray-500 uppercase">
+                            <Search className="h-3.5 w-3.5 text-muted-foreground" />
+                            <Label htmlFor="class-select" className="text-xs font-medium text-gray-500 uppercase">
                                 Pilih Kelas
                             </Label>
                         </div>
@@ -147,7 +146,7 @@ export default function StatusPenilaianPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-8 bg-white border-blue-200 text-xs text-[#1e3a8a] font-semibold">
+                                <SelectTrigger id="class-select" className="h-8 bg-white border-input text-xs text-foreground font-semibold">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -164,24 +163,24 @@ export default function StatusPenilaianPage() {
             </Card>
 
             {error && (
-                <Alert variant="destructive" className="rounded-sm border-l-4">
+                <Alert variant="destructive" className="rounded-md">
                     <AlertDescription>{error}</AlertDescription>
                 </Alert>
             )}
 
-            <Card className="rounded-sm shadow-md border-none overflow-hidden bg-white">
+            <Card className="rounded-md border bg-card overflow-hidden">
                 <CardContent className="p-0">
                     <Table>
-                        <TableHeader className="bg-[#1e3a8a]">
+                        <TableHeader className="bg-muted/50">
                             <TableRow className="hover:bg-transparent border-none">
-                                <TableHead className="text-white font-bold text-[10px] uppercase w-[50px] border-r border-white/10 text-center h-10">No</TableHead>
-                                <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">Mata Pelajaran</TableHead>
-                                <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">Guru Pengampu</TableHead>
-                                <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 text-center h-10">Rombel</TableHead>
-                                <TableHead className="text-white font-bold p-0 text-[10px] uppercase text-center h-10" colSpan={2}>
-                                    <div className="border-b border-white/10 py-1">Kelengkapan Data Nilai</div>
+                                <TableHead className="text-[11px] font-medium text-muted-foreground w-[50px] border-r border-border text-center">No</TableHead>
+                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border">Mata Pelajaran</TableHead>
+                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border">Guru Pengampu</TableHead>
+                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border text-center">Rombel</TableHead>
+                                <TableHead className="text-muted-foreground font-medium p-0 text-[10px] text-center" colSpan={2}>
+                                    <div className="border-b border-border py-1">Kelengkapan Data Nilai</div>
                                     <div className="grid grid-cols-2">
-                                        <span className="py-1 border-r border-white/10">Nilai Pengetahuan</span>
+                                        <span className="py-1 border-r border-border">Nilai Pengetahuan</span>
                                         <span className="py-1">Deskripsi Sikap</span>
                                     </div>
                                 </TableHead>
@@ -207,27 +206,27 @@ export default function StatusPenilaianPage() {
                                 </TableRow>
                             ) : (
                                 statusData.map((item, index) => (
-                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-blue-50/30 transition-colors border-b-slate-100 h-10">
-                                        <TableCell className="text-center font-bold text-slate-400 text-[10px] border-r py-1">{index + 1}</TableCell>
-                                        <TableCell className="font-bold text-[#1e3a8a] text-[11px] border-r py-1">{item.nm_mapel}</TableCell>
+                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-muted/50 transition-colors border-b-slate-100 h-10">
+                                        <TableCell className="text-center font-medium text-muted-foreground text-[10px] border-r py-1">{index + 1}</TableCell>
+                                        <TableCell className="font-medium text-foreground text-[11px] border-r py-1">{item.nm_mapel}</TableCell>
                                         <TableCell className="border-r py-1">
                                             <div className="flex flex-col gap-0.5">
                                                 <div className="flex items-center gap-1.5 text-[11px]">
-                                                    <User className="h-3 w-3 text-blue-500" />
-                                                    <span className="font-semibold text-slate-700 capitalize">
+                                                    <User className="h-3 w-3 text-muted-foreground" />
+                                                    <span className="font-semibold text-foreground capitalize">
                                                         {item.nama_guru !== '-' ? item.nama_guru.toLowerCase() : 'Belum ditentukan'}
                                                     </span>
                                                 </div>
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-center border-r py-1 font-medium text-slate-600 text-[10px]">{item.rombel}</TableCell>
+                                        <TableCell className="text-center border-r py-1 font-medium text-muted-foreground text-[10px]">{item.rombel}</TableCell>
                                         <TableCell className="p-0 border-r w-[110px]">
-                                            <div className={`flex items-center justify-center h-10 text-[11px] font-bold ${item.count_nilai === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_nilai === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
                                                 {item.count_nilai} / {item.total_siswa}
                                             </div>
                                         </TableCell>
                                         <TableCell className="p-0 w-[110px]">
-                                            <div className={`flex items-center justify-center h-10 text-[11px] font-bold ${item.count_deskripsi === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_deskripsi === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
                                                 {item.count_deskripsi} / {item.total_siswa}
                                             </div>
                                         </TableCell>

@@ -1009,78 +1009,78 @@ export default function LegerRaporPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
                 <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                        <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-                        <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+                        <div className="h-6 w-1 bg-primary rounded-full" />
+                        <h1 className="text-base font-semibold">
                             Leger Rapor
                         </h1>
-                        <Badge variant="outline" className="border-blue-100 bg-blue-50 text-[#1e3a8a] font-bold text-[10px] py-0 h-5">
+                        <Badge variant="outline" className="border-input bg-card font-medium text-[10px] py-0 h-5">
                              {activeSemester?.nama_semester || '...'}
                         </Badge>
                     </div>
-                    <p className="text-slate-500 text-[11px] ml-3 italic">
+                    <p className="text-muted-foreground text-[11px]">
                         Generate data kolektif nilai rapor siswa per kelas.
                     </p>
                 </div>
                 
-                <div className="flex gap-4 bg-slate-50 p-2 rounded-lg border border-slate-100">
+                <div className="flex gap-4 bg-background p-2 rounded-lg border border-border">
                     <div className="flex flex-col items-center px-2">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Kelas</span>
-                        <span className="text-sm font-black text-[#1e3a8a]">{filteredKelas.length}</span>
+                        <span className="text-[10px] text-muted-foreground">Kelas</span>
+                        <span className="text-sm font-semibold">{filteredKelas.length}</span>
                     </div>
-                    <div className="w-[1px] h-6 bg-slate-200 self-center" />
+                    <div className="w-[1px] h-6 bg-border self-center" />
                     <div className="flex flex-col items-center px-2">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Siswa</span>
-                        <span className="text-sm font-black text-[#1e3a8a]">{totalStudents}</span>
+                        <span className="text-[10px] text-muted-foreground">Siswa</span>
+                        <span className="text-sm font-semibold">{totalStudents}</span>
                     </div>
                 </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-6">
+                <div className="lg:col-span-2 space-y-3">
                     <Tabs defaultValue="single" className="w-full">
-                        <TabsList className="grid w-full grid-cols-3 p-1 bg-slate-100 rounded-lg h-9">
-                            <TabsTrigger value="single" className="rounded-md font-bold text-[10px] data-[state=active]:bg-white data-[state=active]:text-[#1e3a8a] data-[state=active]:shadow-sm py-1">
+                        <TabsList className="grid w-full grid-cols-3 p-1 rounded-md h-8">
+                            <TabsTrigger value="single" className="text-[11px] h-6">
                                 <LayoutDashboard className="w-3.5 h-3.5 mr-1" />
                                 Per Kelas
                             </TabsTrigger>
-                            <TabsTrigger value="bulk" className="rounded-md font-bold text-[10px] data-[state=active]:bg-white data-[state=active]:text-[#1e3a8a] data-[state=active]:shadow-sm py-1">
+                            <TabsTrigger value="bulk" className="text-[11px] h-6">
                                 <Rocket className="w-3.5 h-3.5 mr-1" />
                                 Massal
                             </TabsTrigger>
-                            <TabsTrigger value="all-semester" className="rounded-md font-bold text-[10px] data-[state=active]:bg-white data-[state=active]:text-[#1e3a8a] data-[state=active]:shadow-sm py-1">
+                            <TabsTrigger value="all-semester" className="text-[11px] h-6">
                                 <FileOutput className="w-3.5 h-3.5 mr-1" />
                                 Semua Semester
                             </TabsTrigger>
                         </TabsList>
 
                         <TabsContent value="single" className="mt-4">
-                            <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-                                <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+                            <Card className="rounded-md border bg-card overflow-hidden">
+                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
                                     <div className="flex items-center gap-2">
-                                        <BookOpen className="w-4 h-4 text-[#1e3a8a]" />
-                                        <CardTitle className="text-sm font-bold text-[#1e3a8a]">Ekspor Leger Tunggal</CardTitle>
+                                        <BookOpen className="w-4 h-4 text-foreground" />
+                                        <CardTitle className="text-sm font-bold text-foreground">Ekspor Leger Tunggal</CardTitle>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="space-y-4 py-4 px-4">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-slate-500 uppercase ml-1">Pilih Unit Kelas</label>
+                                        <label className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Pilih Unit Kelas</label>
                                         <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
                                             <PopoverTrigger asChild>
                                                 <Button
                                                     variant="outline"
                                                     role="combobox"
                                                     aria-expanded={openCombobox}
-                                                    className="w-full justify-between h-10 border-blue-50 bg-slate-50 text-xs font-bold text-[#1e3a8a] transition-all"
+                                                    className="w-full justify-between h-8 border-input bg-background text-xs font-bold text-foreground transition-all"
                                                 >
                                                     <span className="truncate">
                                                         {selectedKelas
                                                             ? `${selectedKelas} (${filteredKelas.find(k => k.nm_kelas === selectedKelas)?.jumlah_siswa || 0} Siswa)`
                                                             : 'Cari dan pilih kelas...'}
                                                     </span>
-                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-[#1e3a8a]" />
+                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-foreground" />
                                                 </Button>
                                             </PopoverTrigger>
-                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-2xl border-blue-100" side="bottom" align="start" sideOffset={4}>
+                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-md border-input" side="bottom" align="start" sideOffset={4}>
                                                 <Command className="rounded-lg">
                                                     <CommandInput placeholder="Ketik nama kelas..." className="h-11" />
                                                     <CommandList className="max-h-[300px] overflow-y-auto">
@@ -1100,11 +1100,11 @@ export default function LegerRaporPage() {
                                                                     >
                                                                         <div className="flex items-center">
                                                                             <Check
-                                                                                className={`mr-3 h-3 w-3 text-[#1e3a8a] ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
+                                                                                className={`mr-3 h-3 w-3 text-foreground ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
                                                                             />
-                                                                            <span className="font-bold text-xs text-[#1e3a8a]">{kelas.nm_kelas}</span>
+                                                                            <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
                                                                         </div>
-                                                                        <Badge variant="secondary" className="bg-slate-100 text-[10px] text-slate-500 font-normal py-0">
+                                                                        <Badge variant="secondary" className="bg-muted text-[10px] text-muted-foreground font-normal py-0">
                                                                             {kelas.jumlah_siswa || 0}
                                                                         </Badge>
                                                                     </CommandItem>
@@ -1119,17 +1119,17 @@ export default function LegerRaporPage() {
                                     <Button
                                         onClick={handleGenerateExcel}
                                         disabled={!selectedKelas || isGenerating || isGeneratingAll}
-                                        className="w-full h-10 bg-[#1e3a8a] hover:bg-indigo-950 text-white shadow-sm transition-all font-black text-xs rounded-lg uppercase tracking-tight"
+                                        className="w-full h-8 text-xs"
                                     >
                                         {isGenerating ? (
                                             <>
                                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                MEMPROSES...
+                                                Memproses...
                                             </>
                                         ) : (
                                             <>
                                                 <Download className="mr-2 h-4 w-4" />
-                                                GENERARE & UNDUH LEGER
+                                                Generate & Unduh Leger
                                             </>
                                         )}
                                     </Button>
@@ -1138,31 +1138,31 @@ export default function LegerRaporPage() {
                         </TabsContent>
 
                         <TabsContent value="bulk" className="mt-4">
-                            <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-                                <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+                            <Card className="rounded-md border bg-card overflow-hidden">
+                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
                                     <div className="flex items-center gap-2">
-                                        <Rocket className="w-4 h-4 text-[#1e3a8a]" />
-                                        <CardTitle className="text-sm font-bold text-[#1e3a8a]">Generate Massal</CardTitle>
+                                        <Rocket className="w-4 h-4 text-foreground" />
+                                        <CardTitle className="text-sm font-bold text-foreground">Generate Massal</CardTitle>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="space-y-4 py-4 px-4">
-                                    <div className="bg-blue-50 border border-blue-100 p-3 rounded-lg flex items-start gap-2">
-                                        <Info className="w-4 h-4 text-[#1e3a8a] mt-0.5 shrink-0" />
-                                        <div className="text-[11px] text-[#1e3a8a] leading-relaxed font-medium">
+                                    <div className="bg-card border border-input p-3 rounded-lg flex items-start gap-2">
+                                        <Info className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
+                                        <div className="text-[11px] text-foreground leading-relaxed font-medium">
                                             Proses ini akan mengunduh banyak file Excel secara berurutan. Pastikan koneksi internet stabil.
                                         </div>
                                     </div>
 
                                     {isGeneratingAll && (
-                                        <div className="space-y-4 p-6 bg-slate-50 rounded-2xl border border-slate-100">
+                                        <div className="space-y-4 p-6 bg-background rounded-md border border-border">
                                             <div className="flex justify-between items-center mb-1">
-                                                <span className="text-sm font-bold text-slate-700">Progres Keseluruhan</span>
-                                                <span className="text-sm font-black text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">{progressPercentage}%</span>
+                                                <span className="text-sm font-bold text-foreground">Progres Keseluruhan</span>
+                                                <span className="text-sm font-semibold bg-muted px-1.5 py-0.5 rounded-full">{progressPercentage}%</span>
                                             </div>
-                                            <Progress value={progressPercentage} className="h-3 bg-slate-200 text-indigo-600" />
-                                            <div className="flex items-center gap-2 text-xs font-bold text-slate-500 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
-                                                <div className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
-                                                Memproses: <span className="text-indigo-700">{bulkProgress.currentClass}</span> ({bulkProgress.current}/{bulkProgress.total})
+                                            <Progress value={progressPercentage} className="h-3 bg-slate-200 text-foreground" />
+                                            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
+                                                <div className="h-2 w-2 rounded-full bg-muted-foreground" />
+                                                Memproses: <span className="text-foreground">{bulkProgress.currentClass}</span> ({bulkProgress.current}/{bulkProgress.total})
                                             </div>
                                         </div>
                                     )}
@@ -1170,7 +1170,7 @@ export default function LegerRaporPage() {
                                     <Button
                                         onClick={handleGenerateAllExcel}
                                         disabled={isGeneratingAll || isGenerating || filteredKelas.length === 0}
-                                        className="w-full h-10 bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all font-black text-xs rounded-lg uppercase tracking-tight"
+                                        className="w-full h-8 text-xs"
                                     >
                                         {isGeneratingAll ? (
                                             <>
@@ -1189,41 +1189,41 @@ export default function LegerRaporPage() {
                         </TabsContent>
 
                         <TabsContent value="all-semester" className="mt-4">
-                            <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-                                <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+                            <Card className="rounded-md border bg-card overflow-hidden">
+                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
                                     <div className="flex items-center gap-2">
-                                        <FileOutput className="w-4 h-4 text-[#1e3a8a]" />
-                                        <CardTitle className="text-sm font-bold text-[#1e3a8a]">Leger Semua Semester</CardTitle>
+                                        <FileOutput className="w-4 h-4 text-foreground" />
+                                        <CardTitle className="text-sm font-bold text-foreground">Leger Semua Semester</CardTitle>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="space-y-4 py-4 px-4">
-                                    <div className="bg-blue-50 border border-blue-100 p-3 rounded-lg flex items-start gap-2">
-                                        <Info className="w-4 h-4 text-[#1e3a8a] mt-0.5 shrink-0" />
-                                        <div className="text-[11px] text-[#1e3a8a] leading-relaxed font-medium">
+                                    <div className="bg-card border border-input p-3 rounded-lg flex items-start gap-2">
+                                        <Info className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
+                                        <div className="text-[11px] text-foreground leading-relaxed font-medium">
                                             Menggabungkan nilai siswa dari <b>semua semester</b> ke dalam satu file Excel.
                                             Header dikelompokkan per <b>mata pelajaran</b> (nama lengkap, 1 baris) dengan sub-kolom <b>SMT 1 &ndash; SMT 6</b> (template konsisten walau semester belum ada datanya) dan kolom <b>RATA-RATA</b> di tiap mapel.
                                         </div>
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-slate-500 uppercase ml-1">Pilih Unit Kelas</label>
+                                        <label className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Pilih Unit Kelas</label>
                                         <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
                                             <PopoverTrigger asChild>
                                                 <Button
                                                     variant="outline"
                                                     role="combobox"
                                                     aria-expanded={openCombobox}
-                                                    className="w-full justify-between h-10 border-blue-50 bg-slate-50 text-xs font-bold text-[#1e3a8a] transition-all"
+                                                    className="w-full justify-between h-8 border-input bg-background text-xs font-bold text-foreground transition-all"
                                                 >
                                                     <span className="truncate">
                                                         {selectedKelas
                                                             ? `${selectedKelas} (${filteredKelas.find(k => k.nm_kelas === selectedKelas)?.jumlah_siswa || 0} Siswa)`
                                                             : 'Cari dan pilih kelas...'}
                                                     </span>
-                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-[#1e3a8a]" />
+                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-foreground" />
                                                 </Button>
                                             </PopoverTrigger>
-                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-2xl border-blue-100" side="bottom" align="start" sideOffset={4}>
+                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-md border-input" side="bottom" align="start" sideOffset={4}>
                                                 <Command className="rounded-lg">
                                                     <CommandInput placeholder="Ketik nama kelas..." className="h-11" />
                                                     <CommandList className="max-h-[300px] overflow-y-auto">
@@ -1243,11 +1243,11 @@ export default function LegerRaporPage() {
                                                                     >
                                                                         <div className="flex items-center">
                                                                             <Check
-                                                                                className={`mr-3 h-3 w-3 text-[#1e3a8a] ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
+                                                                                className={`mr-3 h-3 w-3 text-foreground ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
                                                                             />
-                                                                            <span className="font-bold text-xs text-[#1e3a8a]">{kelas.nm_kelas}</span>
+                                                                            <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
                                                                         </div>
-                                                                        <Badge variant="secondary" className="bg-slate-100 text-[10px] text-slate-500 font-normal py-0">
+                                                                        <Badge variant="secondary" className="bg-muted text-[10px] text-muted-foreground font-normal py-0">
                                                                             {kelas.jumlah_siswa || 0}
                                                                         </Badge>
                                                                     </CommandItem>
@@ -1260,10 +1260,10 @@ export default function LegerRaporPage() {
                                     </div>
 
                                     {isGeneratingAllSemester && (
-                                        <div className="space-y-3 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                                        <div className="space-y-3 p-4 bg-background rounded-md border border-border">
                                             <div className="flex justify-between items-center mb-1">
-                                                <span className="text-sm font-bold text-slate-700">Mengambil Data per Semester</span>
-                                                <span className="text-sm font-black text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full">
+                                                <span className="text-sm font-bold text-foreground">Mengambil Data per Semester</span>
+                                                <span className="text-sm font-semibold bg-muted px-1.5 py-0.5 rounded-full">
                                                     {allSemesterProgress.total > 0
                                                         ? Math.round((allSemesterProgress.current / allSemesterProgress.total) * 100)
                                                         : 0}%
@@ -1273,11 +1273,11 @@ export default function LegerRaporPage() {
                                                 value={allSemesterProgress.total > 0
                                                     ? (allSemesterProgress.current / allSemesterProgress.total) * 100
                                                     : 0}
-                                                className="h-3 bg-slate-200 text-indigo-600"
+                                                className="h-3 bg-slate-200 text-foreground"
                                             />
-                                            <div className="flex items-center gap-2 text-xs font-bold text-slate-500 bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
-                                                <div className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse" />
-                                                Memproses: <span className="text-indigo-700">{allSemesterProgress.currentSemester || '...'}</span> ({allSemesterProgress.current}/{allSemesterProgress.total})
+                                            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
+                                                <div className="h-2 w-2 rounded-full bg-muted-foreground" />
+                                                Memproses: <span className="text-foreground">{allSemesterProgress.currentSemester || '...'}</span> ({allSemesterProgress.current}/{allSemesterProgress.total})
                                             </div>
                                         </div>
                                     )}
@@ -1285,12 +1285,12 @@ export default function LegerRaporPage() {
                                     <Button
                                         onClick={handleGenerateAllSemesterExcel}
                                         disabled={!selectedKelas || isGeneratingAllSemester || isGenerating || isGeneratingAll}
-                                        className="w-full h-10 bg-[#1e3a8a] hover:bg-indigo-950 text-white shadow-sm transition-all font-black text-xs rounded-lg uppercase tracking-tight"
+                                        className="w-full h-8 text-xs"
                                     >
                                         {isGeneratingAllSemester ? (
                                             <>
                                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                MEMPROSES...
+                                                Memproses...
                                             </>
                                         ) : (
                                             <>
@@ -1306,34 +1306,34 @@ export default function LegerRaporPage() {
                 </div>
 
                 <div className="space-y-4">
-                    <Card className="rounded-sm shadow-sm border border-blue-100 bg-[#1e3a8a] text-white overflow-hidden relative">
-                        <div className="absolute top-0 right-0 p-4 opacity-5">
+                    <Card className="rounded-md border bg-card overflow-hidden">
+                        <div className="absolute top-0 right-0 p-3 opacity-5">
                             <FileSpreadsheet className="w-16 h-16" />
                         </div>
-                        <CardHeader className="py-3 px-4 bg-white/5 border-b border-white/10">
-                            <CardTitle className="text-white text-xs font-black uppercase tracking-widest">Informasi Leger</CardTitle>
+                        <CardHeader className="py-2 px-3 border-b bg-muted/50">
+                            <CardTitle className="text-xs font-medium">Informasi Leger</CardTitle>
                         </CardHeader>
                         <CardContent className="space-y-3 py-4 px-4 relative z-10">
-                            <div className="flex justify-between items-center bg-white/5 p-2 rounded border border-white/10">
-                                <p className="text-[10px] uppercase font-bold text-blue-200">Semester</p>
-                                <p className="text-[10px] font-black">{activeSemester?.nama_semester || '-'}</p>
+                            <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
+                                <p className="text-[10px] text-muted-foreground">Semester</p>
+                                <p className="text-[10px] font-semibold">{activeSemester?.nama_semester || '-'}</p>
                             </div>
-                            <div className="flex justify-between items-center bg-white/5 p-2 rounded border border-white/10">
-                                <p className="text-[10px] uppercase font-bold text-blue-200">Th Ajaran</p>
-                                <p className="text-[10px] font-black">{activeSemester?.tahun_ajaran_id || '-'}</p>
+                            <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
+                                <p className="text-[10px] text-muted-foreground">Th Ajaran</p>
+                                <p className="text-[10px] font-semibold">{activeSemester?.tahun_ajaran_id || '-'}</p>
                             </div>
-                            <div className="flex items-start gap-2 mt-2 bg-blue-900/50 p-2 rounded border border-white/5">
-                                <Info className="h-3 w-3 text-blue-300 mt-0.5" />
-                                <p className="text-[10px] text-blue-100 leading-tight">
+                            <div className="flex items-start gap-2 mt-2 bg-muted/50 p-2 rounded-sm">
+                                <Info className="h-3 w-3 text-muted-foreground mt-0.5" />
+                                <p className="text-[10px] text-muted-foreground leading-tight">
                                     Mencakup Nilai Akhir, Absensi, dan Ekstrakurikuler.
                                 </p>
                             </div>
                         </CardContent>
                     </Card>
 
-                    <Alert className="bg-blue-50 border-blue-100 rounded-sm py-2">
-                        <Info className="h-3.5 w-3.5 text-[#1e3a8a]" />
-                        <AlertDescription className="text-[#1e3a8a] text-[10px] font-bold leading-tight">
+                    <Alert className="bg-card border-input rounded-md py-2">
+                        <Info className="h-3.5 w-3.5 text-muted-foreground" />
+                        <AlertDescription className="text-[11px] text-muted-foreground leading-tight">
                             Pastikan nilai sudah diposting oleh guru agar data muncul lengkap.
                         </AlertDescription>
                     </Alert>

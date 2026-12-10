@@ -763,9 +763,9 @@ export default function AdminNilaiRaporPage() {
 
     if (loading) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Nilai Rapor</h1>
+                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
                     <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
                 </div>
                 <Card>
@@ -782,9 +782,9 @@ export default function AdminNilaiRaporPage() {
 
     if (error) {
         return (
-            <div className="space-y-6">
+            <div className="space-y-3">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight">Nilai Rapor</h1>
+                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
                     <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
                 </div>
                 <Alert variant="destructive">
@@ -795,23 +795,23 @@ export default function AdminNilaiRaporPage() {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3">
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                    <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+                    <div className="h-6 w-1 bg-primary rounded-full" />
+                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
                         Cetak Nilai Rapor
                     </h1>
                 </div>
-                <p className="text-slate-500 text-[11px] ml-3 italic">
+                <p className="text-muted-foreground text-[11px] ml-3 italic">
                     Generate PDF nilai rapor siswa untuk seluruh kelas reguler.
                 </p>
             </div>
 
             {/* Kelas Selection Card */}
-            <Card className="rounded-sm shadow-sm border border-blue-100">
-                <CardHeader className="py-2 px-4 bg-slate-50/50 border-b">
-                    <CardTitle className="text-xs font-bold text-[#1e3a8a]">Pilih Kelas</CardTitle>
+            <Card className="rounded-md border bg-card">
+                <CardHeader className="py-2 px-4 bg-background/50 border-b">
+                    <CardTitle className="text-xs font-bold text-foreground">Pilih Kelas</CardTitle>
                 </CardHeader>
                 <CardContent className="py-3 px-4">
                     <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
@@ -820,7 +820,7 @@ export default function AdminNilaiRaporPage() {
                                 variant="outline"
                                 role="combobox"
                                 aria-expanded={openCombobox}
-                                className="h-9 w-full justify-between text-xs font-bold text-[#1e3a8a] bg-slate-50 border-blue-100"
+                                className="h-9 w-full justify-between text-xs font-bold text-foreground bg-background border-input"
                             >
                                 {selectedKelas
                                     ? kelasList.find(k => k.rombongan_belajar_id === selectedKelas)?.nm_kelas +
@@ -868,22 +868,22 @@ export default function AdminNilaiRaporPage() {
 
             {/* Margin Settings Card */}
             {currentUser?.ptk_id && (
-                <Card className="rounded-sm shadow-sm border border-blue-100 mt-4">
-                    <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+                <Card className="rounded-md border bg-card mt-3">
+                    <CardHeader className="py-3 px-4 bg-background/50 border-b">
                         <div className="flex items-center gap-2">
-                            <SettingsIcon className="h-4 w-4 text-[#1e3a8a]" />
-                            <CardTitle className="text-sm font-bold text-[#1e3a8a]">Pengaturan Margin PDF (mm)</CardTitle>
+                            <SettingsIcon className="h-4 w-4 text-foreground" />
+                            <CardTitle className="text-sm font-bold text-foreground">Pengaturan Margin PDF (mm)</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="py-3 px-4">
                         <div className="grid gap-x-4 gap-y-3 md:grid-cols-5">
                             <div className="space-y-1">
-                                <Label htmlFor="margin_top" className="text-[10px] font-bold text-slate-500 uppercase ml-1">Atas</Label>
+                                <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Atas</Label>
                                 <Input
                                     id="margin_top"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-blue-100 focus:ring-[#1e3a8a]"
+                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
                                     value={marginSettings.margin_top}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -891,12 +891,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-slate-500 uppercase ml-1">Bawah</Label>
+                                <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Bawah</Label>
                                 <Input
                                     id="margin_bottom"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-blue-100 focus:ring-[#1e3a8a]"
+                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
                                     value={marginSettings.margin_bottom}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -904,12 +904,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_left" className="text-[10px] font-bold text-slate-500 uppercase ml-1">Kiri</Label>
+                                <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Kiri</Label>
                                 <Input
                                     id="margin_left"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-blue-100 focus:ring-[#1e3a8a]"
+                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
                                     value={marginSettings.margin_left}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -917,12 +917,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_right" className="text-[10px] font-bold text-slate-500 uppercase ml-1">Kanan</Label>
+                                <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Kanan</Label>
                                 <Input
                                     id="margin_right"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-blue-100 focus:ring-[#1e3a8a]"
+                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
                                     value={marginSettings.margin_right}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -930,10 +930,10 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-slate-500 uppercase ml-1">Layout TTD</Label>
+                                <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Layout TTD</Label>
                                 <select 
                                     id="ttd_layout"
-                                    className="flex h-8 w-full rounded-md border border-blue-100 bg-slate-50 px-3 py-1 text-xs font-bold focus:ring-[#1e3a8a] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-xs font-bold focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                                     value={marginSettings.ttd_layout}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, ttd_layout: e.target.value })}
                                     disabled={savingMargin}
@@ -945,7 +945,7 @@ export default function AdminNilaiRaporPage() {
                         </div>
 
                         <div className="mt-4 flex justify-end">
-                            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-[#1e3a8a] hover:bg-indigo-900 text-xs font-bold">
+                            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 text-xs font-bold">
                                 {savingMargin ? (
                                     <>
                                         <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -963,11 +963,11 @@ export default function AdminNilaiRaporPage() {
             {/* Student List Card */}
             {selectedKelas && (
                 <Card>
-                    <CardHeader className="py-3 px-4 bg-slate-50/50 border-b">
+                    <CardHeader className="py-3 px-4 bg-background/50 border-b">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                                <FileText className="h-4 w-4 text-[#1e3a8a]" />
-                                <CardTitle className="text-sm font-bold text-[#1e3a8a]">Daftar Siswa</CardTitle>
+                                <FileText className="h-4 w-4 text-foreground" />
+                                <CardTitle className="text-sm font-bold text-foreground">Daftar Siswa</CardTitle>
                             </div>
 
                             {/* Bulk Generate Button */}
@@ -976,7 +976,7 @@ export default function AdminNilaiRaporPage() {
                                     <Button
                                         onClick={handleGenerateBulkPDFs}
                                         size="sm"
-                                        className="bg-[#1e3a8a] hover:bg-indigo-900 text-[10px] font-black shadow-md"
+                                        className="bg-primary hover:bg-primary/90 text-primary-foreground text-[11px]"
                                         disabled={generatingBulk || siswaList.length === 0}
                                     >
                                         {generatingBulk ? (
@@ -1007,13 +1007,13 @@ export default function AdminNilaiRaporPage() {
                             <>
                                 <div className="rounded-md border mt-2">
                                     <Table>
-                                    <TableHeader className="bg-[#1e3a8a]">
+                                    <TableHeader className="bg-muted/50">
                                             <TableRow className="hover:bg-transparent border-none">
-                                                <TableHead className="text-white font-bold w-[40px] border-r border-white/10 text-center uppercase text-[10px] py-1.5 px-2">No</TableHead>
-                                                <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3 font-black">Nama Lengkap</TableHead>
-                                                <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3 text-center">NIS</TableHead>
-                                                <TableHead className="text-white font-bold border-r border-white/10 uppercase text-[10px] py-1.5 px-3 text-center">Kelas</TableHead>
-                                                <TableHead className="text-white font-bold text-right uppercase text-[10px] py-1.5 px-3">Aksi</TableHead>
+                                                <TableHead className="w-[40px] text-center">No</TableHead>
+                                                <TableHead>Nama Lengkap</TableHead>
+                                                <TableHead>NIS</TableHead>
+                                                <TableHead>Kelas</TableHead>
+                                                <TableHead className="text-right pr-3">Aksi</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
@@ -1031,16 +1031,16 @@ export default function AdminNilaiRaporPage() {
                                                     const paginatedSiswa = siswaList.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
                                                     return paginatedSiswa.map((siswa, index) => (
-                                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-slate-50/50">
-                                                            <TableCell className="text-center font-bold text-slate-500 py-1.5 text-xs border-r">{startIndex + index + 1}</TableCell>
-                                                            <TableCell className="font-bold text-[#1e3a8a] py-1.5 text-sm border-r leading-tight">{siswa.nm_siswa}</TableCell>
-                                                            <TableCell className="text-center text-xs font-medium text-slate-600 py-1.5 border-r">{siswa.nis}</TableCell>
-                                                            <TableCell className="text-center text-xs font-bold text-indigo-600 py-1.5 border-r">{siswa.nm_kelas || '-'}</TableCell>
+                                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-background/50">
+                                                            <TableCell className="text-center font-bold text-muted-foreground py-1.5 text-xs border-r">{startIndex + index + 1}</TableCell>
+                                                            <TableCell className="font-bold text-foreground py-1.5 text-sm border-r leading-tight">{siswa.nm_siswa}</TableCell>
+                                                            <TableCell className="text-center text-xs font-medium text-muted-foreground py-1.5 border-r">{siswa.nis}</TableCell>
+                                                            <TableCell className="text-center text-xs font-bold text-foreground py-1.5 border-r">{siswa.nm_kelas || '-'}</TableCell>
                                                             <TableCell className="text-right py-1 px-3">
                                                                 <Button
                                                                     onClick={() => handleGeneratePDF(siswa)}
                                                                     size="sm"
-                                                                    className="h-7 px-3 bg-[#1e3a8a] hover:bg-indigo-950 text-[10px] font-black shadow-sm"
+                                                                    className="h-7 px-3 bg-primary hover:bg-primary/90 text-[10px] font-semibold shadow-sm"
                                                                     disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                                 >
                                                                     {generatingPdf === siswa.peserta_didik_id ? (
@@ -1100,7 +1100,7 @@ export default function AdminNilaiRaporPage() {
                                                                     variant={currentPage === page ? "default" : "outline"}
                                                                     size="sm"
                                                                     onClick={() => setCurrentPage(page)}
-                                                                    className={currentPage === page ? "bg-[#1e3a8a] hover:bg-indigo-900 w-8 h-8 text-xs font-bold" : "w-8 h-8 text-xs"}
+                                                                    className={currentPage === page ? "bg-primary hover:bg-primary/90 w-8 h-8 text-xs font-bold" : "w-8 h-8 text-xs"}
                                                                 >
                                                                     {page}
                                                                 </Button>
@@ -1164,12 +1164,12 @@ export default function AdminNilaiRaporPage() {
                     </DialogHeader>
                     <div className="bg-slate-950 text-slate-50 p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-slate-800">
                         {debugLogs.length === 0 ? (
-                            <p className="text-slate-500 italic">Belum ada log Admin. Silakan coba generate PDF.</p>
+                            <p className="text-muted-foreground italic">Belum ada log Admin. Silakan coba generate PDF.</p>
                         ) : (
                             debugLogs.map((log, i) => (
                                 <div key={i} className={
                                     log.includes('!!!') || log.includes('!!') ? 'text-red-400 font-bold' : 
-                                    log.includes('===') ? 'text-blue-400 font-bold border-b border-slate-800 pb-1 mt-2' : 
+                                    log.includes('===') ? 'text-foreground font-bold border-b pb-1 mt-2' : 
                                     log.includes('SUKSES') || log.includes('[OK]') ? 'text-green-400 font-bold' : ''
                                 }>
                                     {log}

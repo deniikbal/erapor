@@ -47,7 +47,7 @@ export default function DashboardLayout({
             <Separator orientation="vertical" className="mr-2 h-4" />
             <Header />
           </header>
-          <main className="flex-1 overflow-y-auto overflow-x-hidden min-w-0 bg-muted/40 p-4 lg:p-6">
+          <main className="flex-1 overflow-y-auto overflow-x-hidden min-w-0 bg-muted/40 p-3 lg:p-4">
             {children}
           </main>
         </SidebarInset>

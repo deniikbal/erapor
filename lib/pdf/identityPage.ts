@@ -120,7 +120,7 @@ export async function generateIdentityPage(
   
   addRow('11.', 'Diterima di sekolah ini', '');
   addRow('', 'Di kelas', student.diterima_kelas || 'X');
-  addRow('', 'Pada tanggal', '14 Juli 2025');
+  addRow('', 'Pada tanggal', '01 Juli 2026');
   
   addRow('12.', 'Nama Orang Tua', '');
   addRow('', 'a. Ayah', capitalizeWords(student.nm_ayah), true);
@@ -172,7 +172,7 @@ export async function generateIdentityPage(
     ? schoolData.kab_kota.replace(/^Kab\. |^Kota /, '').trim()
     : 'Bantarujeg';
   
-  doc.text(`${tempat}, 14 Juli 2025`, signatureX, yPos);
+  doc.text(`${tempat}, 01 Juli 2026`, signatureX, yPos);
   yPos += 5;
   doc.text('Kepala Sekolah', signatureX, yPos);
   

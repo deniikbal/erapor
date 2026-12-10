@@ -246,16 +246,16 @@ export default function GuruUpdateDataSiswaPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
+            
             <Skeleton className="h-7 w-64" />
           </div>
           <Skeleton className="h-4 w-96 ml-3" />
         </div>
-        <Card className="rounded-sm border-blue-100 shadow-sm">
-          <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b">
+        <Card className="rounded-sm border-input shadow-sm">
+          <CardHeader className="py-2.5 px-4 bg-background/50 border-b">
             <Skeleton className="h-5 w-48" />
           </CardHeader>
           <CardContent className="pt-4">
@@ -268,13 +268,12 @@ export default function GuruUpdateDataSiswaPage() {
 
   if (error) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-            <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">Update Data Siswa</h1>
+          <div>
+                <h1 className="text-base font-semibold">Update Data Siswa</h1>
           </div>
-          <p className="text-slate-500 text-[11px] ml-3 italic">Terjadi kesalahan pada sistem.</p>
+          <p className="text-muted-foreground text-[11px] ml-3 italic">Terjadi kesalahan pada sistem.</p>
         </div>
         <Alert variant="destructive" className="rounded-sm border-red-200">
           <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
@@ -284,77 +283,76 @@ export default function GuruUpdateDataSiswaPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       {/* Header Halaman */}
       <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-          <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+        <div>
+                <h1 className="text-base font-semibold">
             Update Data Siswa
           </h1>
         </div>
-        <p className="text-slate-500 text-[11px] ml-3 italic">
+        <p className="text-muted-foreground text-[11px] ml-3 italic">
           Lengkapi dan perbarui data profil siswa yang Anda wali kelasi ({siswaList.length} siswa).
         </p>
       </div>
 
-      <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-        <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b flex flex-row items-center justify-between">
+      <Card className="rounded-md border bg-card overflow-hidden bg-white">
+        <CardHeader className="py-2.5 px-4 bg-background/50 border-b flex flex-row items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#1e3a8a]" />
-            <CardTitle className="text-sm font-bold text-[#1e3a8a]">Daftar Siswa Wali Kelas</CardTitle>
+            <Users className="h-4 w-4 text-foreground" />
+            <CardTitle className="text-sm font-bold text-foreground">Daftar Siswa Wali Kelas</CardTitle>
           </div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">KELAS: {siswaList[0]?.nm_kelas || '-'}</p>
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight">KELAS: {siswaList[0]?.nm_kelas || '-'}</p>
         </CardHeader>
         <CardContent className="pt-4">
           {/* Search */}
           <div className="mb-3 flex items-center gap-2">
             <div className="relative max-w-sm w-full">
-              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 placeholder="Cari nama siswa..."
                 value={searchNama}
                 onChange={(e) => setSearchNama(e.target.value)}
-                className="pl-8 h-8 text-xs border-slate-200"
+                className="pl-8 h-8 text-xs border-border"
               />
             </div>
           </div>
 
           {/* Table Container */}
-          <div className="rounded-sm border border-slate-100 overflow-hidden hidden md:block">
+          <div className="rounded-sm border border-border overflow-hidden hidden md:block">
             <Table>
-              <TableHeader className="bg-[#1e3a8a]">
-                <TableRow className="hover:bg-transparent border-none">
-                  <TableHead className="w-[50px] text-white font-bold text-[10px] h-9 uppercase tracking-wider pl-4">No</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">NIS / NISN</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Nama Siswa</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Jenis Kelamin</TableHead>
-                  <TableHead className="w-[80px] text-center text-white font-bold text-[10px] h-9 uppercase tracking-wider pr-4">Aksi</TableHead>
+              <TableHeader className="bg-muted/50">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-[50px] pl-3">No</TableHead>
+                  <TableHead>NIS / NISN</TableHead>
+                  <TableHead>Nama Siswa</TableHead>
+                  <TableHead>Jenis Kelamin</TableHead>
+                  <TableHead className="w-[80px] text-center pr-3">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {currentItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center py-8 text-slate-400 text-xs italic">
+                    <TableCell colSpan={5} className="text-center py-8 text-muted-foreground text-xs italic">
                       {searchNama ? 'Tidak ada siswa yang sesuai pencarian' : 'Tidak ada data siswa'}
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((siswa, index) => (
-                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-slate-50 transition-colors">
-                      <TableCell className="py-1.5 pl-4 text-xs font-medium text-slate-400">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="py-1.5 text-xs text-slate-600 font-medium">
+                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors">
+                      <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="py-1.5 text-xs text-muted-foreground font-medium">
                         <div>{siswa.nis || '-'}</div>
-                        <div className="text-[10px] text-slate-400">{siswa.nisn || '-'}</div>
+                        <div className="text-[10px] text-muted-foreground">{siswa.nisn || '-'}</div>
                       </TableCell>
-                      <TableCell className="py-1.5 font-bold text-[#1e3a8a] text-xs uppercase tracking-tight">{siswa.nm_siswa}</TableCell>
-                      <TableCell className="py-1.5 text-xs text-slate-600 italic">{siswa.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</TableCell>
+                      <TableCell className="py-1.5 font-bold text-foreground text-xs uppercase tracking-tight">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="py-1.5 text-xs text-muted-foreground italic">{siswa.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</TableCell>
                       <TableCell className="text-center py-1.5 pr-4">
                         <Button
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
                           variant="ghost"
-                          className="h-7 w-7 p-0 text-[#1e3a8a] hover:bg-blue-50 hover:text-blue-700"
+                          className="h-7 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
@@ -369,27 +367,27 @@ export default function GuruUpdateDataSiswaPage() {
           {/* Mobile View */}
           <div className="md:hidden space-y-3">
             {currentItems.length === 0 ? (
-              <div className="text-center py-8 text-slate-400 text-xs italic border rounded-sm">
+              <div className="text-center py-8 text-muted-foreground text-xs italic border rounded-sm">
                 {searchNama ? 'Tidak ada siswa yang sesuai pencarian' : 'Tidak ada data siswa'}
               </div>
             ) : (
               currentItems.map((siswa, index) => (
-                <div key={siswa.peserta_didik_id} className="p-3 border border-blue-50 rounded-sm bg-slate-50/30">
+                <div key={siswa.peserta_didik_id} className="p-3 border border-blue-50 rounded-sm bg-background/30">
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="h-6 w-6 rounded-full bg-blue-50 flex items-center justify-center text-[#1e3a8a] text-[10px] font-bold border border-blue-100">
+                      <div className="h-6 w-6 rounded-full bg-blue-50 flex items-center justify-center text-foreground text-[10px] font-bold border border-input">
                         {indexOfFirstItem + index + 1}
                       </div>
                       <div>
-                        <div className="text-xs font-bold text-[#1e3a8a] uppercase">{siswa.nm_siswa}</div>
-                        <div className="text-[10px] text-slate-400 font-medium">NIS: {siswa.nis}</div>
+                        <div className="text-xs font-bold text-foreground ">{siswa.nm_siswa}</div>
+                        <div className="text-[10px] text-muted-foreground font-medium">NIS: {siswa.nis}</div>
                       </div>
                     </div>
                     <Button
                       onClick={() => handleEditClick(siswa)}
                       size="sm"
                       variant="outline"
-                      className="h-7 text-[10px] font-bold border-slate-200"
+                      className="h-7 text-[10px] font-bold border-border"
                     >
                       EDIT
                     </Button>
@@ -397,12 +395,12 @@ export default function GuruUpdateDataSiswaPage() {
                   <Separator className="bg-slate-100" />
                   <div className="mt-2 grid grid-cols-2 gap-2 text-[10px]">
                     <div>
-                      <span className="text-slate-400 font-medium mr-1">JK:</span>
-                      <span className="text-slate-600 font-bold">{siswa.jenis_kelamin || '-'}</span>
+                      <span className="text-muted-foreground font-medium mr-1">JK:</span>
+                      <span className="text-muted-foreground font-bold">{siswa.jenis_kelamin || '-'}</span>
                     </div>
                     <div>
-                      <span className="text-slate-400 font-medium mr-1">KELAS:</span>
-                      <span className="text-slate-600 font-bold">{siswa.nm_kelas || '-'}</span>
+                      <span className="text-muted-foreground font-medium mr-1">KELAS:</span>
+                      <span className="text-muted-foreground font-bold">{siswa.nm_kelas || '-'}</span>
                     </div>
                   </div>
                 </div>
@@ -413,8 +411,8 @@ export default function GuruUpdateDataSiswaPage() {
           {/* Pagination */}
           {totalPages > 1 && (
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 pb-2">
-              <div className="text-[11px] text-slate-500 font-medium">
-                Menampilkan <span className="font-bold text-[#1e3a8a]">{indexOfFirstItem + 1}</span> - <span className="font-bold text-[#1e3a8a]">{Math.min(indexOfLastItem, filteredSiswa.length)}</span> dari <span className="font-bold text-[#1e3a8a]">{filteredSiswa.length}</span> siswa
+              <div className="text-[11px] text-muted-foreground font-medium">
+                Menampilkan <span className="font-bold text-foreground">{indexOfFirstItem + 1}</span> - <span className="font-bold text-foreground">{Math.min(indexOfLastItem, filteredSiswa.length)}</span> dari <span className="font-bold text-foreground">{filteredSiswa.length}</span> siswa
               </div>
               <div className="flex items-center gap-1">
                 <Button
@@ -422,7 +420,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-7 text-[10px] font-bold border-slate-200"
+                  className="h-7 text-[10px] font-bold border-border"
                 >
                   <ChevronLeft className="h-3 w-3 mr-1" />
                   PREV
@@ -442,8 +440,8 @@ export default function GuruUpdateDataSiswaPage() {
                             size="sm"
                             onClick={() => paginate(pageNum)}
                             className={currentPage === pageNum 
-                              ? "bg-[#1e3a8a] hover:bg-black h-7 w-7 p-0 text-[10px] font-bold border-none" 
-                              : "h-7 w-7 p-0 text-[10px] font-bold border-slate-200"}
+                              ? "bg-primary hover:bg-black h-7 w-7 p-0 text-[10px] font-bold border-none" 
+                              : "h-7 w-7 p-0 text-[10px] font-bold border-border"}
                           >
                             {pageNum}
                           </Button>
@@ -460,7 +458,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-7 text-[10px] font-bold border-slate-200"
+                  className="h-7 text-[10px] font-bold border-border"
                 >
                   NEXT
                   <ChevronRight className="h-3 w-3 ml-1" />
@@ -474,104 +472,104 @@ export default function GuruUpdateDataSiswaPage() {
       {/* Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-4xl p-0 overflow-hidden border-none shadow-2xl rounded-md">
-          <DialogHeader className="py-3 px-6 bg-[#1e3a8a] text-white">
+          <DialogHeader className="border-b px-4 py-3">
             <div className="flex items-center gap-2">
-              <UserCog className="h-5 w-5 text-blue-200" />
-              <DialogTitle className="text-white text-base">Edit Data Siswa</DialogTitle>
+              <UserCog className="h-5 w-5 text-muted-foreground" />
+              <DialogTitle className="text-sm font-semibold">Edit Data Siswa</DialogTitle>
             </div>
-            <DialogDescription className="text-blue-100 text-[11px] italic">
+            <DialogDescription className="text-[11px] text-muted-foreground">
               Formulir pembaruan data profil dan pelengkap siswa.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="max-h-[70vh] overflow-y-auto px-6 py-4 space-y-6">
+          <div className="max-h-[70vh] overflow-y-auto px-6 py-4 space-y-3">
             {/* Section: Data Utama */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-blue-50 pb-1">
-                <GraduationCap className="h-4 w-4 text-[#1e3a8a]" />
-                <h3 className="text-[11px] font-black uppercase text-[#1e3a8a] tracking-wider">Data Identitas Siswa</h3>
+                <GraduationCap className="h-4 w-4 text-foreground" />
+                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Identitas Siswa</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-3">
                 <div className="space-y-1 md:col-span-3">
-                  <Label htmlFor="peserta_didik_id" className="text-[10px] font-bold uppercase text-slate-500">ID Peserta Didik</Label>
+                  <Label htmlFor="peserta_didik_id" className="text-[10px] font-bold uppercase text-muted-foreground">ID Peserta Didik</Label>
                   <Input
                     id="peserta_didik_id"
                     value={selectedSiswa?.peserta_didik_id || ''}
                     readOnly
                     disabled
-                    className="h-8 bg-slate-50 font-mono text-[10px] border-slate-200 text-slate-400"
+                    className="h-8 bg-background font-mono text-[10px] border-border text-muted-foreground"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nm_siswa" className="text-[10px] font-bold uppercase text-slate-500">Nama Lengkap *</Label>
+                  <Label htmlFor="nm_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Lengkap *</Label>
                   <Input
                     id="nm_siswa"
                     value={formDataSiswa.nm_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_siswa: e.target.value })}
                     disabled={isSaving}
                     placeholder="Nama lengkap siswa"
-                    className="h-8 text-xs border-slate-200 font-bold text-[#1e3a8a]"
+                    className="h-8 text-xs border-border font-bold text-foreground"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nis" className="text-[10px] font-bold uppercase text-slate-500">NIS (Nomor Induk) *</Label>
+                  <Label htmlFor="nis" className="text-[10px] font-bold uppercase text-muted-foreground">NIS (Nomor Induk) *</Label>
                   <Input
                     id="nis"
                     value={formDataSiswa.nis}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nis: e.target.value })}
                     disabled={isSaving}
                     placeholder="NIS"
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nisn" className="text-[10px] font-bold uppercase text-slate-500">NISN (Nasional)</Label>
+                  <Label htmlFor="nisn" className="text-[10px] font-bold uppercase text-muted-foreground">NISN (Nasional)</Label>
                   <Input
                     id="nisn"
                     value={formDataSiswa.nisn}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nisn: e.target.value })}
                     disabled={isSaving}
                     placeholder="NISN"
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tempat_lahir" className="text-[10px] font-bold uppercase text-slate-500">Tempat Lahir</Label>
+                  <Label htmlFor="tempat_lahir" className="text-[10px] font-bold uppercase text-muted-foreground">Tempat Lahir</Label>
                   <Input
                     id="tempat_lahir"
                     value={formDataSiswa.tempat_lahir}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, tempat_lahir: e.target.value })}
                     disabled={isSaving}
                     placeholder="Kota/Kab"
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tanggal_lahir" className="text-[10px] font-bold uppercase text-slate-500">Tanggal Lahir</Label>
+                  <Label htmlFor="tanggal_lahir" className="text-[10px] font-bold uppercase text-muted-foreground">Tanggal Lahir</Label>
                   <Input
                     id="tanggal_lahir"
                     type="date"
                     value={formDataSiswa.tanggal_lahir}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, tanggal_lahir: e.target.value })}
                     disabled={isSaving}
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="jenis_kelamin" className="text-[10px] font-bold uppercase text-slate-500">Jenis Kelamin</Label>
+                  <Label htmlFor="jenis_kelamin" className="text-[10px] font-bold uppercase text-muted-foreground">Jenis Kelamin</Label>
                   <Select
                     value={formDataSiswa.jenis_kelamin}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, jenis_kelamin: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="jenis_kelamin" className="h-8 text-xs border-slate-200">
+                    <SelectTrigger id="jenis_kelamin" className="h-8 text-xs border-border">
                       <SelectValue placeholder="Pilih JK" />
                     </SelectTrigger>
                     <SelectContent>
@@ -582,13 +580,13 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="agama" className="text-[10px] font-bold uppercase text-slate-500">Agama</Label>
+                  <Label htmlFor="agama" className="text-[10px] font-bold uppercase text-muted-foreground">Agama</Label>
                   <Select
                     value={formDataSiswa.agama}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, agama: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="agama" className="h-8 text-xs border-slate-200">
+                    <SelectTrigger id="agama" className="h-8 text-xs border-border">
                       <SelectValue placeholder="Pilih Agama" />
                     </SelectTrigger>
                     <SelectContent>
@@ -603,26 +601,26 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_siswa" className="text-[10px] font-bold uppercase text-slate-500">Telepon Siswa</Label>
+                  <Label htmlFor="telepon_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Telepon Siswa</Label>
                   <Input
                     id="telepon_siswa"
                     value={formDataSiswa.telepon_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, telepon_siswa: e.target.value })}
                     disabled={isSaving}
                     placeholder="08..."
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1 md:col-span-2">
-                  <Label htmlFor="alamat_siswa" className="text-[10px] font-bold uppercase text-slate-500">Alamat Lengkap Siswa</Label>
+                  <Label htmlFor="alamat_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Alamat Lengkap Siswa</Label>
                   <Input
                     id="alamat_siswa"
                     value={formDataSiswa.alamat_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, alamat_siswa: e.target.value })}
                     disabled={isSaving}
                     placeholder="Jl. ..."
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
               </div>
@@ -631,57 +629,57 @@ export default function GuruUpdateDataSiswaPage() {
             {/* Section: Data Orang Tua */}
             <div className="space-y-4">
                <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
-                <Users className="h-4 w-4 text-[#1e3a8a]" />
-                <h3 className="text-[11px] font-black uppercase text-[#1e3a8a] tracking-wider">Data Orang Tua</h3>
+                <Users className="h-4 w-4 text-foreground" />
+                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Orang Tua</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="space-y-3 p-3 bg-slate-50/50 rounded-sm border border-slate-100">
+                <div className="space-y-3 p-3 bg-background/50 rounded-sm border border-border">
                   <div className="space-y-1">
-                    <Label htmlFor="nm_ayah" className="text-[10px] font-bold uppercase text-slate-500">Nama Ayah</Label>
+                    <Label htmlFor="nm_ayah" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Ayah</Label>
                     <Input
                       id="nm_ayah"
                       value={formDataSiswa.nm_ayah}
                       onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_ayah: e.target.value })}
                       disabled={isSaving}
                       placeholder="Nama ayah"
-                      className="h-8 text-xs border-slate-200"
+                      className="h-8 text-xs border-border"
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="pekerjaan_ayah" className="text-[10px] font-bold uppercase text-slate-500">Pekerjaan Ayah</Label>
+                    <Label htmlFor="pekerjaan_ayah" className="text-[10px] font-bold uppercase text-muted-foreground">Pekerjaan Ayah</Label>
                     <Input
                       id="pekerjaan_ayah"
                       value={formDataSiswa.pekerjaan_ayah}
                       onChange={(e) => setFormDataSiswa({ ...formDataSiswa, pekerjaan_ayah: e.target.value })}
                       disabled={isSaving}
                       placeholder="Pekerjaan"
-                      className="h-8 text-xs border-slate-200"
+                      className="h-8 text-xs border-border"
                     />
                   </div>
                 </div>
 
-                <div className="space-y-3 p-3 bg-slate-50/50 rounded-sm border border-slate-100">
+                <div className="space-y-3 p-3 bg-background/50 rounded-sm border border-border">
                   <div className="space-y-1">
-                    <Label htmlFor="nm_ibu" className="text-[10px] font-bold uppercase text-slate-500">Nama Ibu</Label>
+                    <Label htmlFor="nm_ibu" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Ibu</Label>
                     <Input
                       id="nm_ibu"
                       value={formDataSiswa.nm_ibu}
                       onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_ibu: e.target.value })}
                       disabled={isSaving}
                       placeholder="Nama ibu"
-                      className="h-8 text-xs border-slate-200"
+                      className="h-8 text-xs border-border"
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="pekerjaan_ibu" className="text-[10px] font-bold uppercase text-slate-500">Pekerjaan Ibu</Label>
+                    <Label htmlFor="pekerjaan_ibu" className="text-[10px] font-bold uppercase text-muted-foreground">Pekerjaan Ibu</Label>
                     <Input
                       id="pekerjaan_ibu"
                       value={formDataSiswa.pekerjaan_ibu}
                       onChange={(e) => setFormDataSiswa({ ...formDataSiswa, pekerjaan_ibu: e.target.value })}
                       disabled={isSaving}
                       placeholder="Pekerjaan"
-                      className="h-8 text-xs border-slate-200"
+                      className="h-8 text-xs border-border"
                     />
                   </div>
                 </div>
@@ -691,19 +689,19 @@ export default function GuruUpdateDataSiswaPage() {
             {/* Section: Data Pelengkap */}
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
-                <UserCog className="h-4 w-4 text-[#1e3a8a]" />
-                <h3 className="text-[11px] font-black uppercase text-[#1e3a8a] tracking-wider">Data Pelengkap Riwayat</h3>
+                <UserCog className="h-4 w-4 text-foreground" />
+                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Pelengkap Riwayat</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-3 text-xs">
                 <div className="space-y-1">
-                  <Label htmlFor="status_dalam_kel" className="text-[10px] font-bold uppercase text-slate-500">Status Keluarga</Label>
+                  <Label htmlFor="status_dalam_kel" className="text-[10px] font-bold uppercase text-muted-foreground">Status Keluarga</Label>
                   <Select
                     value={formDataPelengkap.status_dalam_kel}
                     onValueChange={(value) => setFormDataPelengkap({ ...formDataPelengkap, status_dalam_kel: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="status_dalam_kel" className="h-8 text-xs border-slate-200">
+                    <SelectTrigger id="status_dalam_kel" className="h-8 text-xs border-border">
                       <SelectValue placeholder="Pilih status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -715,62 +713,62 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="anak_ke" className="text-[10px] font-bold uppercase text-slate-500">Anak Ke-</Label>
+                  <Label htmlFor="anak_ke" className="text-[10px] font-bold uppercase text-muted-foreground">Anak Ke-</Label>
                   <Input
                     id="anak_ke"
                     placeholder="0"
                     value={formDataPelengkap.anak_ke}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, anak_ke: e.target.value })}
                     disabled={isSaving}
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="sekolah_asal" className="text-[10px] font-bold uppercase text-slate-500">Sekolah Asal</Label>
+                  <Label htmlFor="sekolah_asal" className="text-[10px] font-bold uppercase text-muted-foreground">Sekolah Asal</Label>
                   <Input
                     id="sekolah_asal"
                     value={formDataPelengkap.sekolah_asal}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, sekolah_asal: e.target.value })}
                     disabled={isSaving}
                     placeholder="SMP/MTs..."
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="diterima_kelas" className="text-[10px] font-bold uppercase text-slate-500">Diterima di Kelas</Label>
+                  <Label htmlFor="diterima_kelas" className="text-[10px] font-bold uppercase text-muted-foreground">Diterima di Kelas</Label>
                   <Input
                     id="diterima_kelas"
                     placeholder="X / XI / XII"
                     value={formDataPelengkap.diterima_kelas}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, diterima_kelas: e.target.value })}
                     disabled={isSaving}
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_ortu" className="text-[10px] font-bold uppercase text-slate-500">Telepon Orang Tua</Label>
+                  <Label htmlFor="telepon_ortu" className="text-[10px] font-bold uppercase text-muted-foreground">Telepon Orang Tua</Label>
                   <Input
                     id="telepon_ortu"
                     value={formDataPelengkap.telepon_ortu}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, telepon_ortu: e.target.value })}
                     disabled={isSaving}
                     placeholder="08..."
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
 
                 <div className="space-y-1 md:col-span-3">
-                  <Label htmlFor="alamat_ortu" className="text-[10px] font-bold uppercase text-slate-500">Alamat Orang Tua</Label>
+                  <Label htmlFor="alamat_ortu" className="text-[10px] font-bold uppercase text-muted-foreground">Alamat Orang Tua</Label>
                   <Input
                     id="alamat_ortu"
                     value={formDataPelengkap.alamat_ortu}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, alamat_ortu: e.target.value })}
                     disabled={isSaving}
                     placeholder="Sesuai domisili ortu..."
-                    className="h-8 text-xs border-slate-200"
+                    className="h-8 text-xs border-border"
                   />
                 </div>
               </div>
@@ -783,13 +781,13 @@ export default function GuruUpdateDataSiswaPage() {
             )}
           </div>
 
-          <DialogFooter className="px-6 py-3 bg-slate-50 border-t flex items-center justify-between flex-row">
+          <DialogFooter className="px-6 py-3 bg-background border-t flex items-center justify-between flex-row">
             <Button
               type="button"
               variant="outline"
               onClick={() => setIsModalOpen(false)}
               disabled={isSaving}
-              className="h-8 text-[11px] font-bold uppercase border-slate-200"
+              className="h-8 text-[11px] font-bold uppercase border-border"
             >
               <X className="mr-1.5 h-3 w-3" />
               Batal
@@ -798,7 +796,7 @@ export default function GuruUpdateDataSiswaPage() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="h-8 text-[11px] font-bold uppercase bg-[#1e3a8a] text-white hover:bg-black"
+              className="h-8 text-[11px] font-bold uppercase bg-primary text-primary-foreground hover:bg-black"
             >
               {isSaving ? (
                 <>

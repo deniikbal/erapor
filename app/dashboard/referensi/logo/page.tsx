@@ -259,12 +259,12 @@ export default function DataLogoPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
           <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
         </div>
-        <Card className="rounded-sm border-l-4 border-l-[#1e3a8a]">
+        <Card className="rounded-md">
           <CardHeader>
             <Skeleton className="h-6 w-48" />
           </CardHeader>
@@ -278,7 +278,7 @@ export default function DataLogoPage() {
 
   if (error) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
           <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
@@ -291,24 +291,24 @@ export default function DataLogoPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
         <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
       </div>
 
       <form onSubmit={handleSubmit}>
-        <Card className="rounded-sm border-l-4 border-l-[#1e3a8a]">
+        <Card className="rounded-md">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <ImageIcon className="h-5 w-5 text-primary" />
+              <ImageIcon className="h-5 w-5 text-foreground" />
               <CardTitle>Upload Logo</CardTitle>
             </div>
             <CardDescription>
               Upload logo pemda, logo sekolah, tanda tangan kepala sekolah, dan kop sekolah
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-3">
             {/* Sekolah Selector */}
             <div className="space-y-2">
               <Label htmlFor="sekolah_id">Pilih Sekolah *</Label>
@@ -384,7 +384,7 @@ export default function DataLogoPage() {
               <Button
                 type="submit"
                 disabled={uploading}
-                className="bg-[#1e3a8a] hover:bg-[#1e3a8a]/90 text-white"
+                className="bg-primary hover:bg-primary/90 text-white"
               >
                 {uploading ? (
                   <>

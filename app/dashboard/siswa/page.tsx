@@ -317,27 +317,21 @@ export default function DataSiswaPage() {
       value: loading ? null : totalSiswa,
       description: 'Peserta didik terdaftar',
       icon: Users,
-      gradient: 'from-blue-600 to-blue-800',
-      lightBg: 'bg-blue-50',
-      textColor: 'text-blue-700',
+      lightBg: '',
     },
     {
       title: 'Siswa Laki-laki',
       value: loading ? null : siswaLaki,
       description: `${totalSiswa > 0 ? ((siswaLaki / totalSiswa) * 100).toFixed(0) : 0}% dari total`,
       icon: UserCheck,
-      gradient: 'from-indigo-500 to-indigo-700',
-      lightBg: 'bg-indigo-50',
-      textColor: 'text-indigo-700',
+      lightBg: '',
     },
     {
       title: 'Siswa Perempuan',
       value: loading ? null : siswaPerempuan,
       description: `${totalSiswa > 0 ? ((siswaPerempuan / totalSiswa) * 100).toFixed(0) : 0}% dari total`,
       icon: GraduationCap,
-      gradient: 'from-emerald-500 to-emerald-700',
-      lightBg: 'bg-emerald-50',
-      textColor: 'text-emerald-700',
+      lightBg: '',
     },
   ];
 
@@ -345,7 +339,7 @@ export default function DataSiswaPage() {
     return (
       <div className="space-y-6">
         <Skeleton className="h-32 w-full rounded-xl" />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map(i => (
             <Skeleton key={i} className="h-32 rounded-xl" />
           ))}
@@ -370,87 +364,63 @@ export default function DataSiswaPage() {
   }
 
   return (
-    <div className="space-y-6 pb-6">
+    <div className="space-y-3 pb-4">
 
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#3b5fc0] p-6 shadow-lg">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute -bottom-6 right-20 h-28 w-28 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-14 w-14 rounded-full bg-white/10" />
-
-        <div className="relative flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-blue-200/80">
-              Manajemen Siswa
-            </p>
-            <h1 className="mt-1 text-2xl font-black text-white">
-              Data Peserta Didik
-            </h1>
-            <p className="mt-1 text-sm text-blue-200/70">
-              Kelola data siswa, identitas, dan informasi akademik
-            </p>
-          </div>
-
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm sm:mt-0">
-            <Users className="h-4 w-4 text-blue-200" />
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200/70">Total Siswa</p>
-              <p className="text-sm font-black text-white">{totalSiswa} Orang</p>
-            </div>
-          </div>
+      {/* Header */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Manajemen Siswa</p>
+          <h1 className="text-base font-semibold">Data Siswa</h1>
+        </div>
+        <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
+          <Users className="h-3.5 w-3.5 text-muted-foreground" />
+          <p className="text-xs text-muted-foreground">Total Siswa</p>
+          <p className="text-xs font-semibold tabular-nums">{totalSiswa}</p>
         </div>
       </div>
 
       {/* Statistics Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {statisticsCards.map((stat) => (
           <div
             key={stat.title}
-            className="group relative overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:ring-blue-200"
+            className="rounded-md border bg-card px-3 py-2.5"
           >
-            <div className={`h-1 w-full bg-gradient-to-r ${stat.gradient}`} />
-            <div className="flex items-center justify-between p-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  {stat.title}
-                </p>
-                {stat.value === null ? (
-                  <div className="mt-1 h-7 w-16 animate-pulse rounded-md bg-slate-100" />
-                ) : (
-                  <p className={`mt-0.5 text-3xl font-black ${stat.textColor}`}>
-                    {stat.value.toLocaleString('id-ID')}
-                  </p>
-                )}
-                <p className="mt-0.5 text-[11px] text-slate-400">{stat.description}</p>
-              </div>
-              <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.lightBg} transition-transform duration-200 group-hover:scale-110`}>
-                <stat.icon className={`h-6 w-6 ${stat.textColor}`} />
-              </div>
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] text-muted-foreground">{stat.title}</p>
+              <stat.icon className="h-3.5 w-3.5 text-muted-foreground" />
             </div>
+            {stat.value === null ? (
+              <div className="mt-1 h-5 w-10 animate-pulse rounded-sm bg-muted" />
+            ) : (
+              <p className="mt-0.5 text-lg font-semibold tabular-nums leading-tight">
+                {stat.value.toLocaleString('id-ID')}
+              </p>
+            )}
+            <p className="text-[10px] text-muted-foreground">{stat.description}</p>
           </div>
         ))}
       </div>
 
       {/* Daftar Siswa Table */}
-      <Card className="rounded-xl shadow-md border-none overflow-hidden">
-        <CardHeader className="border-b border-slate-100 bg-slate-50/50 px-6 py-4">
+      <Card className="overflow-hidden">
+        <CardHeader className="border-b bg-muted/50 px-3 py-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#1e3a8a]" />
-              <CardTitle className="text-sm font-bold uppercase tracking-wider text-[#1e3a8a]">
-                Daftar Siswa
-              </CardTitle>
+              <Users className="h-3.5 w-3.5 text-muted-foreground" />
+              <CardTitle className="text-xs font-medium">Daftar Siswa</CardTitle>
             </div>
             <CardDescription className="text-[10px]">
               {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredSiswa.length)} dari {filteredSiswa.length}
             </CardDescription>
           </div>
         </CardHeader>
-        <CardContent className="p-6">
+        <CardContent className="p-3">
           {/* Filter & Search */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center mb-4">
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Cari nama siswa..."
                 value={searchNama}
@@ -485,18 +455,18 @@ export default function DataSiswaPage() {
 
           <div className="rounded-sm border overflow-hidden">
             <Table>
-              <TableHeader className="bg-[#1e3a8a]">
-                <TableRow className="hover:bg-transparent border-none">
-                  <TableHead className="text-white font-bold text-[10px] uppercase w-[50px] border-r border-white/10 text-center h-10">No</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">Nama Siswa</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">NIS</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">NISN</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 text-center h-10">JK</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">TTL</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">Agama</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 text-center h-10">Tingkat</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase border-r border-white/10 h-10">Kelas</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] uppercase text-right pr-4 h-10">Aksi</TableHead>
+              <TableHeader className="bg-muted/50">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-[44px] text-center">No</TableHead>
+                  <TableHead>Nama Siswa</TableHead>
+                  <TableHead>NIS</TableHead>
+                  <TableHead>NISN</TableHead>
+                  <TableHead className="text-center">JK</TableHead>
+                  <TableHead>TTL</TableHead>
+                  <TableHead>Agama</TableHead>
+                  <TableHead className="text-center">Tingkat</TableHead>
+                  <TableHead>Kelas</TableHead>
+                  <TableHead className="text-right pr-3">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -508,28 +478,26 @@ export default function DataSiswaPage() {
                   </TableRow>
                 ) : (
                   currentItems.map((siswa, index) => (
-                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-blue-50/30 transition-colors border-b-slate-100 h-10">
-                      <TableCell className="text-center font-bold text-slate-400 text-[10px] border-r py-1">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="border-r py-1 font-semibold text-[12px] text-[#1e3a8a]">{siswa.nm_siswa}</TableCell>
-                      <TableCell className="border-r py-1 text-xs font-medium text-slate-600">{siswa.nis}</TableCell>
-                      <TableCell className="border-r py-1 text-xs text-slate-500">{siswa.nisn || '-'}</TableCell>
-                      <TableCell className="text-center border-r py-1">
-                        <span className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-slate-100 text-[10px] font-bold text-slate-600">
-                          {siswa.jenis_kelamin || '-'}
-                        </span>
+                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50">
+                      <TableCell className="text-center tabular-nums text-muted-foreground">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="text-xs font-medium">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{siswa.nis}</TableCell>
+                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{siswa.nisn || '-'}</TableCell>
+                      <TableCell className="text-center">
+                        <span className="text-[11px] text-muted-foreground">{siswa.jenis_kelamin || '-'}</span>
                       </TableCell>
-                      <TableCell className="border-r py-1 text-[10px] leading-tight text-slate-500">{formatTTL(siswa.tempat_lahir, siswa.tanggal_lahir)}</TableCell>
-                      <TableCell className="border-r py-1 text-xs text-slate-600">{siswa.agama || '-'}</TableCell>
-                      <TableCell className="text-center border-r py-1 text-xs font-bold text-slate-600">{siswa.tingkat_pendidikan_id || '-'}</TableCell>
-                      <TableCell className="border-r py-1 text-xs font-bold text-indigo-600">{siswa.nm_kelas || '-'}</TableCell>
-                      <TableCell className="text-right py-1 pr-4">
+                      <TableCell className="text-[11px] leading-tight text-muted-foreground">{formatTTL(siswa.tempat_lahir, siswa.tanggal_lahir)}</TableCell>
+                      <TableCell className="text-[11px] text-muted-foreground">{siswa.agama || '-'}</TableCell>
+                      <TableCell className="text-center">{siswa.tingkat_pendidikan_id || '-'}</TableCell>
+                      <TableCell className="text-[11px] font-medium">{siswa.nm_kelas || '-'}</TableCell>
+                      <TableCell className="text-right pr-3">
                         <Button
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
-                          className="h-7 px-3 bg-[#1e3a8a] hover:bg-indigo-900 text-white text-[10px] font-bold shadow-sm"
+                          className="h-7 px-2.5 text-[11px]"
                         >
                           <Pencil className="h-3 w-3 mr-1" />
-                          EDIT
+                          Edit
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -541,7 +509,7 @@ export default function DataSiswaPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between px-2 py-4">
+            <div className="flex items-center justify-between pt-3">
               <div className="text-xs text-muted-foreground">
                 Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredSiswa.length)} dari {filteredSiswa.length} data
               </div>
@@ -551,7 +519,7 @@ export default function DataSiswaPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-8 text-xs"
+                  className="h-7 text-[11px]"
                 >
                   Previous
                 </Button>
@@ -569,7 +537,7 @@ export default function DataSiswaPage() {
                           variant={currentPage === page ? "default" : "outline"}
                           size="sm"
                           onClick={() => paginate(page)}
-                          className={`h-8 w-8 p-0 text-xs ${currentPage === page ? "bg-[#1e3a8a] hover:bg-[#1e3a8a]/90" : ""}`}
+                          className="h-7 w-7 p-0 text-[11px]"
                         >
                           {page}
                         </Button>
@@ -586,7 +554,7 @@ export default function DataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-8 text-xs"
+                  className="h-7 text-[11px]"
                 >
                   Next
                 </Button>
@@ -609,7 +577,7 @@ export default function DataSiswaPage() {
           <div className="space-y-4 py-2">
             {/* Data Siswa Section */}
             <div className="space-y-2">
-              <h3 className="text-base font-bold text-[#1e3a8a] border-b pb-1">Data Siswa</h3>
+              <h3 className="text-sm font-semibold">Data Siswa</h3>
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
                 <div className="col-span-3 space-y-1">
                   <Label htmlFor="nm_siswa" className="text-xs font-semibold text-slate-600">Nama Siswa *</Label>
@@ -779,7 +747,7 @@ export default function DataSiswaPage() {
 
             {/* Data Pelengkap Section */}
             <div className="space-y-2">
-              <h3 className="text-base font-bold text-[#1e3a8a] border-b pb-1">Data Pelengkap</h3>
+              <h3 className="text-sm font-semibold">Data Pelengkap</h3>
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
                 <div className="space-y-1">
                   <Label htmlFor="status_dalam_kel" className="text-xs font-semibold text-slate-600">Status Dalam Keluarga</Label>
@@ -880,7 +848,7 @@ export default function DataSiswaPage() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="bg-[#1e3a8a] hover:bg-[#1e3a8a]/90 text-white"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
             >
               {isSaving ? (
                 <>

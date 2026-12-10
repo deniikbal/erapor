@@ -290,9 +290,9 @@ export default function PelengkapRaportPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Pelengkap Raport</h1>
+          <h1 className="text-base font-semibold">Pelengkap Raport</h1>
           <p className="text-muted-foreground">Generate PDF identitas siswa</p>
         </div>
         <Card>
@@ -309,9 +309,9 @@ export default function PelengkapRaportPage() {
 
   if (error) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Pelengkap Raport</h1>
+          <h1 className="text-base font-semibold">Pelengkap Raport</h1>
           <p className="text-muted-foreground">Generate PDF identitas siswa</p>
         </div>
         <Alert variant="destructive">
@@ -324,67 +324,67 @@ export default function PelengkapRaportPage() {
   return (
     <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
       <div className="flex flex-col gap-1.5 pl-1">
-        <h1 className="text-2xl font-black tracking-tight text-[#1e3a8a] uppercase">
+        <h1 className="text-base font-semibold">
           Pelengkap Raport
         </h1>
-        <p className="text-[13px] text-slate-500 font-medium italic">
+        <p className="text-[13px] text-muted-foreground font-medium italic">
           Koleksi dokumen identitas siswa untuk kebutuhan raport ({siswaList.length} siswa terdeteksi).
         </p>
       </div>
 
       {/* Margin Settings Card */}
-      <Card className="rounded-sm shadow-sm border border-blue-100 bg-white">
-        <CardHeader className="py-3 px-4 border-b border-blue-50">
+      <Card className="rounded-md border bg-card">
+        <CardHeader className="py-3 px-4 border-b border-input">
           <div className="flex items-center gap-2">
-            <SettingsIcon className="h-4 w-4 text-[#1e3a8a]" />
-            <CardTitle className="text-sm font-black text-[#1e3a8a] uppercase">Pengaturan Margin PDF</CardTitle>
+            <SettingsIcon className="h-4 w-4 text-foreground" />
+            <CardTitle className="text-sm font-semibold text-foreground uppercase">Pengaturan Margin PDF</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="py-3 px-4">
           <div className="grid gap-4 md:grid-cols-4">
             <div className="space-y-1.5">
-              <Label htmlFor="margin_top" className="text-[10px] font-bold text-slate-500 uppercase">Margin Atas (mm)</Label>
+              <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Atas (mm)</Label>
               <Input
                 id="margin_top"
                 type="number"
                 step="0.1"
-                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                 value={marginSettings.margin_top}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-slate-500 uppercase">Margin Bawah (mm)</Label>
+              <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Bawah (mm)</Label>
               <Input
                 id="margin_bottom"
                 type="number"
                 step="0.1"
-                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                 value={marginSettings.margin_bottom}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_left" className="text-[10px] font-bold text-slate-500 uppercase">Margin Kiri (mm)</Label>
+              <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Kiri (mm)</Label>
               <Input
                 id="margin_left"
                 type="number"
                 step="0.1"
-                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                 value={marginSettings.margin_left}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_right" className="text-[10px] font-bold text-slate-500 uppercase">Margin Kanan (mm)</Label>
+              <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Kanan (mm)</Label>
               <Input
                 id="margin_right"
                 type="number"
                 step="0.1"
-                className="h-8 text-xs font-bold border-blue-50 bg-slate-50 focus:ring-[#1e3a8a]"
+                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
                 value={marginSettings.margin_right}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
@@ -392,7 +392,7 @@ export default function PelengkapRaportPage() {
             </div>
           </div>
           <div className="mt-3 flex justify-end px-1">
-            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-[#1e3a8a] hover:bg-blue-800 h-8 px-4 text-[11px] font-bold uppercase tracking-wider">
+            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-8 px-4 text-[11px] font-bold tracking-normal">
               {savingMargin ? (
                 <>
                   <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -407,15 +407,15 @@ export default function PelengkapRaportPage() {
       </Card>
 
       {/* Student List Card */}
-      <Card className="rounded-sm shadow-md border-none overflow-hidden bg-white">
-        <CardHeader className="py-3 px-4 border-b border-blue-50">
+      <Card className="rounded-md border bg-card overflow-hidden">
+        <CardHeader className="py-3 px-4 border-b border-input">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#1e3a8a]" />
-                <CardTitle className="text-sm font-black text-[#1e3a8a] uppercase">Daftar Siswa</CardTitle>
+                <FileText className="h-4 w-4 text-foreground" />
+                <CardTitle className="text-sm font-semibold text-foreground uppercase">Daftar Siswa</CardTitle>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium">Klik tombol cetak untuk mengunduh identitas siswa.</p>
+              <p className="text-[11px] text-muted-foreground font-medium">Klik tombol cetak untuk mengunduh identitas siswa.</p>
             </div>
 
             {/* Bulk Generate Button */}
@@ -423,7 +423,7 @@ export default function PelengkapRaportPage() {
               <Button
                 onClick={handleGenerateBulkPDFs}
                 size="sm"
-                className="bg-blue-700 hover:bg-blue-800 w-full sm:w-auto h-8 text-[11px] font-bold uppercase tracking-wider"
+                className="bg-primary hover:bg-primary/90 w-full sm:w-auto h-8 text-[11px] font-bold tracking-normal"
                 disabled={generatingBulk || siswaList.length === 0}
               >
                 {generatingBulk ? (
@@ -439,40 +439,40 @@ export default function PelengkapRaportPage() {
                 )}
               </Button>
               {generatingBulk && bulkProgress.total > 0 && (
-                <div className="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded truncate max-w-[200px]">
+                <div className="text-[10px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
                   {bulkProgress.currentStudent}
                 </div>
               )}
             </div>
           </div>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent className="p-0 px-4 pb-4">
           {/* Desktop Table - Hidden on mobile */}
           <div className="hidden md:block">
             <Table>
-              <TableHeader className="bg-[#1e3a8a]">
+              <TableHeader className="bg-muted/50">
                 <TableRow className="hover:bg-transparent border-none">
-                  <TableHead className="w-[50px] text-white font-black text-[10px] uppercase text-center h-10 border-r border-white/10">No</TableHead>
-                  <TableHead className="text-white font-black text-[10px] uppercase h-10 border-r border-white/10">Nama Lengkap Siswa</TableHead>
-                  <TableHead className="text-center text-white font-black text-[10px] uppercase h-10 border-r border-white/10">NIS</TableHead>
-                  <TableHead className="text-center text-white font-black text-[10px] uppercase h-10 border-r border-white/10">Kelas</TableHead>
-                  <TableHead className="text-center text-white font-black text-[10px] uppercase h-10">Unduh PDF</TableHead>
+                   <TableHead className="w-[50px] text-muted-foreground font-semibold text-[10px] uppercase text-center h-10 ">No</TableHead>
+                   <TableHead className="text-muted-foreground font-semibold text-[10px] uppercase h-10 ">Nama Lengkap Siswa</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 ">NIS</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 ">Kelas</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10">Unduh PDF</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {currentItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="h-24 text-center text-slate-400 font-medium italic">
+                    <TableCell colSpan={5} className="h-24 text-center text-muted-foreground font-medium italic">
                       Data siswa tidak ditemukan dalam rombel ini.
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((siswa, index) => (
-                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-slate-50 transition-colors border-b border-slate-100">
-                      <TableCell className="text-center font-bold text-slate-500 text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="font-bold text-[#1e3a8a] text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
-                      <TableCell className="text-center text-slate-600 font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
-                      <TableCell className="text-center text-slate-600 font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
+                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors border-b border-border">
+                      <TableCell className="text-center font-bold text-muted-foreground text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="font-bold text-foreground text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
+                      <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
                       <TableCell className="text-center py-1.5">
                         <Button
                           onClick={() => handleGeneratePDF(siswa)}
@@ -513,7 +513,7 @@ export default function PelengkapRaportPage() {
                 <Card key={siswa.peserta_didik_id} className="overflow-hidden">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-3 mb-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold flex-shrink-0">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-foreground font-semibold flex-shrink-0">
                         {indexOfFirstItem + index + 1}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -549,19 +549,19 @@ export default function PelengkapRaportPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4">
-              <div className="text-sm text-muted-foreground text-center sm:text-left">
-                Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} siswa
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-3 border-t pt-3">
+              <div className="text-[11px] text-muted-foreground text-center sm:text-left">
+                {indexOfFirstItem + 1}–{Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} siswa
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-8"
+                  className="h-7 text-[11px]"
                 >
-                  Previous
+                  Sebelumnya
                 </Button>
 
                 <div className="flex items-center gap-1">
@@ -585,7 +585,7 @@ export default function PelengkapRaportPage() {
                         variant={currentPage === pageNum ? 'default' : 'outline'}
                         size="sm"
                         onClick={() => paginate(pageNum)}
-                        className={`w-8 h-8 p-0 ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
+                        className={`h-7 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
                       >
                         {pageNum}
                       </Button>
@@ -598,9 +598,9 @@ export default function PelengkapRaportPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-8"
+                  className="h-7 text-[11px]"
                 >
-                  Next
+                  Berikutnya
                 </Button>
               </div>
             </div>

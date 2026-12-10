@@ -33,45 +33,33 @@ export default function SemesterSettingPage() {
   };
 
   return (
-    <div className="space-y-6 pb-6">
+    <div className="space-y-3 pb-4">
 
-      {/* ── Hero Banner ── */}
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#3b5fc0] p-6 shadow-lg">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute -bottom-6 right-20 h-28 w-28 rounded-full bg-white/5" />
-        <div className="pointer-events-none absolute bottom-4 right-4 h-14 w-14 rounded-full bg-white/10" />
-        <div className="relative flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-blue-200/80">
-              Referensi
-            </p>
-            <h1 className="mt-1 text-2xl font-black text-white">Pengaturan Semester</h1>
-            <p className="mt-1 text-sm text-blue-200/70">
-              Pilih semester aktif yang digunakan secara global oleh seluruh sistem.
-            </p>
-          </div>
-          {activeSemester && (
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm sm:mt-0">
-              <CheckCircle2 className="h-4 w-4 text-green-300" />
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-blue-200/70">Semester Aktif</p>
-                <p className="text-sm font-black text-white">{activeSemester.nama_semester}</p>
-                <p className="text-[10px] text-blue-200/60">{activeSemester.tahun_ajaran_id}</p>
-              </div>
-            </div>
-          )}
+      {/* ── Header + Semester Aktif ── */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-base font-semibold">Pengaturan Semester</h1>
+          <p className="text-xs text-muted-foreground">Semester aktif dipakai global oleh seluruh sistem</p>
         </div>
+        {activeSemester && (
+          <div className="flex items-center gap-2 rounded-md border bg-card px-3 py-1.5">
+            <CheckCircle2 className="h-4 w-4 text-foreground" />
+            <div>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Semester Aktif</p>
+              <p className="text-xs font-semibold">{activeSemester.nama_semester} · {activeSemester.tahun_ajaran_id}</p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── Tabel Semester ── */}
-      <div className="rounded-xl border border-slate-100 bg-white shadow-md overflow-hidden">
-        {/* card header */}
-        <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/50 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-3.5 w-3.5 text-[#1e3a8a]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#1e3a8a]">Daftar Semester</h3>
+      <div className="rounded-md border bg-card overflow-hidden">
+        <div className="flex items-center justify-between border-b px-3 py-2">
+          <div className="flex items-center gap-1.5">
+            <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
+            <h3 className="text-xs font-medium">Daftar Semester</h3>
             {!loading && semesters.length > 0 && (
-              <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#1e3a8a]">
+              <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[10px] tabular-nums text-muted-foreground">
                 {semesters.length}
               </span>
             )}
@@ -81,7 +69,7 @@ export default function SemesterSettingPage() {
             size="sm"
             onClick={refreshActiveSemester}
             disabled={loading}
-            className="h-7 gap-1.5 border-blue-200 px-3 text-[10px] font-bold text-[#1e3a8a] hover:bg-blue-50 uppercase"
+            className="h-7 gap-1.5 px-2 text-[11px]"
           >
             <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -96,13 +84,13 @@ export default function SemesterSettingPage() {
           </div>
         ) : (
           <Table>
-            <TableHeader className="bg-[#1e3a8a]">
-              <TableRow className="hover:bg-transparent border-none">
-                <TableHead className="w-[110px] text-white font-bold text-[10px] h-9 uppercase tracking-wider">ID</TableHead>
-                <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Nama Semester</TableHead>
-                <TableHead className="text-white font-bold text-[10px] h-9 uppercase tracking-wider">Tahun Ajaran</TableHead>
-                <TableHead className="text-center text-white font-bold text-[10px] h-9 uppercase tracking-wider">Status</TableHead>
-                <TableHead className="text-right text-white font-bold text-[10px] h-9 uppercase tracking-wider pr-4">Aksi</TableHead>
+            <TableHeader className="bg-muted/50">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="w-[90px]">ID</TableHead>
+                <TableHead>Nama Semester</TableHead>
+                <TableHead>Tahun Ajaran</TableHead>
+                <TableHead className="text-center">Status</TableHead>
+                <TableHead className="text-right pr-3">Aksi</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -122,44 +110,40 @@ export default function SemesterSettingPage() {
                   return (
                     <TableRow
                       key={s.semester_id}
-                      className={`transition-colors ${
-                        isActive
-                          ? 'bg-blue-50/60 border-l-2 border-l-[#1e3a8a]'
-                          : 'hover:bg-slate-50/80'
-                      }`}
+                      className={isActive ? 'bg-lime-50/60 border-l-2 border-l-primary' : 'hover:bg-muted/50'}
                     >
-                      <TableCell className="py-3 text-[10px] font-mono text-slate-400">
+                      <TableCell className="text-[11px] font-mono text-muted-foreground">
                         {s.semester_id}
                       </TableCell>
                       <TableCell className="py-3">
                         <div className="flex items-center gap-2">
                           {isActive && (
-                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#1e3a8a]" />
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-foreground" />
                           )}
-                          <span className={`text-[12px] font-bold ${isActive ? 'text-[#1e3a8a]' : 'text-slate-700'}`}>
+                          <span className={`text-[11px] ${isActive ? 'font-semibold text-foreground' : 'text-foreground/80'}`}>
                             {s.nama_semester}
                           </span>
                         </div>
                       </TableCell>
                       <TableCell className="py-3">
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                        <span className="rounded-sm bg-muted px-1.5 py-0.5 text-[11px] tabular-nums text-muted-foreground">
                           {s.tahun_ajaran_id}
                         </span>
                       </TableCell>
                       <TableCell className="py-3 text-center">
                         {isActive ? (
-                          <Badge className="bg-[#1e3a8a] text-white px-2.5 py-0.5 text-[9px] font-black uppercase shadow-sm">
-                            ✓ AKTIF
+                          <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[10px]">
+                            AKTIF
                           </Badge>
                         ) : (
-                          <Badge variant="outline" className="border-slate-200 text-slate-400 px-2.5 py-0.5 text-[9px] font-medium bg-white">
-                            NON-AKTIF
+                          <Badge variant="outline" className="px-1.5 py-0 text-[10px] text-muted-foreground">
+                            Non-aktif
                           </Badge>
                         )}
                       </TableCell>
                       <TableCell className="py-3 text-right pr-4">
                         {isActive ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#1e3a8a]">
+                          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                             <CheckCircle2 className="h-3 w-3" />
                             Sedang Aktif
                           </span>
@@ -168,7 +152,7 @@ export default function SemesterSettingPage() {
                             size="sm"
                             disabled={isUpdating}
                             onClick={() => handleSetActive(s.semester_id)}
-                            className="h-7 gap-1.5 bg-[#1e3a8a] px-3 text-[10px] font-bold text-white shadow-sm hover:bg-black uppercase transition-all"
+                            className="h-7 gap-1 px-2.5 text-[11px]"
                           >
                             {isUpdating ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -191,19 +175,11 @@ export default function SemesterSettingPage() {
       </div>
 
       {/* ── Info Box ── */}
-      <div className="flex gap-3 rounded-xl border border-blue-100 bg-blue-50 p-4 shadow-md">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white shadow-sm">
-          <Info className="h-4 w-4 text-[#1e3a8a]" />
-        </div>
-        <div className="space-y-0.5">
-          <h3 className="text-[11px] font-black uppercase tracking-wider text-[#1e3a8a]">
-            Informasi Semester
-          </h3>
-          <p className="text-[11px] leading-relaxed text-slate-500">
-            Perubahan semester bersifat global dan akan langsung memengaruhi seluruh modul Guru, Admin,
-            serta filter raport di sistem.
-          </p>
-        </div>
+      <div className="flex gap-2 rounded-md border bg-muted/40 px-3 py-2">
+        <Info className="h-3.5 w-3.5 shrink-0 text-muted-foreground mt-0.5" />
+        <p className="text-[11px] leading-relaxed text-muted-foreground">
+          Perubahan semester bersifat global dan langsung memengaruhi seluruh modul Guru, Admin, serta filter raport.
+        </p>
       </div>
 
     </div>

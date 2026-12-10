@@ -22,8 +22,8 @@ import {
     TrendingUp,
     Medal,
     Activity,
+    History,
     Users,
-    Coffee,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -91,6 +91,8 @@ const menuItems: MenuItem[] = [
             { title: 'Status Penilaian', href: '/dashboard/guru/status-penilaian', icon: Table },
             { title: 'Grafik Penilaian', href: '/dashboard/guru/grafik-perkembangan', icon: TrendingUp },
             { title: 'Peringkat Siswa', href: '/dashboard/guru/peringkat', icon: Medal },
+            { title: 'Rekap Semester Lalu', href: '/dashboard/guru/rekap-nilai-lalu', icon: History },
+            { title: 'Peringkat Semester Lalu', href: '/dashboard/guru/peringkat-lalu', icon: Medal },
         ],
     },
     {
@@ -138,6 +140,8 @@ const menuItems: MenuItem[] = [
             { title: 'Grafik Perkembangan', href: '/dashboard/admin/perkembangan-nilai/grafik', icon: TrendingUp },
             { title: 'Peringkat Kelas', href: '/dashboard/admin/perkembangan-nilai/peringkat', icon: Medal },
             { title: 'Cek Catatan Wali', href: '/dashboard/admin/catatan-wali', icon: FileText },
+            { title: 'Rekap Semester Lalu', href: '/dashboard/admin/rekap-nilai-lalu', icon: History },
+            { title: 'Peringkat Semester Lalu', href: '/dashboard/admin/perkembangan-nilai/peringkat-lalu', icon: Medal },
         ],
     },
     {
@@ -155,11 +159,6 @@ const menuItems: MenuItem[] = [
         href: '/dashboard/sync',
         icon: RefreshCw,
         allowedLevels: ['Admin'],
-    },
-    {
-        title: 'Traktir Kopi',
-        href: '/dashboard/traktir-kopi',
-        icon: Coffee,
     },
 ];
 

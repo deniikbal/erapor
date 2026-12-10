@@ -247,12 +247,12 @@ export default function DataTanggalRaporPage() {
 
   if (loading) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
           <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
         </div>
-        <Card className="rounded-sm border-l-4 border-l-[#1e3a8a]">
+        <Card className="rounded-md">
           <CardHeader>
             <Skeleton className="h-6 w-48" />
             <Skeleton className="h-4 w-96" />
@@ -267,7 +267,7 @@ export default function DataTanggalRaporPage() {
 
   if (error) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
           <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
@@ -280,7 +280,7 @@ export default function DataTanggalRaporPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
@@ -292,10 +292,10 @@ export default function DataTanggalRaporPage() {
         </Button>
       </div>
 
-      <Card className="rounded-sm border-l-4 border-l-[#1e3a8a]">
+      <Card className="rounded-md">
         <CardHeader>
           <div className="flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-primary" />
+            <Calendar className="h-5 w-5 text-foreground" />
             <CardTitle>Daftar Tanggal Rapor</CardTitle>
           </div>
           <CardDescription>Data tanggal pembagian rapor per semester</CardDescription>

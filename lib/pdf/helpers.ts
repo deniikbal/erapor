@@ -65,6 +65,11 @@ export async function getBase64Image(url: string, maxWidth: number = 800, qualit
             return;
           }
 
+          // Isi latar putih dulu: JPEG tidak punya alpha, area transparan PNG
+          // kalau tidak di-flatten akan jadi hitam di PDF
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+
           // Draw image on canvas
           ctx.drawImage(img, 0, 0, width, height);
 

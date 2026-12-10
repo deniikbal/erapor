@@ -105,7 +105,9 @@ export async function PATCH(request: NextRequest) {
           nm_ayah = ${data_siswa.nm_ayah || null},
           nm_ibu = ${data_siswa.nm_ibu || null},
           pekerjaan_ayah = ${data_siswa.pekerjaan_ayah || null},
-          pekerjaan_ibu = ${data_siswa.pekerjaan_ibu || null}
+          pekerjaan_ibu = ${data_siswa.pekerjaan_ibu || null},
+          is_locally_edited = true,
+          last_local_sync = now()
         WHERE peserta_didik_id = ${peserta_didik_id}
       `;
     }
@@ -129,31 +131,37 @@ export async function PATCH(request: NextRequest) {
             sekolah_asal = ${data_pelengkap.sekolah_asal || null},
             diterima_kelas = ${data_pelengkap.diterima_kelas || null},
             alamat_ortu = ${data_pelengkap.alamat_ortu || null},
-            telepon_ortu = ${data_pelengkap.telepon_ortu || null}
+            telepon_ortu = ${data_pelengkap.telepon_ortu || null},
+            is_locally_edited = true,
+            last_local_sync = now()
           WHERE peserta_didik_id = ${peserta_didik_id}
         `;
       } else {
         // Insert new
         await sql`
           INSERT INTO tabel_siswa_pelengkap (
-            pelengkap_siswa_id, 
-            peserta_didik_id, 
-            status_dalam_kel, 
-            anak_ke, 
-            sekolah_asal, 
-            diterima_kelas, 
-            alamat_ortu, 
-            telepon_ortu
+            pelengkap_siswa_id,
+            peserta_didik_id,
+            status_dalam_kel,
+            anak_ke,
+            sekolah_asal,
+            diterima_kelas,
+            alamat_ortu,
+            telepon_ortu,
+            is_locally_edited,
+            last_local_sync
           )
           VALUES (
-            gen_random_uuid(), 
-            ${peserta_didik_id}, 
-            ${data_pelengkap.status_dalam_kel || null}, 
-            ${data_pelengkap.anak_ke || null}, 
-            ${data_pelengkap.sekolah_asal || null}, 
-            ${data_pelengkap.diterima_kelas || null}, 
-            ${data_pelengkap.alamat_ortu || null}, 
-            ${data_pelengkap.telepon_ortu || null}
+            gen_random_uuid(),
+            ${peserta_didik_id},
+            ${data_pelengkap.status_dalam_kel || null},
+            ${data_pelengkap.anak_ke || null},
+            ${data_pelengkap.sekolah_asal || null},
+            ${data_pelengkap.diterima_kelas || null},
+            ${data_pelengkap.alamat_ortu || null},
+            ${data_pelengkap.telepon_ortu || null},
+            true,
+            now()
           )
         `;
       }
