@@ -24,6 +24,8 @@ import {
     Activity,
     History,
     Users,
+    Coffee,
+    DatabaseBackup,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -160,6 +162,17 @@ const menuItems: MenuItem[] = [
         href: '/dashboard/sync',
         icon: RefreshCw,
         allowedLevels: ['Admin'],
+    },
+    {
+        title: 'Backup SQL',
+        href: '/dashboard/backup',
+        icon: DatabaseBackup,
+        allowedLevels: ['Admin'],
+    },
+    {
+        title: 'Traktir Kopi',
+        href: '/dashboard/traktir-kopi',
+        icon: Coffee,
     },
 ];
 
