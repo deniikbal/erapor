@@ -36,6 +36,9 @@ export type Sekolah = {
   kode_aktivasi: string | null;
   jenjang: string | null;
   bentuk_pendidikan_id: number | null;
+  /** Dari tabel_tanggalrapor semester aktif (JOIN di /api/sekolah) */
+  tanggal_pelengkap?: string | null;
+  tempat_ttd?: string | null;
 };
 
 export type PTK = {
@@ -116,6 +119,7 @@ export type TanggalRapor = {
   tanggal: string | null;
   semester: string | null;
   tempat_ttd: string | null;
+  tanggal_pelengkap?: string | null;
   status_kepsek?: string | null;
   status_nip_kepsek?: string | null;
   status_nip_walas?: string | null;

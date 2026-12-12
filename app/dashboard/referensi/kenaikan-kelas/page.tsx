@@ -21,6 +21,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
 import { Info } from 'lucide-react';
+import { getCurrentUser } from '@/lib/auth-client';
 
 interface ClassInfo {
     rombongan_belajar_id: string;
@@ -45,11 +46,17 @@ export default function KenaikanKelasPage() {
     const [loading, setLoading] = useState(true);
     const [loadingData, setLoadingData] = useState(false);
     const [error, setError] = useState('');
+    const [ptkId, setPtkId] = useState('');
 
     useEffect(() => {
         (async () => {
             try {
-                const res = await fetch('/api/referensi/kenaikan');
+                const currentUser = await getCurrentUser();
+                if (!currentUser?.ptk_id) {
+                    throw new Error('Akun tidak terhubung ke data PTK');
+                }
+                setPtkId(currentUser.ptk_id);
+                const res = await fetch(`/api/referensi/kenaikan?ptk_id=${currentUser.ptk_id}`);
                 const data = await res.json();
                 if (data.error) throw new Error(data.error);
                 setClasses(data.classes || []);
@@ -73,7 +80,7 @@ export default function KenaikanKelasPage() {
             setLoadingData(true);
             setError('');
             try {
-                const res = await fetch(`/api/referensi/kenaikan?rombongan_belajar_id=${selectedClassId}`);
+                const res = await fetch(`/api/referensi/kenaikan?ptk_id=${ptkId}&rombongan_belajar_id=${selectedClassId}`);
                 const data = await res.json();
                 if (data.error) throw new Error(data.error);
                 setRekap(data.rekap || []);
@@ -125,7 +132,7 @@ export default function KenaikanKelasPage() {
                         Daftar Kenaikan — <span className="text-muted-foreground">{kenaikanSemester}</span>
                     </h2>
                     <div className="flex items-center gap-2">
-                        <Label className="text-[11px] text-muted-foreground">Kelas</Label>
+                        <Label className="text-[11px] text-muted-foreground">Kelas Wali</Label>
                         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
                             <SelectTrigger className="h-8 w-40 text-xs">
                                 <SelectValue placeholder="Pilih kelas" />

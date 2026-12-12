@@ -40,6 +40,10 @@ interface SchoolData {
   nm_kepsek: string | null;
   nip_kepsek: string | null;
   kab_kota: string | null;
+  /** Tanggal cetak pelengkap, dari tabel_tanggalrapor semester aktif */
+  tanggal_pelengkap?: string | null;
+  /** Tempat tanda tangan, dari tabel_tanggalrapor semester aktif */
+  tempat_ttd?: string | null;
 }
 
 export async function generateIdentityPage(
@@ -51,6 +55,13 @@ export async function generateIdentityPage(
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = margins.margin_left;
   let yPos = margins.margin_top;
+
+  // Tanggal cetak dari setting per semester (fallback ke tanggal lama bila kosong).
+  // API mengirim ISO datetime (2026-12-22T17:00Z = 23 Des WIB) — formatDate pakai
+  // getter lokal, jadi hari tidak bergeser. Jangan potong string mentah.
+  const tanggalCetak = schoolData.tanggal_pelengkap
+    ? formatDate(schoolData.tanggal_pelengkap)
+    : '01 Juli 2026';
 
   // Load Pass Photo
   let photoBase64 = '';
@@ -120,7 +131,7 @@ export async function generateIdentityPage(
   
   addRow('11.', 'Diterima di sekolah ini', '');
   addRow('', 'Di kelas', student.diterima_kelas || 'X');
-  addRow('', 'Pada tanggal', '01 Juli 2026');
+  addRow('', 'Pada tanggal', tanggalCetak);
   
   addRow('12.', 'Nama Orang Tua', '');
   addRow('', 'a. Ayah', capitalizeWords(student.nm_ayah), true);
@@ -167,12 +178,11 @@ export async function generateIdentityPage(
   await setDejaVuFont(doc, 'normal');
   doc.setFontSize(11);
   
-  // Get tempat from school data
-  const tempat = schoolData.kab_kota 
-    ? schoolData.kab_kota.replace(/^Kab\. |^Kota /, '').trim()
-    : 'Bantarujeg';
+  // Tempat dari setting per semester (tabel_tanggalrapor.tempat_ttd).
+  // kab_kota adalah Kabupaten, bukan tempat TTD — jangan dipakai lagi.
+  const tempat = schoolData.tempat_ttd?.trim() || 'Bantarujeg';
   
-  doc.text(`${tempat}, 01 Juli 2026`, signatureX, yPos);
+  doc.text(`${tempat}, ${tanggalCetak}`, signatureX, yPos);
   yPos += 5;
   doc.text('Kepala Sekolah', signatureX, yPos);
   

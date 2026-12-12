@@ -447,15 +447,17 @@ export default function AdminNilaiRaporPage() {
             addLog('Konversi PDF ke Blob...');
             const blob = doc.output('blob');
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-
-            toast.success(`PDF Nilai Rapor untuk ${siswa.nm_siswa} berhasil diunduh`);
+            // Preview dulu di tab baru; unduh/cetak dari viewer browser
+            const win = window.open(url, '_blank');
+            if (!win) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            setTimeout(() => URL.revokeObjectURL(url), 120000);
             addLog('=== PROSES SELESAI SUKSES ===');
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : String(err);
@@ -735,18 +737,22 @@ export default function AdminNilaiRaporPage() {
                 addLog('Konversi Bulk PDF ke Blob...');
                 const blob = doc.output('blob');
                 const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => URL.revokeObjectURL(url), 60000);
-                
+                // Preview PDF gabungan di tab baru
+                const win = window.open(url, '_blank');
+                if (!win) {
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+                setTimeout(() => URL.revokeObjectURL(url), 120000);
+
                 if (failedStudents.length > 0) {
                     toast.warning(`Selesai. ${siswaList.length - failedStudents.length} berhasil, ${failedStudents.length} gagal.`);
                 } else {
-                    toast.success('PDF Massal Admin berhasil diunduh!');
+                    toast.success('Preview PDF Massal dibuka di tab baru');
                 }
                 addLog('=== ADMIN BULK SELESAI ===');
             }

@@ -214,11 +214,22 @@ export default function PelengkapRaportPage() {
       doc.addPage();
       await generateKeteranganMasukPage(doc, siswa, marginSettings);
 
-      // Save PDF
+      // Preview PDF di tab baru
       const fileName = `Pelengkap_Siswa_${siswa.nm_siswa.replace(/\s+/g, '_')}.pdf`;
-      doc.save(fileName);
+      const blob = doc.output('blob');
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, '_blank');
+      if (!win) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 120000);
 
-      toast.success(`PDF untuk ${siswa.nm_siswa} berhasil diunduh`);
+      toast.success(`Preview PDF ${siswa.nm_siswa} dibuka di tab baru`);
     } catch (err) {
       console.error('Error generating PDF:', err);
       toast.error('Gagal generate PDF: ' + (err instanceof Error ? err.message : 'Unknown error'));

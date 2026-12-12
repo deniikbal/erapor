@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const { semester_id, tanggal, semester, tempat_ttd } = await request.json();
+    const { semester_id, tanggal, semester, tempat_ttd, tanggal_pelengkap } = await request.json();
 
     if (!semester_id || !tanggal || !tempat_ttd) {
       return NextResponse.json(
@@ -53,8 +53,8 @@ export async function POST(request: NextRequest) {
     const sql = getDbClient();
     
     const result = await sql`
-      INSERT INTO tabel_tanggalrapor (tanggal_id, semester_id, tanggal, semester, tempat_ttd)
-      VALUES (gen_random_uuid(), ${semester_id}, ${tanggal}, ${semester || null}, ${tempat_ttd})
+      INSERT INTO tabel_tanggalrapor (tanggal_id, semester_id, tanggal, semester, tempat_ttd, tanggal_pelengkap)
+      VALUES (gen_random_uuid(), ${semester_id}, ${tanggal}, ${semester || null}, ${tempat_ttd}, ${tanggal_pelengkap || null})
       RETURNING *
     `;
 
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   try {
-    const { tanggal_id, semester_id, tanggal, semester, tempat_ttd } = await request.json();
+    const { tanggal_id, semester_id, tanggal, semester, tempat_ttd, tanggal_pelengkap } = await request.json();
 
     if (!tanggal_id || !semester_id || !tanggal || !tempat_ttd) {
       return NextResponse.json(
@@ -98,7 +98,8 @@ export async function PATCH(request: NextRequest) {
         semester_id = ${semester_id},
         tanggal = ${tanggal},
         semester = ${semester || null},
-        tempat_ttd = ${tempat_ttd}
+        tempat_ttd = ${tempat_ttd},
+        tanggal_pelengkap = ${tanggal_pelengkap || null}
       WHERE tanggal_id = ${tanggal_id}
       RETURNING *
     `;

@@ -11,6 +11,7 @@ export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
         const rombongan_belajar_id = searchParams.get('rombongan_belajar_id');
+        const ptk_id = searchParams.get('ptk_id');
 
         const sql = getDbClient();
 
@@ -33,7 +34,16 @@ export async function GET(request: NextRequest) {
         const kenaikanSemesterName = kenaikanInfo.length > 0 ? kenaikanInfo[0].nama_semester : kenaikanSemesterId;
 
         const classes = await retryQuery(async () => {
-            const rows = await sql`
+            const rows = ptk_id
+                ? await sql`
+                SELECT rombongan_belajar_id, nm_kelas
+                FROM tabel_kelas
+                WHERE ptk_id = ${ptk_id}
+                  AND semester_id = ${active.semester_id}
+                  AND jenis_rombel = 1
+                ORDER BY nm_kelas
+            `
+                : await sql`
                 SELECT rombongan_belajar_id, nm_kelas
                 FROM tabel_kelas
                 WHERE semester_id = ${active.semester_id}

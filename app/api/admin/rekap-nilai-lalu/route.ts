@@ -63,13 +63,19 @@ export async function GET(request: NextRequest) {
             });
         }
 
-        // 3. Daftar mapel yang diajar di kelas ini (semester aktif)
+        // 3. Daftar mapel semester lalu yang punya nilai untuk siswa kelas ini
+        // (data sumber: nilaiakhir semester sebelumnya — bukan pembelajaran semester aktif,
+        //  karena mapel seperti Kimia bisa tidak diajar/direkam di semester aktif)
         const mapel = await sql`
-            SELECT DISTINCT p.mata_pelajaran_id::text AS mata_pelajaran_id, p.nama_mata_pelajaran
-            FROM tabel_pembelajaran p
-            WHERE p.rombongan_belajar_id = ${rombongan_belajar_id}
-              AND p.semester_id = ${activeSemesterId}
-            ORDER BY p.nama_mata_pelajaran
+            SELECT DISTINCT na.mata_pelajaran_id::text AS mata_pelajaran_id,
+                   coalesce(tm.nm_mapel, 'Mapel ' || na.mata_pelajaran_id) AS nama_mata_pelajaran
+            FROM tabel_anggotakelas ak
+            JOIN tabel_nilaiakhir na
+                ON na.peserta_didik_id = ak.peserta_didik_id
+               AND na.semester_id = ${prevSemesterId}
+            LEFT JOIN tabel_mapel tm ON tm.mata_pelajaran_id = na.mata_pelajaran_id
+            WHERE ak.rombongan_belajar_id = ${rombongan_belajar_id}
+            ORDER BY nama_mata_pelajaran
         `;
 
         if (!mata_pelajaran_id) {

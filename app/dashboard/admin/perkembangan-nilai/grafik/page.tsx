@@ -584,7 +584,7 @@ export default function AdminGrafikPerkembanganPage() {
                         <Card 
                             className={cn(
                                 "border transition-all cursor-pointer",
-                                mapelFilter === 'stable' ? "bg-lime-100 ring-2 ring-ring ring-offset-1" : "bg-card"
+                                mapelFilter === 'stable' ? "bg-[#E6F4EA] ring-2 ring-ring ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('stable')}
                         >

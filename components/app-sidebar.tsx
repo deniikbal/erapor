@@ -93,6 +93,7 @@ const menuItems: MenuItem[] = [
             { title: 'Peringkat Siswa', href: '/dashboard/guru/peringkat', icon: Medal },
             { title: 'Rekap Semester Lalu', href: '/dashboard/guru/rekap-nilai-lalu', icon: History },
             { title: 'Peringkat Semester Lalu', href: '/dashboard/guru/peringkat-lalu', icon: Medal },
+            { title: 'Kenaikan Kelas', href: '/dashboard/guru/kenaikan-kelas', icon: GraduationCap },
         ],
     },
     {

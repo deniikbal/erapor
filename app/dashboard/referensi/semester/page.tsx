@@ -110,7 +110,7 @@ export default function SemesterSettingPage() {
                   return (
                     <TableRow
                       key={s.semester_id}
-                      className={isActive ? 'bg-lime-50/60 border-l-2 border-l-primary' : 'hover:bg-muted/50'}
+                      className={isActive ? 'bg-[#E6F4EA]/60 border-l-2 border-l-primary' : 'hover:bg-muted/50'}
                     >
                       <TableCell className="text-[11px] font-mono text-muted-foreground">
                         {s.semester_id}

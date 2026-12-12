@@ -103,17 +103,17 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-white overflow-hidden relative font-sans">
       {/* Kolom Kiri - Gambar Branding (Desktop Only) */}
-      <div className="hidden lg:flex lg:flex-[2.5] relative bg-[#f8fafc] border-r border-slate-100 items-center justify-center p-8">
-        <div className="relative w-full h-full max-h-[85vh] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(30,58,138,0.15)] border-4 border-white group">
+      <div className="hidden lg:flex lg:flex-[2.5] relative bg-[#f8fafc] border-r border-border items-center justify-center p-8">
+        <div className="relative w-full h-full max-h-[85vh] rounded-md overflow-hidden shadow-lg border-4 border-white group">
           <img 
             src="/img/login.jpeg" 
             alt="Login Branding" 
             className="w-full h-full object-cover transition-transform duration-[10000ms] ease-in-out group-hover:scale-105" 
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e3a8a]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           
           {/* Social Media Bar (Inside Card) */}
-          <div className="absolute bottom-0 left-0 right-0 bg-[#1e3a8a]/70 backdrop-blur-md py-2.5 px-6 flex items-center justify-between text-white border-t border-white/10">
+          <div className="absolute bottom-0 left-0 right-0 bg-black/50 backdrop-blur-md py-2.5 px-6 flex items-center justify-between text-white border-t border-white/10">
             <div className="flex items-center gap-4 text-[10px] font-bold tracking-tight uppercase">
               <span className="opacity-80">Ikuti Media Sosial:</span>
               <div className="flex items-center gap-4">
@@ -127,7 +127,7 @@ export default function LoginPage() {
                 </div>
               </div>
             </div>
-            <span className="text-[9px] font-black opacity-40 uppercase tracking-widest">e-Rapor SMA</span>
+            <span className="text-[9px] font-semibold opacity-40 tracking-wide">e-Rapor SMA</span>
           </div>
         </div>
       </div>
@@ -138,17 +138,17 @@ export default function LoginPage() {
           {/* Header MASUK */}
           <div className="text-center space-y-4">
             <div className="inline-flex flex-col items-center">
-              <div className="flex items-center gap-2 text-[#1e3a8a]">
+              <div className="flex items-center gap-2 text-primary">
                 <Lock className="h-6 w-6" />
-                <h2 className="text-2xl font-black uppercase tracking-tight">MASUK</h2>
+                <h2 className="text-2xl font-semibold uppercase tracking-tight">MASUK</h2>
               </div>
-              <div className="w-32 h-1 bg-[#1e3a8a] mt-1 rounded-full" />
+              <div className="w-32 h-1 bg-primary mt-1 rounded-full" />
             </div>
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-100" />
+                <span className="w-full border-t border-border" />
               </div>
-              <div className="relative flex justify-center text-[11px] uppercase tracking-wider font-bold text-slate-400">
+              <div className="relative flex justify-center text-[11px] uppercase tracking-wider font-bold text-muted-foreground">
                 <span className="bg-white px-4 italic">Silakan Masuk Untuk Memulai Aplikasi</span>
               </div>
             </div>
@@ -156,9 +156,9 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Username */}
-            <div className="flex border border-slate-200 rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-[#1e3a8a]/20 focus-within:border-[#1e3a8a] transition-all bg-[#f0f7ff]/30">
-              <div className="bg-slate-100/80 px-4 flex items-center justify-center border-r border-slate-200 min-w-[110px]">
-                <Label htmlFor="username" className="text-[12px] font-black text-slate-600 uppercase tracking-tight">Username</Label>
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all bg-[#E6F4EA]/40">
+              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
+                <Label htmlFor="username" className="text-[12px] font-semibold text-foreground uppercase tracking-tight">Username</Label>
               </div>
               <Input
                 id="username"
@@ -168,14 +168,14 @@ export default function LoginPage() {
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 disabled={loading}
-                className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-bold text-slate-700 placeholder:text-slate-300 placeholder:italic"
+                className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-bold text-foreground placeholder:text-muted-foreground/60 placeholder:italic"
               />
             </div>
 
             {/* Password */}
-            <div className="flex border border-slate-200 rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-[#1e3a8a]/20 focus-within:border-[#1e3a8a] transition-all bg-[#f0f7ff]/30">
-              <div className="bg-slate-100/80 px-4 flex items-center justify-center border-r border-slate-200 min-w-[110px]">
-                <Label htmlFor="password" className="text-[12px] font-black text-slate-600 uppercase tracking-tight">Password</Label>
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all bg-[#E6F4EA]/40">
+              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
+                <Label htmlFor="password" className="text-[12px] font-semibold text-foreground uppercase tracking-tight">Password</Label>
               </div>
               <div className="flex-1 flex items-center pr-2">
                 <Input
@@ -186,12 +186,12 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   disabled={loading}
-                  className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-bold text-slate-700 placeholder:text-slate-300"
+                  className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-bold text-foreground placeholder:text-muted-foreground/60"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="p-1 px-2 h-7 bg-slate-400/30 text-slate-500 hover:text-[#1e3a8a] transition-colors border border-slate-200 rounded text-[10px] font-bold uppercase flex items-center gap-1"
+                  className="p-1 px-2 h-7 bg-slate-400/30 text-slate-500 hover:text-primary transition-colors border border-border rounded text-[10px] font-bold uppercase flex items-center gap-1"
                   disabled={loading}
                 >
                   {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
@@ -201,16 +201,16 @@ export default function LoginPage() {
             </div>
 
             {/* Sekolah Select */}
-            <div className="flex border border-slate-200 rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-[#1e3a8a]/20 focus-within:border-[#1e3a8a] transition-all">
-              <div className="bg-slate-100/80 px-4 flex items-center justify-center border-r border-slate-200 min-w-[110px]">
-                <Label className="text-[12px] font-black text-slate-600 uppercase tracking-tight">Sekolah :</Label>
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
+                <Label className="text-[12px] font-semibold text-foreground uppercase tracking-tight">Sekolah :</Label>
               </div>
               <Select 
                 value={selectedSekolah} 
                 onValueChange={setSelectedSekolah}
                 disabled={loading || fetchingData}
               >
-                <SelectTrigger className="border-none bg-white focus:ring-0 h-11 text-sm font-bold text-slate-700 rounded-none">
+                <SelectTrigger className="border-none bg-white focus:ring-0 h-11 text-sm font-bold text-foreground rounded-none">
                   <SelectValue placeholder={fetchingData ? "Memuat..." : "Pilih Sekolah"} />
                 </SelectTrigger>
                 <SelectContent className="font-sans font-bold text-sm">
@@ -224,16 +224,16 @@ export default function LoginPage() {
             </div>
 
             {/* Semester Select */}
-            <div className="flex border border-slate-200 rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-[#1e3a8a]/20 focus-within:border-[#1e3a8a] transition-all">
-              <div className="bg-slate-100/80 px-4 flex items-center justify-center border-r border-slate-200 min-w-[110px]">
-                <Label className="text-[12px] font-black text-slate-600 uppercase tracking-tight">Semester</Label>
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
+                <Label className="text-[12px] font-semibold text-foreground uppercase tracking-tight">Semester</Label>
               </div>
               <Select 
                 value={selectedSemester} 
                 onValueChange={setSelectedSemester}
                 disabled={loading || fetchingData}
               >
-                <SelectTrigger className="border-none bg-white focus:ring-0 h-11 text-sm font-bold text-slate-700 rounded-none">
+                <SelectTrigger className="border-none bg-white focus:ring-0 h-11 text-sm font-bold text-foreground rounded-none">
                   <SelectValue placeholder={fetchingData ? "Memuat..." : "Pilih Semester"} />
                 </SelectTrigger>
                 <SelectContent className="font-sans font-bold text-sm">
@@ -247,7 +247,7 @@ export default function LoginPage() {
             </div>
 
             <div className="flex justify-end pt-1">
-              <button type="button" className="text-[11px] font-bold text-[#1e3a8a] hover:underline uppercase tracking-tight">
+              <button type="button" className="text-[11px] font-bold text-primary hover:underline uppercase tracking-tight">
                 Lupa Password ?
               </button>
             </div>
@@ -260,7 +260,7 @@ export default function LoginPage() {
 
             <Button 
               type="submit" 
-              className="w-full h-12 bg-[#1e3a8a] hover:bg-black text-white font-black text-base uppercase tracking-widest rounded shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 group" 
+              className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm rounded-md transition-colors flex items-center justify-center gap-2" 
               disabled={loading || fetchingData}
             >
               {loading ? (
@@ -278,9 +278,9 @@ export default function LoginPage() {
 
             <div className="pt-4 relative">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-100" />
+                <span className="w-full border-t border-border" />
               </div>
-              <div className="relative flex justify-center text-[10px] uppercase font-bold text-slate-300 tracking-[0.2em]">
+              <div className="relative flex justify-center text-[10px] uppercase font-bold text-muted-foreground/60 tracking-[0.2em]">
                 <span className="bg-white px-2">Isi User & Password dengan benar</span>
               </div>
             </div>

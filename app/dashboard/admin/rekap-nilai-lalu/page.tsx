@@ -22,7 +22,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { History, Info, Download, Loader2 } from 'lucide-react';
+import { History, Info, Download, Loader2, FileSpreadsheet } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { getCurrentUser } from '@/lib/auth-client';
 
@@ -73,6 +73,7 @@ export default function AdminRekapNilaiLaluPage() {
     const [loadingMapel, setLoadingMapel] = useState(false);
     const [loadingData, setLoadingData] = useState(false);
     const [exporting, setExporting] = useState(false);
+    const [exportingExcel, setExportingExcel] = useState(false);
     const [error, setError] = useState('');
     const { toast } = useToast();
 
@@ -221,6 +222,55 @@ export default function AdminRekapNilaiLaluPage() {
         }
     };
 
+    const exportExcel = async () => {
+        if (rekap.length === 0) return;
+        setExportingExcel(true);
+        try {
+            const ExcelJS = (await import('exceljs')).default;
+            const kelas = classes.find(c => c.rombongan_belajar_id === selectedClassId)?.nm_kelas || '-';
+            const mapelNama = mapel.find(m => m.mata_pelajaran_id === selectedMapelId)?.nama_mata_pelajaran || '-';
+            const wb = new ExcelJS.Workbook();
+            const ws = wb.addWorksheet('Rekap');
+            ws.columns = [
+                { header: 'No', key: 'no', width: 5 },
+                { header: 'NIS', key: 'nis', width: 14 },
+                { header: 'Nama Siswa', key: 'nama', width: 30 },
+                { header: 'Pengetahuan', key: 'peng', width: 12 },
+                { header: 'Predikat Peng', key: 'pred_peng', width: 13 },
+                { header: 'Keterampilan', key: 'ket', width: 12 },
+                { header: 'Predikat Ket', key: 'pred_ket', width: 13 },
+            ];
+            ws.getRow(1).font = { bold: true };
+            rekap.forEach((s, i) => {
+                ws.addRow({
+                    no: i + 1,
+                    nis: s.nis || '-',
+                    nama: s.nm_siswa,
+                    peng: s.nilai_peng ?? '-',
+                    pred_peng: s.predikat_peng || '-',
+                    ket: s.nilai_ket ?? '-',
+                    pred_ket: s.predikat_ket || '-',
+                });
+            });
+            const buf = await wb.xlsx.writeBuffer();
+            const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `rekap-semester-lalu-${kelas}-${mapelNama.replace(/[^a-zA-Z0-9]+/g, '-')}.xlsx`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            toast({ title: 'Excel berhasil diunduh' });
+        } catch (err: any) {
+            console.error(err);
+            toast({ title: 'Gagal membuat Excel', description: err.message, variant: 'destructive' });
+        } finally {
+            setExportingExcel(false);
+        }
+    };
+
     if (loading) {
         return (
             <div className="container mx-auto p-4 space-y-4">
@@ -320,17 +370,30 @@ export default function AdminRekapNilaiLaluPage() {
                                     {rekap.length} siswa. Tanda — berarti nilai tidak ditemukan.
                                 </CardDescription>
                             </div>
-                            <Button onClick={exportPdf} disabled={exporting} size="sm">
-                                {exporting ? (
-                                    <>
-                                        <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Membuat PDF...
-                                    </>
-                                ) : (
-                                    <>
-                                        <Download className="h-4 w-4 mr-2" /> Unduh PDF
-                                    </>
-                                )}
-                            </Button>
+                            <div className="flex gap-2">
+                                <Button onClick={exportExcel} disabled={exportingExcel} size="sm" variant="outline">
+                                    {exportingExcel ? (
+                                        <>
+                                            <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Membuat Excel...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <FileSpreadsheet className="h-4 w-4 mr-2" /> Unduh Excel
+                                        </>
+                                    )}
+                                </Button>
+                                <Button onClick={exportPdf} disabled={exporting} size="sm">
+                                    {exporting ? (
+                                        <>
+                                            <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Membuat PDF...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Download className="h-4 w-4 mr-2" /> Unduh PDF
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
                         </div>
                     </CardHeader>
                     <CardContent>

@@ -69,6 +69,7 @@ export default function DataTanggalRaporPage() {
     tanggal: '',
     semester: '',
     tempat_ttd: '',
+    tanggal_pelengkap: '',
   });
 
   useEffect(() => {
@@ -120,6 +121,7 @@ export default function DataTanggalRaporPage() {
       tanggal: '',
       semester: '',
       tempat_ttd: '',
+      tanggal_pelengkap: '',
     });
     setModalError('');
     setIsModalOpen(true);
@@ -133,6 +135,7 @@ export default function DataTanggalRaporPage() {
       tanggal: item.tanggal ? formatDateForInput(item.tanggal) : '',
       semester: item.semester || '',
       tempat_ttd: item.tempat_ttd || '',
+      tanggal_pelengkap: item.tanggal_pelengkap ? formatDateForInput(item.tanggal_pelengkap) : '',
     });
     setModalError('');
     setIsModalOpen(true);
@@ -308,6 +311,7 @@ export default function DataTanggalRaporPage() {
                   <TableHead className="w-[60px]">No</TableHead>
                   <TableHead>Semester</TableHead>
                   <TableHead>Tanggal Rapor</TableHead>
+                  <TableHead>Tanggal Pelengkap</TableHead>
                   <TableHead>Tempat</TableHead>
                   <TableHead className="text-right w-[150px]">Aksi</TableHead>
                 </TableRow>
@@ -315,7 +319,7 @@ export default function DataTanggalRaporPage() {
               <TableBody>
                 {tanggalRaporList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       Belum ada data tanggal rapor
                     </TableCell>
                   </TableRow>
@@ -325,6 +329,7 @@ export default function DataTanggalRaporPage() {
                       <TableCell className="font-medium">{index + 1}</TableCell>
                       <TableCell>{getSemesterLabel(item.semester_id)}</TableCell>
                       <TableCell>{item.tanggal ? formatDate(item.tanggal) : '-'}</TableCell>
+                      <TableCell>{item.tanggal_pelengkap ? formatDate(item.tanggal_pelengkap) : '-'}</TableCell>
                       <TableCell>{item.tempat_ttd || '-'}</TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
@@ -414,6 +419,20 @@ export default function DataTanggalRaporPage() {
                 onChange={(e) => setFormData({ ...formData, tanggal: e.target.value })}
                 disabled={isSaving}
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="tanggal_pelengkap">Tanggal Cetak Pelengkap Rapor</Label>
+              <Input
+                id="tanggal_pelengkap"
+                type="date"
+                value={formData.tanggal_pelengkap}
+                onChange={(e) => setFormData({ ...formData, tanggal_pelengkap: e.target.value })}
+                disabled={isSaving}
+              />
+              <p className="text-[11px] text-muted-foreground">
+                Dipakai pada baris &quot;Pada tanggal&quot; dan tanggal tanda tangan di PDF Pelengkap Rapor.
+              </p>
             </div>
 
             <div className="space-y-2">

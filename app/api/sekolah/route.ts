@@ -8,7 +8,10 @@ export async function GET(request: NextRequest) {
 
     const result = await retryQuery(async () => {
       return await sql`
-        SELECT * FROM tabel_sekolah
+        SELECT s.*, tr.tanggal_pelengkap, tr.tempat_ttd
+        FROM tabel_sekolah s
+        LEFT JOIN semester sem ON sem.periode_aktif = '1'
+        LEFT JOIN tabel_tanggalrapor tr ON tr.semester_id = sem.semester_id
         LIMIT 1
       `;
     });
