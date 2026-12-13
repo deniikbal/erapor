@@ -146,7 +146,7 @@ export default function DataMapelPage() {
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
                     <div className="h-6 w-1 bg-primary rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
+                    <h1 className="text-lg font-bold tracking-tight text-foreground ">
                         Data Mata Pelajaran
                     </h1>
                 </div>
@@ -155,13 +155,13 @@ export default function DataMapelPage() {
                 </p>
             </div>
 
-            <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-                <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b flex flex-row items-center justify-between">
+            <Card className="rounded-sm shadow-sm border border-border overflow-hidden bg-white">
+                <CardHeader className="py-2.5 px-4 bg-muted/50 border-b flex flex-row items-center justify-between">
                     <div className="flex items-center gap-2">
                         <BookOpen className="h-4 w-4 text-foreground" />
                         <CardTitle className="text-sm font-bold text-foreground">Daftar Mata Pelajaran</CardTitle>
                     </div>
-                    <p className="text-[11px] text-muted-foreground uppercase tracking-tight">TOTAL: {mapelList.length}</p>
+                    <p className="text-[11px] text-muted-foreground ">TOTAL: {mapelList.length}</p>
                 </CardHeader>
                 <CardContent className="pt-4">
                     {/* Search Input */}
@@ -199,7 +199,7 @@ export default function DataMapelPage() {
                                     </TableRow>
                                 ) : (
                                     currentMapelList.map((mapel, index) => (
-                                        <TableRow key={mapel.mata_pelajaran_id} className="hover:bg-slate-50 transition-colors">
+                                        <TableRow key={mapel.mata_pelajaran_id} className="hover:bg-muted transition-colors">
                                             <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">{startIndex + index + 1}</TableCell>
                                             <TableCell className="py-1.5 text-xs font-medium">{mapel.nm_mapel || '-'}</TableCell>
                                             <TableCell className="py-1.5 text-xs text-muted-foreground italic font-medium">{mapel.nm_ringkas || '-'}</TableCell>
@@ -208,7 +208,7 @@ export default function DataMapelPage() {
                                                     size="sm"
                                                     variant="ghost"
                                                     onClick={() => handleEdit(mapel)}
-                                                    className="h-7 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
+                                                    className="h-11 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
                                                 >
                                                     <Pencil className="h-3 w-3" />
                                                 </Button>
@@ -233,7 +233,7 @@ export default function DataMapelPage() {
                                     size="sm"
                                     onClick={() => goToPage(currentPage - 1)}
                                     disabled={currentPage === 1}
-                                    className="h-7 text-[11px] border-border"
+                                    className="h-11 text-[11px] border-border"
                                 >
                                     <ChevronLeft className="h-3 w-3 mr-1" />
                                     Prev
@@ -269,7 +269,7 @@ export default function DataMapelPage() {
                                     size="sm"
                                     onClick={() => goToPage(currentPage + 1)}
                                     disabled={currentPage === totalPages}
-                                    className="h-7 text-[11px] border-border"
+                                    className="h-11 text-[11px] border-border"
                                 >
                                     Next
                                     <ChevronRight className="h-3 w-3 ml-1" />
@@ -290,7 +290,7 @@ export default function DataMapelPage() {
                     </DialogHeader>
                     <div className="space-y-4 px-6 py-4">
                         <div className="space-y-1.5">
-                            <Label htmlFor="nm_mapel" className="text-[11px] font-bold uppercase text-muted-foreground">Nama Mata Pelajaran</Label>
+                            <Label htmlFor="nm_mapel" className="text-[11px] font-bold text-muted-foreground">Nama Mata Pelajaran</Label>
                             <Input
                                 id="nm_mapel"
                                 value={formData.nm_mapel}
@@ -300,7 +300,7 @@ export default function DataMapelPage() {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="nm_ringkas" className="text-[11px] font-bold uppercase text-muted-foreground">Nama Ringkas</Label>
+                            <Label htmlFor="nm_ringkas" className="text-[11px] font-bold text-muted-foreground">Nama Ringkas</Label>
                             <Input
                                 id="nm_ringkas"
                                 value={formData.nm_ringkas}
@@ -310,12 +310,12 @@ export default function DataMapelPage() {
                             />
                         </div>
                     </div>
-                    <DialogFooter className="px-6 py-3 bg-slate-50 border-t">
-                        <Button variant="outline" onClick={handleCancel} disabled={saving} className="h-8 text-[11px] font-bold uppercase border-border">
+                    <DialogFooter className="px-6 py-3 bg-muted border-t">
+                        <Button variant="outline" onClick={handleCancel} disabled={saving} className="h-11 text-[11px] font-bold border-border">
                             <X className="mr-1.5 h-3.5 w-3.5" />
                             Batal
                         </Button>
-                        <Button onClick={handleSave} disabled={saving} className="h-8 text-[11px]">
+                        <Button onClick={handleSave} disabled={saving} className="h-11 text-[11px]">
                             {saving ? (
                                 'Menyimpan...'
                             ) : (

@@ -56,7 +56,7 @@ export default function BackupPage() {
   return (
     <div className="p-4 md:p-8 space-y-6">
       <div className="flex items-center gap-3">
-        <Database className="h-8 w-8 text-blue-600" />
+        <Database className="h-8 w-8 text-primary" />
         <div>
           <h1 className="text-2xl font-bold">Backup Database SQL</h1>
           <p className="text-sm text-muted-foreground">
@@ -86,8 +86,8 @@ export default function BackupPage() {
             )}
           </Button>
           {done && (
-            <Alert className="border-green-300 bg-green-50">
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <Alert className="border-green-300 bg-muted">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
               <AlertDescription className="text-green-800">
                 Backup selesai. File .sql sudah terunduh. Simpan di tempat aman.
               </AlertDescription>

@@ -57,12 +57,12 @@ export function Header() {
       {/* Hide bell icon on mobile */}
       <Button variant="ghost" size="icon" className="relative hidden sm:flex">
         <Bell className="h-5 w-5" />
-        <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-red-500" />
+        <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-destructive/100" />
       </Button>
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+          <Button variant="ghost" className="relative h-11 w-8 rounded-full">
             <Avatar className="h-8 w-8">
               <AvatarImage src="/avatars/01.png" alt={user?.nama || 'User'} />
               <AvatarFallback className="bg-primary text-primary-foreground text-xs">

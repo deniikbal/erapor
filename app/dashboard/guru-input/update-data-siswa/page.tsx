@@ -250,7 +250,7 @@ export default function GuruUpdateDataSiswaPage() {
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
             
-            <Skeleton className="h-7 w-64" />
+            <Skeleton className="h-11 w-64" />
           </div>
           <Skeleton className="h-4 w-96 ml-3" />
         </div>
@@ -275,7 +275,7 @@ export default function GuruUpdateDataSiswaPage() {
           </div>
           <p className="text-muted-foreground text-[11px] ml-3 italic">Terjadi kesalahan pada sistem.</p>
         </div>
-        <Alert variant="destructive" className="rounded-sm border-red-200">
+        <Alert variant="destructive" className="rounded-sm border-destructive/40">
           <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
         </Alert>
       </div>
@@ -302,7 +302,7 @@ export default function GuruUpdateDataSiswaPage() {
             <Users className="h-4 w-4 text-foreground" />
             <CardTitle className="text-sm font-bold text-foreground">Daftar Siswa Wali Kelas</CardTitle>
           </div>
-          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight">KELAS: {siswaList[0]?.nm_kelas || '-'}</p>
+          <p className="text-[11px] font-bold text-muted-foreground ">KELAS: {siswaList[0]?.nm_kelas || '-'}</p>
         </CardHeader>
         <CardContent className="pt-4">
           {/* Search */}
@@ -343,16 +343,16 @@ export default function GuruUpdateDataSiswaPage() {
                       <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">{indexOfFirstItem + index + 1}</TableCell>
                       <TableCell className="py-1.5 text-xs text-muted-foreground font-medium">
                         <div>{siswa.nis || '-'}</div>
-                        <div className="text-[10px] text-muted-foreground">{siswa.nisn || '-'}</div>
+                        <div className="text-[11px] text-muted-foreground">{siswa.nisn || '-'}</div>
                       </TableCell>
-                      <TableCell className="py-1.5 font-bold text-foreground text-xs uppercase tracking-tight">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="py-1.5 font-bold text-foreground text-xs ">{siswa.nm_siswa}</TableCell>
                       <TableCell className="py-1.5 text-xs text-muted-foreground italic">{siswa.jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan'}</TableCell>
                       <TableCell className="text-center py-1.5 pr-4">
                         <Button
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
                           variant="ghost"
-                          className="h-7 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
+                          className="h-11 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
@@ -375,25 +375,25 @@ export default function GuruUpdateDataSiswaPage() {
                 <div key={siswa.peserta_didik_id} className="p-3 border border-blue-50 rounded-sm bg-background/30">
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="h-6 w-6 rounded-full bg-blue-50 flex items-center justify-center text-foreground text-[10px] font-bold border border-input">
+                      <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-foreground text-[11px] font-bold border border-input">
                         {indexOfFirstItem + index + 1}
                       </div>
                       <div>
                         <div className="text-xs font-bold text-foreground ">{siswa.nm_siswa}</div>
-                        <div className="text-[10px] text-muted-foreground font-medium">NIS: {siswa.nis}</div>
+                        <div className="text-[11px] text-muted-foreground font-medium">NIS: {siswa.nis}</div>
                       </div>
                     </div>
                     <Button
                       onClick={() => handleEditClick(siswa)}
                       size="sm"
                       variant="outline"
-                      className="h-7 text-[10px] font-bold border-border"
+                      className="h-11 text-[11px] font-bold border-border"
                     >
                       EDIT
                     </Button>
                   </div>
-                  <Separator className="bg-slate-100" />
-                  <div className="mt-2 grid grid-cols-2 gap-2 text-[10px]">
+                  <Separator className="bg-muted" />
+                  <div className="mt-2 grid grid-cols-2 gap-2 text-[11px]">
                     <div>
                       <span className="text-muted-foreground font-medium mr-1">JK:</span>
                       <span className="text-muted-foreground font-bold">{siswa.jenis_kelamin || '-'}</span>
@@ -420,7 +420,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-7 text-[10px] font-bold border-border"
+                  className="h-11 text-[11px] font-bold border-border"
                 >
                   <ChevronLeft className="h-3 w-3 mr-1" />
                   PREV
@@ -440,14 +440,14 @@ export default function GuruUpdateDataSiswaPage() {
                             size="sm"
                             onClick={() => paginate(pageNum)}
                             className={currentPage === pageNum 
-                              ? "bg-primary hover:bg-black h-7 w-7 p-0 text-[10px] font-bold border-none" 
-                              : "h-7 w-7 p-0 text-[10px] font-bold border-border"}
+                              ? "bg-primary hover:bg-black h-7 w-7 p-0 text-[11px] font-bold border-none" 
+                              : "h-7 w-7 p-0 text-[11px] font-bold border-border"}
                           >
                             {pageNum}
                           </Button>
                         );
                     } else if (pageNum === currentPage - 2 || pageNum === currentPage + 2) {
-                        return <span key={pageNum} className="text-[10px] text-slate-300">...</span>;
+                        return <span key={pageNum} className="text-[11px] text-muted-foreground">...</span>;
                     }
                     return null;
                   })}
@@ -458,7 +458,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-7 text-[10px] font-bold border-border"
+                  className="h-11 text-[11px] font-bold border-border"
                 >
                   NEXT
                   <ChevronRight className="h-3 w-3 ml-1" />
@@ -487,23 +487,23 @@ export default function GuruUpdateDataSiswaPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-blue-50 pb-1">
                 <GraduationCap className="h-4 w-4 text-foreground" />
-                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Identitas Siswa</h3>
+                <h3 className="text-[11px] font-semibold text-foreground ">Data Identitas Siswa</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-3">
                 <div className="space-y-1 md:col-span-3">
-                  <Label htmlFor="peserta_didik_id" className="text-[10px] font-bold uppercase text-muted-foreground">ID Peserta Didik</Label>
+                  <Label htmlFor="peserta_didik_id" className="text-[11px] font-bold text-muted-foreground">ID Peserta Didik</Label>
                   <Input
                     id="peserta_didik_id"
                     value={selectedSiswa?.peserta_didik_id || ''}
                     readOnly
                     disabled
-                    className="h-8 bg-background font-mono text-[10px] border-border text-muted-foreground"
+                    className="h-8 bg-background font-mono text-[11px] border-border text-muted-foreground"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nm_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Lengkap *</Label>
+                  <Label htmlFor="nm_siswa" className="text-[11px] font-bold text-muted-foreground">Nama Lengkap *</Label>
                   <Input
                     id="nm_siswa"
                     value={formDataSiswa.nm_siswa}
@@ -515,7 +515,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nis" className="text-[10px] font-bold uppercase text-muted-foreground">NIS (Nomor Induk) *</Label>
+                  <Label htmlFor="nis" className="text-[11px] font-bold text-muted-foreground">NIS (Nomor Induk) *</Label>
                   <Input
                     id="nis"
                     value={formDataSiswa.nis}
@@ -527,7 +527,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nisn" className="text-[10px] font-bold uppercase text-muted-foreground">NISN (Nasional)</Label>
+                  <Label htmlFor="nisn" className="text-[11px] font-bold text-muted-foreground">NISN (Nasional)</Label>
                   <Input
                     id="nisn"
                     value={formDataSiswa.nisn}
@@ -539,7 +539,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tempat_lahir" className="text-[10px] font-bold uppercase text-muted-foreground">Tempat Lahir</Label>
+                  <Label htmlFor="tempat_lahir" className="text-[11px] font-bold text-muted-foreground">Tempat Lahir</Label>
                   <Input
                     id="tempat_lahir"
                     value={formDataSiswa.tempat_lahir}
@@ -551,7 +551,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tanggal_lahir" className="text-[10px] font-bold uppercase text-muted-foreground">Tanggal Lahir</Label>
+                  <Label htmlFor="tanggal_lahir" className="text-[11px] font-bold text-muted-foreground">Tanggal Lahir</Label>
                   <Input
                     id="tanggal_lahir"
                     type="date"
@@ -563,13 +563,13 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="jenis_kelamin" className="text-[10px] font-bold uppercase text-muted-foreground">Jenis Kelamin</Label>
+                  <Label htmlFor="jenis_kelamin" className="text-[11px] font-bold text-muted-foreground">Jenis Kelamin</Label>
                   <Select
                     value={formDataSiswa.jenis_kelamin}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, jenis_kelamin: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="jenis_kelamin" className="h-8 text-xs border-border">
+                    <SelectTrigger id="jenis_kelamin" className="h-11 text-xs border-border">
                       <SelectValue placeholder="Pilih JK" />
                     </SelectTrigger>
                     <SelectContent>
@@ -580,13 +580,13 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="agama" className="text-[10px] font-bold uppercase text-muted-foreground">Agama</Label>
+                  <Label htmlFor="agama" className="text-[11px] font-bold text-muted-foreground">Agama</Label>
                   <Select
                     value={formDataSiswa.agama}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, agama: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="agama" className="h-8 text-xs border-border">
+                    <SelectTrigger id="agama" className="h-11 text-xs border-border">
                       <SelectValue placeholder="Pilih Agama" />
                     </SelectTrigger>
                     <SelectContent>
@@ -601,7 +601,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Telepon Siswa</Label>
+                  <Label htmlFor="telepon_siswa" className="text-[11px] font-bold text-muted-foreground">Telepon Siswa</Label>
                   <Input
                     id="telepon_siswa"
                     value={formDataSiswa.telepon_siswa}
@@ -613,7 +613,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1 md:col-span-2">
-                  <Label htmlFor="alamat_siswa" className="text-[10px] font-bold uppercase text-muted-foreground">Alamat Lengkap Siswa</Label>
+                  <Label htmlFor="alamat_siswa" className="text-[11px] font-bold text-muted-foreground">Alamat Lengkap Siswa</Label>
                   <Input
                     id="alamat_siswa"
                     value={formDataSiswa.alamat_siswa}
@@ -630,13 +630,13 @@ export default function GuruUpdateDataSiswaPage() {
             <div className="space-y-4">
                <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
                 <Users className="h-4 w-4 text-foreground" />
-                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Orang Tua</h3>
+                <h3 className="text-[11px] font-semibold text-foreground ">Data Orang Tua</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-2">
                 <div className="space-y-3 p-3 bg-background/50 rounded-sm border border-border">
                   <div className="space-y-1">
-                    <Label htmlFor="nm_ayah" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Ayah</Label>
+                    <Label htmlFor="nm_ayah" className="text-[11px] font-bold text-muted-foreground">Nama Ayah</Label>
                     <Input
                       id="nm_ayah"
                       value={formDataSiswa.nm_ayah}
@@ -647,7 +647,7 @@ export default function GuruUpdateDataSiswaPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="pekerjaan_ayah" className="text-[10px] font-bold uppercase text-muted-foreground">Pekerjaan Ayah</Label>
+                    <Label htmlFor="pekerjaan_ayah" className="text-[11px] font-bold text-muted-foreground">Pekerjaan Ayah</Label>
                     <Input
                       id="pekerjaan_ayah"
                       value={formDataSiswa.pekerjaan_ayah}
@@ -661,7 +661,7 @@ export default function GuruUpdateDataSiswaPage() {
 
                 <div className="space-y-3 p-3 bg-background/50 rounded-sm border border-border">
                   <div className="space-y-1">
-                    <Label htmlFor="nm_ibu" className="text-[10px] font-bold uppercase text-muted-foreground">Nama Ibu</Label>
+                    <Label htmlFor="nm_ibu" className="text-[11px] font-bold text-muted-foreground">Nama Ibu</Label>
                     <Input
                       id="nm_ibu"
                       value={formDataSiswa.nm_ibu}
@@ -672,7 +672,7 @@ export default function GuruUpdateDataSiswaPage() {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label htmlFor="pekerjaan_ibu" className="text-[10px] font-bold uppercase text-muted-foreground">Pekerjaan Ibu</Label>
+                    <Label htmlFor="pekerjaan_ibu" className="text-[11px] font-bold text-muted-foreground">Pekerjaan Ibu</Label>
                     <Input
                       id="pekerjaan_ibu"
                       value={formDataSiswa.pekerjaan_ibu}
@@ -690,18 +690,18 @@ export default function GuruUpdateDataSiswaPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
                 <UserCog className="h-4 w-4 text-foreground" />
-                <h3 className="text-[11px] font-semibold uppercase text-foreground tracking-wider">Data Pelengkap Riwayat</h3>
+                <h3 className="text-[11px] font-semibold text-foreground ">Data Pelengkap Riwayat</h3>
               </div>
               
               <div className="grid gap-3 md:grid-cols-3 text-xs">
                 <div className="space-y-1">
-                  <Label htmlFor="status_dalam_kel" className="text-[10px] font-bold uppercase text-muted-foreground">Status Keluarga</Label>
+                  <Label htmlFor="status_dalam_kel" className="text-[11px] font-bold text-muted-foreground">Status Keluarga</Label>
                   <Select
                     value={formDataPelengkap.status_dalam_kel}
                     onValueChange={(value) => setFormDataPelengkap({ ...formDataPelengkap, status_dalam_kel: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="status_dalam_kel" className="h-8 text-xs border-border">
+                    <SelectTrigger id="status_dalam_kel" className="h-11 text-xs border-border">
                       <SelectValue placeholder="Pilih status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -713,7 +713,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="anak_ke" className="text-[10px] font-bold uppercase text-muted-foreground">Anak Ke-</Label>
+                  <Label htmlFor="anak_ke" className="text-[11px] font-bold text-muted-foreground">Anak Ke-</Label>
                   <Input
                     id="anak_ke"
                     placeholder="0"
@@ -725,7 +725,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="sekolah_asal" className="text-[10px] font-bold uppercase text-muted-foreground">Sekolah Asal</Label>
+                  <Label htmlFor="sekolah_asal" className="text-[11px] font-bold text-muted-foreground">Sekolah Asal</Label>
                   <Input
                     id="sekolah_asal"
                     value={formDataPelengkap.sekolah_asal}
@@ -737,7 +737,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="diterima_kelas" className="text-[10px] font-bold uppercase text-muted-foreground">Diterima di Kelas</Label>
+                  <Label htmlFor="diterima_kelas" className="text-[11px] font-bold text-muted-foreground">Diterima di Kelas</Label>
                   <Input
                     id="diterima_kelas"
                     placeholder="X / XI / XII"
@@ -749,7 +749,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_ortu" className="text-[10px] font-bold uppercase text-muted-foreground">Telepon Orang Tua</Label>
+                  <Label htmlFor="telepon_ortu" className="text-[11px] font-bold text-muted-foreground">Telepon Orang Tua</Label>
                   <Input
                     id="telepon_ortu"
                     value={formDataPelengkap.telepon_ortu}
@@ -761,7 +761,7 @@ export default function GuruUpdateDataSiswaPage() {
                 </div>
 
                 <div className="space-y-1 md:col-span-3">
-                  <Label htmlFor="alamat_ortu" className="text-[10px] font-bold uppercase text-muted-foreground">Alamat Orang Tua</Label>
+                  <Label htmlFor="alamat_ortu" className="text-[11px] font-bold text-muted-foreground">Alamat Orang Tua</Label>
                   <Input
                     id="alamat_ortu"
                     value={formDataPelengkap.alamat_ortu}
@@ -775,8 +775,8 @@ export default function GuruUpdateDataSiswaPage() {
             </div>
 
             {modalError && (
-              <Alert variant="destructive" className="rounded-sm border-red-100 py-2">
-                <AlertDescription className="text-[10px] font-bold italic">{modalError}</AlertDescription>
+              <Alert variant="destructive" className="rounded-sm border-destructive/40 py-2">
+                <AlertDescription className="text-[11px] font-bold italic">{modalError}</AlertDescription>
               </Alert>
             )}
           </div>
@@ -787,7 +787,7 @@ export default function GuruUpdateDataSiswaPage() {
               variant="outline"
               onClick={() => setIsModalOpen(false)}
               disabled={isSaving}
-              className="h-8 text-[11px] font-bold uppercase border-border"
+              className="h-8 text-[11px] font-bold border-border"
             >
               <X className="mr-1.5 h-3 w-3" />
               Batal
@@ -796,7 +796,7 @@ export default function GuruUpdateDataSiswaPage() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="h-8 text-[11px] font-bold uppercase bg-primary text-primary-foreground hover:bg-black"
+              className="h-8 text-[11px] font-bold bg-primary text-primary-foreground hover:bg-black"
             >
               {isSaving ? (
                 <>

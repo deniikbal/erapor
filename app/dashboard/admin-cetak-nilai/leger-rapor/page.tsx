@@ -1013,7 +1013,7 @@ export default function LegerRaporPage() {
                         <h1 className="text-base font-semibold">
                             Leger Rapor
                         </h1>
-                        <Badge variant="outline" className="border-input bg-card font-medium text-[10px] py-0 h-5">
+                        <Badge variant="outline" className="border-input bg-card font-medium text-[11px] py-0 h-5">
                              {activeSemester?.nama_semester || '...'}
                         </Badge>
                     </div>
@@ -1024,12 +1024,12 @@ export default function LegerRaporPage() {
                 
                 <div className="flex gap-4 bg-background p-2 rounded-lg border border-border">
                     <div className="flex flex-col items-center px-2">
-                        <span className="text-[10px] text-muted-foreground">Kelas</span>
+                        <span className="text-[11px] text-muted-foreground">Kelas</span>
                         <span className="text-sm font-semibold">{filteredKelas.length}</span>
                     </div>
                     <div className="w-[1px] h-6 bg-border self-center" />
                     <div className="flex flex-col items-center px-2">
-                        <span className="text-[10px] text-muted-foreground">Siswa</span>
+                        <span className="text-[11px] text-muted-foreground">Siswa</span>
                         <span className="text-sm font-semibold">{totalStudents}</span>
                     </div>
                 </div>
@@ -1063,7 +1063,7 @@ export default function LegerRaporPage() {
                                 </CardHeader>
                                 <CardContent className="space-y-4 py-4 px-4">
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Pilih Unit Kelas</label>
+                                        <label className="text-[11px] font-bold text-muted-foreground ml-1">Pilih Unit Kelas</label>
                                         <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
                                             <PopoverTrigger asChild>
                                                 <Button
@@ -1104,7 +1104,7 @@ export default function LegerRaporPage() {
                                                                             />
                                                                             <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
                                                                         </div>
-                                                                        <Badge variant="secondary" className="bg-muted text-[10px] text-muted-foreground font-normal py-0">
+                                                                        <Badge variant="secondary" className="bg-muted text-[11px] text-muted-foreground font-normal py-0">
                                                                             {kelas.jumlah_siswa || 0}
                                                                         </Badge>
                                                                     </CommandItem>
@@ -1159,7 +1159,7 @@ export default function LegerRaporPage() {
                                                 <span className="text-sm font-bold text-foreground">Progres Keseluruhan</span>
                                                 <span className="text-sm font-semibold bg-muted px-1.5 py-0.5 rounded-full">{progressPercentage}%</span>
                                             </div>
-                                            <Progress value={progressPercentage} className="h-3 bg-slate-200 text-foreground" />
+                                            <Progress value={progressPercentage} className="h-3 bg-muted text-foreground" />
                                             <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
                                                 <div className="h-2 w-2 rounded-full bg-muted-foreground" />
                                                 Memproses: <span className="text-foreground">{bulkProgress.currentClass}</span> ({bulkProgress.current}/{bulkProgress.total})
@@ -1206,7 +1206,7 @@ export default function LegerRaporPage() {
                                     </div>
 
                                     <div className="space-y-2">
-                                        <label className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Pilih Unit Kelas</label>
+                                        <label className="text-[11px] font-bold text-muted-foreground ml-1">Pilih Unit Kelas</label>
                                         <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
                                             <PopoverTrigger asChild>
                                                 <Button
@@ -1247,7 +1247,7 @@ export default function LegerRaporPage() {
                                                                             />
                                                                             <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
                                                                         </div>
-                                                                        <Badge variant="secondary" className="bg-muted text-[10px] text-muted-foreground font-normal py-0">
+                                                                        <Badge variant="secondary" className="bg-muted text-[11px] text-muted-foreground font-normal py-0">
                                                                             {kelas.jumlah_siswa || 0}
                                                                         </Badge>
                                                                     </CommandItem>
@@ -1273,7 +1273,7 @@ export default function LegerRaporPage() {
                                                 value={allSemesterProgress.total > 0
                                                     ? (allSemesterProgress.current / allSemesterProgress.total) * 100
                                                     : 0}
-                                                className="h-3 bg-slate-200 text-foreground"
+                                                className="h-3 bg-muted text-foreground"
                                             />
                                             <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
                                                 <div className="h-2 w-2 rounded-full bg-muted-foreground" />
@@ -1315,16 +1315,16 @@ export default function LegerRaporPage() {
                         </CardHeader>
                         <CardContent className="space-y-3 py-4 px-4 relative z-10">
                             <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
-                                <p className="text-[10px] text-muted-foreground">Semester</p>
-                                <p className="text-[10px] font-semibold">{activeSemester?.nama_semester || '-'}</p>
+                                <p className="text-[11px] text-muted-foreground">Semester</p>
+                                <p className="text-[11px] font-semibold">{activeSemester?.nama_semester || '-'}</p>
                             </div>
                             <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
-                                <p className="text-[10px] text-muted-foreground">Th Ajaran</p>
-                                <p className="text-[10px] font-semibold">{activeSemester?.tahun_ajaran_id || '-'}</p>
+                                <p className="text-[11px] text-muted-foreground">Th Ajaran</p>
+                                <p className="text-[11px] font-semibold">{activeSemester?.tahun_ajaran_id || '-'}</p>
                             </div>
                             <div className="flex items-start gap-2 mt-2 bg-muted/50 p-2 rounded-sm">
                                 <Info className="h-3 w-3 text-muted-foreground mt-0.5" />
-                                <p className="text-[10px] text-muted-foreground leading-tight">
+                                <p className="text-[11px] text-muted-foreground leading-tight">
                                     Mencakup Nilai Akhir, Absensi, dan Ekstrakurikuler.
                                 </p>
                             </div>

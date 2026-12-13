@@ -262,7 +262,7 @@ export default function DataKelasPage() {
                       <Button
                         onClick={() => handleAnggotaClick(item)}
                         size="sm"
-                        className="h-7 px-3 bg-primary hover:bg-primary/90 text-foreground text-[11px] shadow-sm"
+                        className="h-11 px-3 bg-primary hover:bg-primary/90 text-foreground text-[11px] shadow-sm"
                       >
                         <Users className="h-3 w-3 mr-1.5" />
                         Anggota
@@ -291,7 +291,7 @@ export default function DataKelasPage() {
       value: loading ? null : totalKelas,
       description: 'Rombongan belajar aktif',
       icon: School,
-      lightBg: 'bg-blue-50',
+      lightBg: 'bg-muted',
       textColor: 'text-foreground',
     },
     {
@@ -299,16 +299,16 @@ export default function DataKelasPage() {
       value: loading ? null : totalReguler,
       description: 'Rombel reguler (1 & 9)',
       icon: BookOpen,
-      lightBg: 'bg-indigo-50',
-      textColor: 'text-indigo-700',
+      lightBg: 'bg-muted',
+      textColor: 'text-primary',
     },
     {
       title: 'Kelas Pilihan',
       value: loading ? null : totalPilihan,
       description: 'Rombel pilihan (16)',
       icon: BookMarked,
-      lightBg: 'bg-emerald-50',
-      textColor: 'text-emerald-700',
+      lightBg: 'bg-muted',
+      textColor: 'text-primary',
     },
   ];
 
@@ -346,7 +346,7 @@ export default function DataKelasPage() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Referensi Kelas</p>
+          <p className="text-[11px] tracking-wide text-muted-foreground">Referensi Kelas</p>
           <h1 className="text-base font-semibold">Data Kelas &amp; Rombongan Belajar</h1>
         </div>
         <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
@@ -431,7 +431,7 @@ export default function DataKelasPage() {
           {loadingAnggota ? (
             <div className="flex flex-col items-center justify-center py-12 gap-2">
               <Loader2 className="h-8 w-8 animate-spin text-foreground" />
-              <p className="text-[11px] text-muted-foreground uppercase">Mengambil data...</p>
+              <p className="text-[11px] text-muted-foreground ">Mengambil data...</p>
             </div>
           ) : (
             <div className="max-h-[70vh] overflow-y-auto custom-scrollbar">
@@ -454,7 +454,7 @@ export default function DataKelasPage() {
                     </TableRow>
                   ) : (
                     anggotaList.map((siswa, index) => (
-                      <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50 transition-colors border-b-slate-100">
+                      <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50 transition-colors border-b-border">
                         <TableCell className="py-1.5 pl-4 text-center text-xs font-medium text-muted-foreground border-r">{index + 1}</TableCell>
                         <TableCell className="py-1.5 text-[11px] text-foreground border-r">{siswa.nm_siswa}</TableCell>
                         <TableCell className="py-1.5 text-xs font-medium text-muted-foreground border-r">{siswa.nisn || '-'}</TableCell>
@@ -464,7 +464,7 @@ export default function DataKelasPage() {
                             onClick={() => handleDeleteAnggota(siswa)}
                             size="sm"
                             variant="ghost"
-                            className="h-6 px-2 text-[11px] font-semibold text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-all uppercase"
+                            className="h-6 px-2 text-[11px] font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive transition-all "
                             disabled={deletingId === siswa.anggota_rombel_id}
                           >
                             {deletingId === siswa.anggota_rombel_id ? (

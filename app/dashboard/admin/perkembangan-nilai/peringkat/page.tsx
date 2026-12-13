@@ -151,7 +151,7 @@ export default function AdminPeringkatKelasPage() {
     const getRankIcon = (rank: number) => {
         if (rank === 1) return <Trophy className="h-4 w-4 text-yellow-500" />;
         if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
-        if (rank === 3) return <Medal className="h-4 w-4 text-amber-600" />;
+        if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
         return null;
     };
 
@@ -175,7 +175,7 @@ export default function AdminPeringkatKelasPage() {
     }
 
     return (
-        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
+        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                     
@@ -187,7 +187,7 @@ export default function AdminPeringkatKelasPage() {
                     <button
                         onClick={() => setRankingMode('class')}
                         className={cn(
-                            "px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
+"px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
                             rankingMode === 'class' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/50"
                         )}
                     >
@@ -197,7 +197,7 @@ export default function AdminPeringkatKelasPage() {
                     <button
                         onClick={() => setRankingMode('grade')}
                         className={cn(
-                            "px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
+"px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
                             rankingMode === 'grade' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/50"
                         )}
                     >
@@ -212,7 +212,7 @@ export default function AdminPeringkatKelasPage() {
                     <div className="flex flex-col lg:flex-row lg:items-center gap-6">
                         {rankingMode === 'class' ? (
                             <div className="flex items-center gap-4 flex-1">
-                                <Label htmlFor="class-select" className="text-sm font-medium text-gray-700 min-w-[100px]">
+                                <Label htmlFor="class-select" className="text-sm font-medium text-foreground min-w-[100px]">
                                     Pilih Kelas :
                                 </Label>
                                 <div className="flex-1 max-w-sm">
@@ -236,7 +236,7 @@ export default function AdminPeringkatKelasPage() {
                             </div>
                         ) : (
                             <div className="flex items-center gap-4 flex-1">
-                                <Label htmlFor="grade-select" className="text-sm font-medium text-gray-700 min-w-[100px]">
+                                <Label htmlFor="grade-select" className="text-sm font-medium text-foreground min-w-[100px]">
                                     Pilih Tingkat :
                                 </Label>
                                 <div className="flex-1 max-w-sm">
@@ -259,7 +259,7 @@ export default function AdminPeringkatKelasPage() {
                         )}
 
                         <div className="flex items-center gap-4">
-                            <Label htmlFor="limit-input" className="text-sm font-medium text-gray-700 whitespace-nowrap">
+                            <Label htmlFor="limit-input" className="text-sm font-medium text-foreground whitespace-nowrap">
                                 Batas Peringkat :
                             </Label>
                             <div className="relative w-32">
@@ -271,9 +271,9 @@ export default function AdminPeringkatKelasPage() {
                                     onChange={(e) => setLimit(e.target.value)}
                                     className="pl-8 bg-white border-input"
                                 />
-                                <Filter className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                                <Filter className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             </div>
-                            <span className="text-[11px] text-gray-400 italic">Kosongkan untuk menampilkan semua</span>
+                            <span className="text-[11px] text-muted-foreground italic">Kosongkan untuk menampilkan semua</span>
                         </div>
                     </div>
                 </CardContent>
@@ -291,27 +291,27 @@ export default function AdminPeringkatKelasPage() {
                         </div>
                     </CardContent>
                 </Card>
-                <Card className="border-none shadow-sm bg-emerald-50/50">
+                <Card className="border-none shadow-sm bg-muted/50">
                     <CardContent className="pt-4 flex items-center gap-3">
-                        <div className="p-2 bg-emerald-100 rounded-lg">
-                            <Star className="h-5 w-5 text-emerald-700" />
+                        <div className="p-2 bg-muted rounded-lg">
+                            <Star className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                            <p className="text-xs text-emerald-700 font-medium tracking-normal">Nilai Tertinggi</p>
+                            <p className="text-xs text-primary font-medium tracking-normal">Nilai Tertinggi</p>
                             <p className="text-lg font-semibold">
                                 {rankingData.length > 0 ? rankingData[0].average : 0}
                             </p>
                         </div>
                     </CardContent>
                 </Card>
-                <Card className="border-none shadow-sm bg-amber-50/50">
+                <Card className="border-none shadow-sm bg-muted/50">
                     <CardContent className="pt-4 flex items-center gap-3">
-                        <div className="p-2 bg-amber-100 rounded-lg">
-                            <Trophy className="h-5 w-5 text-amber-600" />
+                        <div className="p-2 bg-muted rounded-lg">
+                            <Trophy className="h-5 w-5 text-foreground" />
                         </div>
                         <div>
-                            <p className="text-xs text-amber-600 font-medium tracking-normal">Peringkat 1 {rankingMode === 'grade' ? 'Angkatan' : ''}</p>
-                            <p className="text-sm font-medium text-amber-900 truncate max-w-[150px]">
+                            <p className="text-xs text-foreground font-medium tracking-normal">Peringkat 1 {rankingMode === 'grade' ? 'Angkatan' : ''}</p>
+                            <p className="text-sm font-medium text-foreground truncate max-w-[150px]">
                                 {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
                             </p>
                         </div>
@@ -344,7 +344,7 @@ export default function AdminPeringkatKelasPage() {
                                     {rankingMode === 'class' && subjects.map((sub) => (
                                         <TableHead 
                                             key={sub.mata_pelajaran_id}
-                                            className="text-muted-foreground font-medium border-r border-border text-center text-[9px] min-w-[50px] px-1 py-1 h-auto"
+                                            className="text-muted-foreground font-medium border-r border-border text-center text-[11px] min-w-[50px] px-1 py-1 h-auto"
                                             title={sub.nm_mapel}
                                         >
                                             <div className="flex flex-col items-center leading-[1.1]">
@@ -389,23 +389,23 @@ export default function AdminPeringkatKelasPage() {
                                         <TableRow 
                                             key={item.peserta_didik_id} 
                                             className={cn(
-                                                "hover:bg-accent/50 transition-colors border-b border-border",
+"hover:bg-accent/50 transition-colors border-b border-border",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background/20'
                                             )}
                                         >
                                             <TableCell className={cn(
-                                                "text-center font-medium border-r sticky left-0 z-[1] w-[45px] py-1.5 px-1",
+"text-center font-medium border-r sticky left-0 z-[1] w-[45px] py-1.5 px-1",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background/50'
                                             )}>
                                                 <div className="flex items-center justify-center gap-1 scale-90">
                                                     {getRankIcon(item.rank)}
-                                                    <span className={cn(item.rank <= 3 ? "text-sm font-semibold text-foreground" : "text-[11px] text-gray-500")}>
+                                                    <span className={cn(item.rank <= 3 ? "text-sm font-semibold text-foreground" : "text-[11px] text-muted-foreground")}>
                                                         {item.rank}
                                                     </span>
                                                 </div>
                                             </TableCell>
                                             <TableCell className={cn(
-                                                "font-medium border-r sticky left-[45px] z-[1] min-w-[200px] py-1.5 px-3",
+"font-medium border-r sticky left-[45px] z-[1] min-w-[200px] py-1.5 px-3",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background/50'
                                             )}>
                                                 <div className="flex flex-col leading-tight">
@@ -415,19 +415,19 @@ export default function AdminPeringkatKelasPage() {
                                                         title="Klik untuk salin nama"
                                                         className="group/copy flex items-center gap-1.5 text-left w-fit cursor-pointer select-none"
                                                     >
-                                                        <span className="text-[11px] font-semibold uppercase text-foreground truncate max-w-[190px] group-hover/copy:text-foreground transition-colors">
+                                                        <span className="text-[11px] font-semibold text-foreground truncate max-w-[190px] group-hover/copy:text-foreground transition-colors">
                                                             {item.nm_siswa}
                                                         </span>
                                                         {copiedId === item.peserta_didik_id ? (
-                                                            <Check className="h-3 w-3 text-emerald-500 shrink-0" />
+                                                            <Check className="h-3 w-3 text-primary shrink-0" />
                                                         ) : (
                                                             <Copy className="h-3 w-3 text-muted-foreground group-hover/copy:text-muted-foreground shrink-0 opacity-0 group-hover/copy:opacity-100 transition-opacity" />
                                                         )}
                                                     </button>
-                                                    <span className="text-[10px] text-foreground font-medium tracking-normal">{item.nm_kelas}</span>
+                                                    <span className="text-[11px] text-foreground font-medium tracking-normal">{item.nm_kelas}</span>
                                                 </div>
                                             </TableCell>
-                                            <TableCell className="text-center text-[10px] text-gray-500 border-r border-border py-1.5 px-2">
+                                            <TableCell className="text-center text-[11px] text-muted-foreground border-r border-border py-1.5 px-2">
                                                 {item.nisn || '-'}
                                             </TableCell>
                                             
@@ -437,8 +437,8 @@ export default function AdminPeringkatKelasPage() {
                                                     <TableCell 
                                                         key={sub.mata_pelajaran_id} 
                                                         className={cn(
-                                                            "text-center border-r border-border text-[11px] py-1.5 px-1",
-                                                            val && val < 75 ? "text-red-500 font-medium bg-red-50/5" : "text-gray-600"
+"text-center border-r border-border text-[11px] py-1.5 px-1",
+                                                            val && val < 75 ? "text-destructive font-medium bg-destructive/10/5" : "text-foreground"
                                                         )}
                                                     >
                                                         {val ?? '-'}
@@ -449,8 +449,8 @@ export default function AdminPeringkatKelasPage() {
                                             <TableCell className="text-center font-medium text-foreground border-r border-border bg-muted/40 py-1.5 px-2 text-[11px]">
                                                 {item.total}
                                             </TableCell>
-                                            <TableCell className="text-center border-r border-border bg-amber-50/20 py-1.5 px-2">
-                                                <span className="font-medium text-amber-700 text-[11px]">{item.average}</span>
+                                            <TableCell className="text-center border-r border-border bg-muted/20 py-1.5 px-2">
+                                                <span className="font-medium text-foreground text-[11px]">{item.average}</span>
                                             </TableCell>
                                         </TableRow>
                                     ))
@@ -462,7 +462,7 @@ export default function AdminPeringkatKelasPage() {
             </Card>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
-                <div className="text-[11px] text-gray-500 italic flex items-center gap-1.5">
+                <div className="text-[11px] text-muted-foreground italic flex items-center gap-1.5">
                     <ChevronRight className="h-3 w-3 text-muted-foreground" />
                     <span>
                         {rankingMode === 'grade' 
@@ -474,15 +474,15 @@ export default function AdminPeringkatKelasPage() {
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
                         <div className="h-3 w-3 rounded-sm bg-yellow-400" />
-                        <span className="text-[10px] font-medium text-gray-600">Peringkat 1</span>
+                        <span className="text-[11px] font-medium text-foreground">Peringkat 1</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-slate-400" />
-                        <span className="text-[10px] font-medium text-gray-600">Peringkat 2</span>
+                        <div className="h-3 w-3 rounded-sm bg-muted" />
+                        <span className="text-[11px] font-medium text-foreground">Peringkat 2</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                         <div className="h-3 w-3 rounded-sm bg-amber-600" />
-                        <span className="text-[10px] font-medium text-gray-600">Peringkat 3</span>
+                        <span className="text-[11px] font-medium text-foreground">Peringkat 3</span>
                     </div>
                 </div>
             </div>

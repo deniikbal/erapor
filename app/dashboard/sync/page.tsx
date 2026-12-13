@@ -330,20 +330,20 @@ export default function SyncPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-2">
-          <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-          <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">
+          <div className="h-6 w-1 bg-primary rounded-full" />
+          <h1 className="text-lg font-bold tracking-tight text-primary ">
             Sinkronisasi Data
           </h1>
         </div>
-        <p className="text-slate-500 text-[11px] ml-3 italic">
+        <p className="text-muted-foreground text-[11px] ml-3 italic">
           Sinkronkan data dari database e-Rapor lokal ke database pusat aplikasi.
         </p>
       </div>
 
-      <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-        <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b">
-          <CardTitle className="text-sm font-bold text-[#1e3a8a]">Kontrol Sinkronisasi</CardTitle>
-          <p className="text-[10px] text-slate-500 italic">
+      <Card className="rounded-sm shadow-sm border border-border overflow-hidden bg-white">
+        <CardHeader className="py-2.5 px-4 bg-muted/50 border-b">
+          <CardTitle className="text-sm font-bold text-primary">Kontrol Sinkronisasi</CardTitle>
+          <p className="text-[11px] text-muted-foreground italic">
             Pilih schema dan tabel yang ingin disinkronkan. Data siswa lokal yang telah diubah tidak akan ditimpa.
           </p>
         </CardHeader>
@@ -355,7 +355,7 @@ export default function SyncPage() {
                 size="sm"
                 variant="outline"
                 disabled={checking || syncing}
-                className="h-8 text-[11px] font-bold border-blue-100 text-[#1e3a8a] uppercase tracking-tight"
+                className="h-8 text-[11px] font-bold border-border text-primary "
               >
                 {checking ? (
                   <>
@@ -377,7 +377,7 @@ export default function SyncPage() {
                     variant="ghost"
                     onClick={handleSelectAll}
                     disabled={syncing}
-                    className="h-8 text-[11px] font-bold text-[#1e3a8a] uppercase tracking-tight"
+                    className="h-8 text-[11px] font-bold text-primary "
                   >
                     <CheckSquare className="h-3.5 w-3.5 mr-1.5" />
                     Pilih Semua ({schemas.reduce((sum, s) => sum + s.tables.length, 0)} tabel)
@@ -388,7 +388,7 @@ export default function SyncPage() {
                       variant="ghost"
                       onClick={handleClearSelection}
                       disabled={syncing}
-                      className="h-8 text-[11px] font-bold text-slate-500 hover:text-red-600 uppercase tracking-tight"
+                      className="h-8 text-[11px] font-bold text-muted-foreground hover:text-destructive "
                     >
                       <Square className="h-3.5 w-3.5 mr-1.5" />
                       Hapus Pilihan
@@ -398,7 +398,7 @@ export default function SyncPage() {
                   onClick={() => setShowConfirmSync(true)}
                   size="sm"
                   variant="default"
-                  className="h-8 text-[11px] font-bold bg-[#1e3a8a] hover:bg-black text-white uppercase tracking-tight"
+                  className="h-8 text-[11px] font-bold bg-primary hover:bg-black text-white "
                   disabled={syncing || totalSelectedTables === 0}
                 >
                   {syncing ? (
@@ -418,8 +418,8 @@ export default function SyncPage() {
             </div>
 
             {syncStatus && (
-              <Alert className="py-2 px-3 bg-blue-50/50 border-blue-100 rounded-sm">
-                <AlertDescription className="text-[11px] font-medium text-[#1e3a8a] flex items-center gap-2">
+              <Alert className="py-2 px-3 bg-muted/50 border-border rounded-sm">
+                <AlertDescription className="text-[11px] font-medium text-primary flex items-center gap-2">
                   <RefreshCw className={`h-3 w-3 ${syncing ? 'animate-spin' : ''}`} />
                   {syncStatus}
                 </AlertDescription>
@@ -427,7 +427,7 @@ export default function SyncPage() {
             )}
 
             {lastSync && !syncing && (
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
+              <div className="text-[11px] font-bold text-muted-foreground ">
                 TERAKHIR SYNC: {new Date(lastSync).toLocaleString('id-ID')}
               </div>
             )}
@@ -436,20 +436,19 @@ export default function SyncPage() {
             {syncing && (
               <div className="space-y-2 py-2 border-t border-b border-slate-50 my-2">
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-[10px] font-bold uppercase tracking-tight">
-                    <span className="text-slate-500">Progress Sinkronisasi</span>
-                    <span className="text-[#1e3a8a]">{syncProgress}%</span>
+                  <div className="flex justify-between text-[11px] font-bold ">
+                    <span className="text-muted-foreground">Progress Sinkronisasi</span>
+                    <span className="text-primary">{syncProgress}%</span>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
+                  <div className="w-full bg-muted rounded-full h-2 overflow-hidden border border-border">
                     <div
-                      className="bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] h-full rounded-full transition-all duration-500 ease-out relative overflow-hidden"
+                      className="bg-primary h-full rounded-full transition-all duration-300 ease-out"
                       style={{ width: `${syncProgress}%` }}
                     >
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-30 animate-shimmer" />
-                    </div>
+                                          </div>
                   </div>
                   {currentSyncTable && (
-                    <p className="text-[10px] text-[#1e3a8a] font-black italic animate-pulse">
+                    <p className="text-[11px] text-primary font-black italic animate-pulse">
                       ⚡ SEDANG MEMPROSES: {currentSyncTable}
                     </p>
                   )}
@@ -457,11 +456,11 @@ export default function SyncPage() {
 
                 {/* Sync Logs */}
                 {syncLogs.length > 0 && (
-                  <div className="border border-slate-100 rounded-sm p-3 bg-slate-50/50 max-h-40 overflow-y-auto custom-scrollbar shadow-inner">
-                    <h4 className="text-[10px] font-black mb-2 text-slate-400 uppercase tracking-widest">Logs:</h4>
-                    <div className="space-y-0.5 font-mono text-[9px]">
+                  <div className="border border-border rounded-sm p-3 bg-muted/50 max-h-40 overflow-y-auto custom-scrollbar shadow-inner">
+                    <h4 className="text-[11px] font-black mb-2 text-muted-foreground ">Logs:</h4>
+                    <div className="space-y-0.5 font-mono text-[11px]">
                       {syncLogs.map((log, idx) => (
-                        <div key={idx} className="text-blue-700 font-bold border-l-2 border-blue-200 pl-2 py-0.5">
+                        <div key={idx} className="text-primary font-bold border-l-2 border-border pl-2 py-0.5">
                           {log}
                         </div>
                       ))}
@@ -474,53 +473,53 @@ export default function SyncPage() {
             {/* Schema and Table Selection */}
             {schemas.length > 0 && (
               <div className="mt-4 space-y-3">
-                <h3 className="text-xs font-black text-[#1e3a8a] uppercase tracking-wider pl-1 border-l-2 border-[#1e3a8a]">Pilih Schema dan Tabel:</h3>
-                <div className="border border-slate-100 rounded-sm divide-y overflow-hidden shadow-sm bg-white">
+                <h3 className="text-xs font-black text-primary  pl-1 border-l-2 border-primary">Pilih Schema dan Tabel:</h3>
+                <div className="border border-border rounded-sm divide-y overflow-hidden shadow-sm bg-white">
                   {schemas.map((schema) => (
                     <div key={schema.name} className="bg-white">
-                      <div className="flex items-center gap-3 p-3 hover:bg-slate-50 transition-colors">
+                      <div className="flex items-center gap-3 p-3 hover:bg-muted transition-colors">
                         <Checkbox
                           checked={isSchemaFullySelected(schema.name, schema.tables)}
                           onCheckedChange={() => toggleSchemaSelection(schema.name, schema.tables)}
-                          className={isSchemaPartiallySelected(schema.name) && !isSchemaFullySelected(schema.name, schema.tables) ? 'data-[state=unchecked]:bg-slate-200 h-4 w-4' : 'h-4 w-4 border-[#1e3a8a] data-[state=checked]:bg-[#1e3a8a]'}
+                          className={isSchemaPartiallySelected(schema.name) && !isSchemaFullySelected(schema.name, schema.tables) ? 'data-[state=unchecked]:bg-muted h-4 w-4' : 'h-4 w-4 border-primary data-[state=checked]:bg-primary'}
                         />
                         <button
                           onClick={() => toggleSchema(schema.name)}
                           className="flex items-center gap-2 flex-1 text-left"
                         >
                            <div className="flex-1">
-                            <div className="font-black text-xs text-[#1e3a8a] uppercase tracking-tight">{schema.name}</div>
-                            <div className="text-[10px] font-medium text-slate-400 italic">
+                            <div className="font-black text-xs text-primary ">{schema.name}</div>
+                            <div className="text-[11px] font-medium text-muted-foreground italic">
                               {schema.tableCount} tabel • {schema.totalRows.toLocaleString()} record
                             </div>
                           </div>
                           {expandedSchemas.has(schema.name) ? (
-                            <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
                           ) : (
-                            <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                            <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
                           )}
                         </button>
                       </div>
 
                       {expandedSchemas.has(schema.name) && (
-                        <div className="bg-slate-50/50 py-1 px-3 space-y-1 border-t border-slate-50">
+                        <div className="bg-muted/50 py-1 px-3 space-y-1 border-t border-slate-50">
                           {schema.tables.map((table) => (
-                            <div key={table.name} className="flex items-center gap-3 p-2 hover:bg-white transition-colors rounded-sm border border-transparent hover:border-blue-100 group">
+                            <div key={table.name} className="flex items-center gap-3 p-2 hover:bg-white transition-colors rounded-sm border border-transparent hover:border-border group">
                               <Checkbox
                                 checked={isTableSelected(schema.name, table.name)}
                                 onCheckedChange={() => toggleTableSelection(schema.name, table.name)}
-                                className="h-3.5 w-3.5 border-slate-300 data-[state=checked]:bg-[#1e3a8a]"
+                                className="h-3.5 w-3.5 border-border data-[state=checked]:bg-primary"
                               />
                               <div className="flex-1">
-                                <div className="font-mono text-[11px] font-bold text-slate-600 group-hover:text-[#1e3a8a] flex items-center gap-2">
+                                <div className="font-mono text-[11px] font-bold text-foreground group-hover:text-primary flex items-center gap-2">
                                   {table.name}
                                   {selectiveSyncTables.includes(table.name) ? (
-                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-green-50 text-green-700 font-black uppercase">Selective</Badge>
+                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-muted text-primary font-black ">Selective</Badge>
                                   ) : (
-                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-amber-200 bg-amber-50 text-amber-700 font-black uppercase">Forced</Badge>
+                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-border bg-muted text-foreground font-black ">Forced</Badge>
                                   )}
                                 </div>
-                                <div className="text-[9px] font-medium text-slate-400">
+                                <div className="text-[11px] font-medium text-muted-foreground">
                                   {table.columnCount} kolom • {table.rowCount.toLocaleString()} record
                                 </div>
                               </div>
@@ -534,42 +533,42 @@ export default function SyncPage() {
               </div>
             )}
 
-            <div className="mt-5 p-3 rounded bg-blue-50 border border-blue-100 shadow-sm transition-all hover:shadow-md">
-              <h3 className="text-[10px] font-black text-[#1e3a8a] uppercase tracking-widest mb-2 flex items-center gap-1.5">
+            <div className="mt-5 p-3 rounded bg-muted border border-border shadow-sm transition-all hover:shadow-md">
+              <h3 className="text-[11px] font-black text-primary  mb-2 flex items-center gap-1.5">
                 <RefreshCw className="h-3 w-3" /> Info Mekanisme Sinkronisasi:
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-green-50 text-green-700 font-black uppercase">Selective Sync</Badge>
-                    <span className="text-[10px] font-bold text-slate-600">Aman (Tidak Menimpa Editan)</span>
+                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-muted text-primary font-black ">Selective Sync</Badge>
+                    <span className="text-[11px] font-bold text-foreground">Aman (Tidak Menimpa Editan)</span>
                   </div>
-                  <p className="text-[9px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
                     Data yang sudah pernah Anda edit di web atau data rahasia seperti Password tidak akan ditimpa oleh data dari database lokal.
-                    <br/><span className="font-bold underline text-green-700">Berlaku untuk: data siswa, kehadiran, catatan wali, & login.</span>
+                    <br/><span className="font-bold underline text-primary">Berlaku untuk: data siswa, kehadiran, catatan wali, & login.</span>
                   </p>
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-amber-200 bg-amber-50 text-amber-700 font-black uppercase">Forced Sync</Badge>
-                    <span className="text-[10px] font-bold text-slate-600">Timpa Total (Reset & Update)</span>
+                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-border bg-muted text-foreground font-black ">Forced Sync</Badge>
+                    <span className="text-[11px] font-bold text-foreground">Timpa Total (Reset & Update)</span>
                   </div>
-                  <p className="text-[9px] text-slate-500 leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
                     Data lama di cloud akan dihapus dahulu, kemudian diisi ulang sepenuhnya dari database lokal. Pastikan data di e-Rapor lokal sudah diperbarui.
-                    <br/><span className="font-bold underline text-amber-700">Berlaku untuk: referensi kelas, mapel, nilai, & data umum lainnya.</span>
+                    <br/><span className="font-bold underline text-foreground">Berlaku untuk: referensi kelas, mapel, nilai, & data umum lainnya.</span>
                   </p>
                 </div>
               </div>
             </div>
 
             <AlertDialog open={showConfirmSync} onOpenChange={setShowConfirmSync}>
-              <AlertDialogContent className="rounded-sm border-blue-100 max-w-sm">
+              <AlertDialogContent className="rounded-sm border-border max-w-sm">
                 <AlertDialogHeader>
-                  <AlertDialogTitle className="text-sm font-black text-[#1e3a8a] uppercase tracking-tight flex items-center gap-2">
+                  <AlertDialogTitle className="text-sm font-black text-primary  flex items-center gap-2">
                     <RefreshCw className="h-4 w-4" /> Konfirmasi Sinkronisasi
                   </AlertDialogTitle>
-                  <AlertDialogDescription className="text-[11px] text-slate-500 py-2 leading-relaxed">
-                    Anda akan menyinkronkan <span className="font-bold text-[#1e3a8a]">{totalSelectedTables} tabel</span> dari database lokal ke cloud.
+                  <AlertDialogDescription className="text-[11px] text-muted-foreground py-2 leading-relaxed">
+                    Anda akan menyinkronkan <span className="font-bold text-primary">{totalSelectedTables} tabel</span> dari database lokal ke cloud.
                     <br/><br/>
                     Untuk keamanan, sistem akan melakukan <span className="font-black italic">backup otomatis</span> pada tabel yang di-forced sync sebelum data diperbarui.
                     <br/><br/>
@@ -577,14 +576,14 @@ export default function SyncPage() {
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter className="flex-row gap-2 sm:justify-end">
-                  <AlertDialogCancel className="h-8 text-[10px] font-bold uppercase tracking-tight rounded-sm flex-1 sm:flex-none">Batal</AlertDialogCancel>
+                  <AlertDialogCancel className="h-8 text-[11px] font-bold  rounded-sm flex-1 sm:flex-none">Batal</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={(e) => {
                       e.preventDefault();
                       setShowConfirmSync(false);
                       handleSync();
                     }}
-                    className="h-8 text-[10px] font-bold uppercase tracking-tight rounded-sm bg-[#1e3a8a] hover:bg-black flex-1 sm:flex-none"
+                    className="h-8 text-[11px] font-bold  rounded-sm bg-primary hover:bg-black flex-1 sm:flex-none"
                   >
                     Ya, Jalankan Sync
                   </AlertDialogAction>

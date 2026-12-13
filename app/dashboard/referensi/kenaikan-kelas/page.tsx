@@ -105,7 +105,7 @@ export default function KenaikanKelasPage() {
     return (
         <div className="space-y-3 pb-4">
             <div>
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Referensi</p>
+                <p className="text-[11px] tracking-wide text-muted-foreground">Referensi</p>
                 <h1 className="text-base font-semibold">Kenaikan Kelas</h1>
             </div>
 
@@ -134,7 +134,7 @@ export default function KenaikanKelasPage() {
                     <div className="flex items-center gap-2">
                         <Label className="text-[11px] text-muted-foreground">Kelas Wali</Label>
                         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger className="h-8 w-40 text-xs">
+                            <SelectTrigger className="h-11 w-40 text-xs">
                                 <SelectValue placeholder="Pilih kelas" />
                             </SelectTrigger>
                             <SelectContent>
@@ -174,9 +174,9 @@ export default function KenaikanKelasPage() {
                                     <TableCell className="text-center text-[11px] text-muted-foreground">{s.tingkat ?? '—'}</TableCell>
                                     <TableCell className="text-center">
                                         {s.kenaikan === 1 ? (
-                                            <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[10px]">Naik</Badge>
+                                            <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[11px]">Naik</Badge>
                                         ) : s.kenaikan === 0 ? (
-                                            <Badge variant="outline" className="px-1.5 py-0 text-[10px] text-muted-foreground">Tinggal</Badge>
+                                            <Badge variant="outline" className="px-1.5 py-0 text-[11px] text-muted-foreground">Tinggal</Badge>
                                         ) : (
                                             <span className="text-[11px] text-muted-foreground">—</span>
                                         )}

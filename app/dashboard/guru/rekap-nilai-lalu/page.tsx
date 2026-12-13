@@ -53,10 +53,10 @@ interface SemesterInfo {
 function PredikatBadge({ predikat }: { predikat: string | null }) {
     if (!predikat) return <span className="text-muted-foreground">—</span>;
     const color =
-        predikat.toUpperCase().startsWith('A') ? 'bg-emerald-100 text-emerald-800'
-        : predikat.toUpperCase().startsWith('B') ? 'bg-blue-100 text-blue-800'
-        : predikat.toUpperCase().startsWith('C') ? 'bg-amber-100 text-amber-800'
-        : 'bg-red-100 text-red-800';
+        predikat.toUpperCase().startsWith('A') ? 'bg-muted text-emerald-800'
+        : predikat.toUpperCase().startsWith('B') ? 'bg-muted text-primary'
+        : predikat.toUpperCase().startsWith('C') ? 'bg-muted text-foreground'
+        : 'bg-destructive/10 text-destructive';
     return <Badge className={`${color} border-0`}>{predikat}</Badge>;
 }
 

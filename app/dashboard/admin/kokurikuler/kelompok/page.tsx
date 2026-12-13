@@ -455,24 +455,24 @@ export default function KelompokKokurikulerPage() {
       {/* Page Header */}
       <div className="bg-white border-b px-6 py-3 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-2">
-           <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-           <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">Kelompok Kokurikuler</h1>
+           <div className="h-6 w-1 bg-primary rounded-full" />
+           <h1 className="text-lg font-bold tracking-tight text-primary ">Kelompok Kokurikuler</h1>
         </div>
-        <div className="text-[10px] bg-blue-50 text-[#1e3a8a] px-3 py-1 rounded-full font-bold border border-blue-100 uppercase">
+        <div className="text-[11px] bg-muted text-primary px-3 py-1 rounded-full font-bold border border-border ">
           Semester: {activeSemester?.nama_semester}
         </div>
       </div>
 
       {/* Filters Section */}
-      <Card className="rounded-sm border border-blue-100 shadow-sm overflow-hidden bg-white">
-        <CardContent className="p-4 bg-slate-50/50">
+      <Card className="rounded-sm border border-border shadow-sm overflow-hidden bg-white">
+        <CardContent className="p-4 bg-muted/50">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-1.5">
-              <Label className="text-[11px] font-bold uppercase text-slate-500 flex items-center gap-2">
+              <Label className="text-[11px] font-bold text-muted-foreground flex items-center gap-2">
                 <Filter className="h-3 w-3" /> Filter Tingkat
               </Label>
               <Select value={selectedTingkatFilter} onValueChange={setSelectedTingkatFilter}>
-                <SelectTrigger className="h-9 text-xs border-slate-200 bg-white">
+                <SelectTrigger className="h-11 text-xs border-border bg-white">
                   <SelectValue placeholder="Pilih Tingkat" />
                 </SelectTrigger>
                 <SelectContent>
@@ -485,16 +485,16 @@ export default function KelompokKokurikulerPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-[11px] font-bold uppercase text-slate-500 flex items-center gap-2">
+              <Label className="text-[11px] font-bold text-muted-foreground flex items-center gap-2">
                 <Search className="h-3 w-3" /> Pencarian
               </Label>
               <div className="relative">
-                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                 <Input
                   placeholder="Cari nama kelompok atau koordinator..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 h-9 text-[11px] border-slate-200 focus-visible:ring-[#1e3a8a] bg-white shadow-none"
+                  className="pl-9 h-9 text-[11px] border-border focus-visible:ring-ring bg-white shadow-none"
                 />
               </div>
             </div>
@@ -503,19 +503,19 @@ export default function KelompokKokurikulerPage() {
       </Card>
 
       {/* Table Section */}
-      <Card className="rounded-sm border border-blue-100 shadow-sm overflow-hidden bg-white">
-        <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b flex flex-row items-center justify-between">
+      <Card className="rounded-sm border border-border shadow-sm overflow-hidden bg-white">
+        <CardHeader className="py-2.5 px-4 bg-muted/50 border-b flex flex-row items-center justify-between">
           <div className="space-y-1">
-            <CardTitle className="text-xs font-bold text-[#1e3a8a] uppercase tracking-tight">
+            <CardTitle className="text-xs font-bold text-primary ">
               Data Kelompok Kokurikuler
             </CardTitle>
-            <CardDescription className="text-[10px] italic text-slate-400">
+            <CardDescription className="text-[11px] italic text-muted-foreground">
               Total kelompok ditemukan: {filteredKelompok.length} item
             </CardDescription>
           </div>
           <Button 
             onClick={handleAdd}
-            className="h-8 bg-[#1e3a8a] hover:bg-black text-white text-[11px] font-bold uppercase gap-2 flex-shrink-0"
+            className="h-8 bg-primary hover:bg-black text-white text-[11px] font-bold gap-2 flex-shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             Tambah Kelompok
@@ -524,16 +524,16 @@ export default function KelompokKokurikulerPage() {
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-[#1e3a8a]">
+              <TableHeader className="bg-primary">
                 <TableRow className="hover:bg-transparent border-none">
-                  <TableHead className="w-[50px] text-white font-bold text-[10px] h-10 uppercase tracking-wider pl-4 text-center">No</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-10 uppercase tracking-wider">Nama Kelompok</TableHead>
-                  <TableHead className="w-[80px] text-center text-white font-bold text-[10px] h-10 uppercase tracking-wider">Tingkat</TableHead>
-                  <TableHead className="w-[80px] text-center text-white font-bold text-[10px] h-10 uppercase tracking-wider">Fase</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-10 uppercase tracking-wider">Koordinator</TableHead>
-                  <TableHead className="w-[150px] text-center text-white font-bold text-[10px] h-10 uppercase tracking-wider">Data Kokurikuler</TableHead>
-                  <TableHead className="w-[120px] text-center text-white font-bold text-[10px] h-10 uppercase tracking-wider">Anggota</TableHead>
-                  <TableHead className="w-[180px] text-center text-white font-bold text-[10px] h-10 uppercase tracking-wider pr-4">Opsi</TableHead>
+                  <TableHead className="w-[50px] text-white font-bold text-[11px] h-10  pl-4 text-center">No</TableHead>
+                  <TableHead className="text-white font-bold text-[11px] h-10 ">Nama Kelompok</TableHead>
+                  <TableHead className="w-[80px] text-center text-white font-bold text-[11px] h-10 ">Tingkat</TableHead>
+                  <TableHead className="w-[80px] text-center text-white font-bold text-[11px] h-10 ">Fase</TableHead>
+                  <TableHead className="text-white font-bold text-[11px] h-10 ">Koordinator</TableHead>
+                  <TableHead className="w-[150px] text-center text-white font-bold text-[11px] h-10 ">Data Kokurikuler</TableHead>
+                  <TableHead className="w-[120px] text-center text-white font-bold text-[11px] h-10 ">Anggota</TableHead>
+                  <TableHead className="w-[180px] text-center text-white font-bold text-[11px] h-10  pr-4">Opsi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -541,42 +541,42 @@ export default function KelompokKokurikulerPage() {
                   <TableRow>
                     <TableCell colSpan={8} className="text-center py-20">
                       <div className="flex flex-col items-center gap-2">
-                        <Loader2 className="h-8 w-8 animate-spin text-[#1e3a8a] opacity-50" />
-                        <span className="text-[11px] font-bold text-slate-400 animate-pulse uppercase tracking-widest">Memuat Data...</span>
+                        <Loader2 className="h-8 w-8 animate-spin text-primary opacity-50" />
+                        <span className="text-[11px] font-bold text-muted-foreground animate-pulse ">Memuat Data...</span>
                       </div>
                     </TableCell>
                   </TableRow>
                 ) : filteredKelompok.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={8} className="text-center py-20">
-                      <div className="flex flex-col items-center gap-1 text-slate-300">
+                      <div className="flex flex-col items-center gap-1 text-muted-foreground">
                         <BookOpen className="h-12 w-12 mb-2 opacity-10" />
-                        <p className="text-xs font-bold uppercase tracking-wider">Belum Ada Data</p>
-                        <p className="text-[10px] italic">Klik "Tambah Kelompok" untuk membuat kelompok baru.</p>
+                        <p className="text-xs font-bold ">Belum Ada Data</p>
+                        <p className="text-[11px] italic">Klik "Tambah Kelompok" untuk membuat kelompok baru.</p>
                       </div>
                     </TableCell>
                   </TableRow>
                 ) : (
                   filteredKelompok.map((k, index) => (
-                    <TableRow key={k.kelompok_id} className="hover:bg-blue-50/20 divide-x divide-slate-100 border-b border-slate-50 transition-colors">
-                      <TableCell className="py-2.5 text-center text-xs font-medium text-slate-400">
+                    <TableRow key={k.kelompok_id} className="hover:bg-muted/20 divide-x divide-border border-b border-slate-50 transition-colors">
+                      <TableCell className="py-2.5 text-center text-xs font-medium text-muted-foreground">
                         {index + 1}
                       </TableCell>
-                      <TableCell className="py-2.5 font-bold text-[#1e3a8a] text-[11px] uppercase">
+                      <TableCell className="py-2.5 font-bold text-primary text-[11px] ">
                         {k.nm_kelompok}
                       </TableCell>
-                      <TableCell className="py-2.5 text-center text-[10px] font-bold text-slate-600">
+                      <TableCell className="py-2.5 text-center text-[11px] font-bold text-foreground">
                         {k.tingkat_pendidikan_id}
                       </TableCell>
-                      <TableCell className="py-2.5 text-center text-[10px] font-bold text-slate-600">
+                      <TableCell className="py-2.5 text-center text-[11px] font-bold text-foreground">
                         {k.fase}
                       </TableCell>
                       <TableCell className="py-2.5">
                         <div className="flex items-center gap-2">
-                           <div className="h-7 w-7 rounded-full bg-blue-100 flex items-center justify-center text-[#1e3a8a] border border-blue-200">
+                           <div className="h-11 w-7 rounded-full bg-muted flex items-center justify-center text-primary border border-border">
                               <UserCheck className="h-3.5 w-3.5" />
                            </div>
-                           <span className="text-[11px] font-bold text-slate-600 truncate max-w-[150px]">
+                           <span className="text-[11px] font-bold text-foreground truncate max-w-[150px]">
                             {k.nama_pembimbing}
                            </span>
                         </div>
@@ -585,9 +585,9 @@ export default function KelompokKokurikulerPage() {
                         <Button 
                           variant="outline" 
                           onClick={() => handleOpenDataModal(k)}
-                          className="h-8 text-[10px] font-bold text-slate-600 border-slate-300 gap-1.5 px-3 hover:bg-slate-50 shadow-sm"
+                          className="h-8 text-[11px] font-bold text-foreground border-border gap-1.5 px-3 hover:bg-muted shadow-sm"
                         >
-                          <ClipboardCheck className="h-3.5 w-3.5 text-blue-500" />
+                          <ClipboardCheck className="h-3.5 w-3.5 text-primary" />
                           Data Kokurikuler
                         </Button>
                       </TableCell>
@@ -595,9 +595,9 @@ export default function KelompokKokurikulerPage() {
                         <Button 
                           variant="outline" 
                           onClick={() => handleOpenMemberModal(k)}
-                          className="h-8 text-[10px] font-bold text-slate-600 border-slate-300 gap-1.5 px-3 hover:bg-slate-50 shadow-sm"
+                          className="h-8 text-[11px] font-bold text-foreground border-border gap-1.5 px-3 hover:bg-muted shadow-sm"
                         >
-                          <UserPlus className="h-3.5 w-3.5 text-blue-500" />
+                          <UserPlus className="h-3.5 w-3.5 text-primary" />
                           Anggota
                         </Button>
                       </TableCell>
@@ -606,18 +606,18 @@ export default function KelompokKokurikulerPage() {
                           <Button 
                             variant="outline" 
                             size="sm" 
-                            className="h-8 text-[10px] font-bold text-slate-600 border-yellow-500/50 gap-1.5 px-3 hover:bg-yellow-50"
+                            className="h-8 text-[11px] font-bold text-foreground border-yellow-500/50 gap-1.5 px-3 hover:bg-muted"
                           >
-                            <Edit className="h-3.5 w-3.5 text-yellow-600" />
+                            <Edit className="h-3.5 w-3.5 text-foreground" />
                             Edit
                           </Button>
                           <Button 
                             variant="outline" 
                             size="sm" 
                             onClick={() => { setItemToDelete(k); setConfirmDeleteOpen(true); }}
-                            className="h-8 text-[10px] font-bold text-slate-600 border-red-500/50 gap-1.5 px-3 hover:bg-red-50"
+                            className="h-8 text-[11px] font-bold text-foreground border-red-500/50 gap-1.5 px-3 hover:bg-destructive/10"
                           >
-                            <Trash2 className="h-3.5 w-3.5 text-red-600" />
+                            <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             Hapus
                           </Button>
                         </div>
@@ -635,7 +635,7 @@ export default function KelompokKokurikulerPage() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-2xl bg-white shadow-2xl">
           <DialogHeader className="bg-white px-6 py-4 border-b">
-            <DialogTitle className="text-slate-800 text-lg font-medium">
+            <DialogTitle className="text-foreground text-lg font-medium">
               Tambah/Edit Data Kelompok Kokurikuler
             </DialogTitle>
           </DialogHeader>
@@ -643,25 +643,25 @@ export default function KelompokKokurikulerPage() {
           <div className="px-6 py-6 space-y-6">
             {/* Nama Kelompok */}
             <div className="grid grid-cols-7 items-center gap-4">
-              <Label className="col-span-2 text-sm font-bold text-slate-700">Nama Kelompok</Label>
-              <div className="col-span-1 text-center font-bold text-slate-700">:</div>
+              <Label className="col-span-2 text-sm font-bold text-foreground">Nama Kelompok</Label>
+              <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                 <Input
                   value={formData.nm_kelompok}
                   onChange={(e) => setFormData({ ...formData, nm_kelompok: e.target.value })}
                   placeholder=""
-                  className="h-10 text-sm border-slate-200 focus-visible:ring-indigo-500 rounded-md"
+                  className="h-10 text-sm border-border focus-visible:ring-indigo-500 rounded-md"
                 />
               </div>
             </div>
 
             {/* Tingkat Pendidikan */}
             <div className="grid grid-cols-7 items-center gap-4">
-              <Label className="col-span-2 text-sm font-bold text-slate-700">Tingkat Pendidikan</Label>
-              <div className="col-span-1 text-center font-bold text-slate-700">:</div>
+              <Label className="col-span-2 text-sm font-bold text-foreground">Tingkat Pendidikan</Label>
+              <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.tingkat_pendidikan_id} onValueChange={(val) => setFormData({...formData, tingkat_pendidikan_id: val})}>
-                    <SelectTrigger className="h-10 text-sm border-slate-200 rounded-md">
+                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Tingkat" />
                     </SelectTrigger>
                     <SelectContent>
@@ -675,11 +675,11 @@ export default function KelompokKokurikulerPage() {
 
             {/* Fase */}
             <div className="grid grid-cols-7 items-center gap-4">
-              <Label className="col-span-2 text-sm font-bold text-slate-700">Fase</Label>
-              <div className="col-span-1 text-center font-bold text-slate-700">:</div>
+              <Label className="col-span-2 text-sm font-bold text-foreground">Fase</Label>
+              <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.fase} onValueChange={(val) => setFormData({...formData, fase: val})}>
-                    <SelectTrigger className="h-10 text-sm border-slate-200 rounded-md">
+                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Fase" />
                     </SelectTrigger>
                     <SelectContent>
@@ -692,11 +692,11 @@ export default function KelompokKokurikulerPage() {
 
             {/* Koordinator */}
             <div className="grid grid-cols-7 items-center gap-4">
-              <Label className="col-span-2 text-sm font-bold text-slate-700">Koordinator</Label>
-              <div className="col-span-1 text-center font-bold text-slate-700">:</div>
+              <Label className="col-span-2 text-sm font-bold text-foreground">Koordinator</Label>
+              <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.ptk_id} onValueChange={(val) => setFormData({...formData, ptk_id: val})}>
-                    <SelectTrigger className="h-10 text-sm border-slate-200 rounded-md">
+                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Koordinator" />
                     </SelectTrigger>
                     <SelectContent className="max-h-[250px]">
@@ -716,14 +716,14 @@ export default function KelompokKokurikulerPage() {
               variant="outline" 
               onClick={() => setDialogOpen(false)}
               disabled={loadingAction}
-              className="h-10 text-white bg-slate-400 hover:bg-slate-500 border-none px-6"
+              className="h-10 text-white bg-muted hover:bg-muted0 border-none px-6"
             >
               Close
             </Button>
             <Button 
               onClick={handleSave}
               disabled={loadingAction}
-              className="h-10 bg-indigo-500 hover:bg-indigo-600 text-white px-6 gap-2"
+              className="h-10 bg-muted0 hover:bg-muted text-white px-6 gap-2"
             >
               {loadingAction ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               Simpan
@@ -735,16 +735,16 @@ export default function KelompokKokurikulerPage() {
       {/* Data Kokurikuler Sub-Modal */}
       <Dialog open={dataModalOpen} onOpenChange={setDataModalOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-4xl bg-white shadow-2xl">
-          <DialogHeader className="bg-[#1e3a8a] px-5 py-3 border-b border-white/10">
+          <DialogHeader className="bg-primary px-5 py-3 border-b border-white/10">
             <div className="flex items-center gap-3">
               <div className="bg-white/10 p-1.5 rounded-md">
                 <ClipboardCheck className="h-4 w-4 text-white" />
               </div>
               <div>
-                <DialogTitle className="text-white text-sm font-bold uppercase tracking-tight">
+                <DialogTitle className="text-white text-sm font-bold ">
                   Data Kokurikuler Kelompok
                 </DialogTitle>
-                <p className="text-blue-100/70 text-[9px] font-medium uppercase mt-0.5">
+                <p className="text-blue-100/70 text-[11px] font-medium mt-0.5">
                   {selectedKelompok?.nm_kelompok} • Fase {selectedKelompok?.fase}
                 </p>
               </div>
@@ -756,27 +756,27 @@ export default function KelompokKokurikulerPage() {
               /* LAYAR 1: DAFTAR KEGIATAN TERSIMPAN */
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    Kegiatan Terpilih <span className="text-[#1e3a8a]">({assignedKegiatan.length})</span>
+                  <p className="text-[11px] font-bold text-muted-foreground ">
+                    Kegiatan Terpilih <span className="text-primary">({assignedKegiatan.length})</span>
                   </p>
                   <Button 
                     onClick={handleSwitchToAdd}
-                    className="h-7 bg-[#1e3a8a] hover:bg-black text-white text-[10px] font-bold gap-1.5 px-3 uppercase tracking-tighter shadow-sm"
+                    className="h-11 bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3  shadow-sm"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Tambah Kokurikuler
                   </Button>
                 </div>
 
-                <div className="border border-slate-100 rounded-sm overflow-hidden shadow-sm shadow-blue-50/50">
+                <div className="border border-border rounded-sm overflow-hidden shadow-sm shadow-blue-50/50">
                   <Table className="relative">
                     <TableHeader className="bg-[#0f172a] sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
-                        <TableHead className="text-white font-bold text-[9px] h-9 text-center w-10 border-r border-white/5 uppercase">No</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-9 w-32 border-r border-white/5 uppercase">Tema</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-9 w-48 border-r border-white/5 uppercase">Kegiatan</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-9 border-r border-white/5 uppercase">Tujuan Akhir</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-9 text-center w-24 uppercase">
+                        <TableHead className="text-white font-bold text-[11px] h-9 text-center w-10 border-r border-white/5 ">No</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-9 w-32 border-r border-white/5 ">Tema</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-9 w-48 border-r border-white/5 ">Kegiatan</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-9 border-r border-white/5 ">Tujuan Akhir</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-9 text-center w-24 ">
                           Action
                         </TableHead>
                       </TableRow>
@@ -785,22 +785,22 @@ export default function KelompokKokurikulerPage() {
                       {loadingDataModal ? (
                         <TableRow>
                           <TableCell colSpan={5} className="text-center py-10">
-                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-[#1e3a8a] opacity-40" />
+                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-primary opacity-40" />
                           </TableCell>
                         </TableRow>
                       ) : assignedKegiatan.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={5} className="text-center py-10 px-4 text-slate-300 text-[10px] italic font-medium">
+                          <TableCell colSpan={5} className="text-center py-10 px-4 text-muted-foreground text-[11px] italic font-medium">
                             Belum ada kegiatan yang dipilih.
                           </TableCell>
                         </TableRow>
                       ) : (
                         assignedKegiatan.map((item, idx) => (
-                          <TableRow key={item.idklp_kokurikuler} className="text-[10px] border-b border-slate-50 hover:bg-blue-50/30 transition-colors">
-                            <TableCell className="py-1.5 text-center border-r border-slate-100 text-slate-400">{idx + 1}</TableCell>
-                            <TableCell className="py-1.5 border-r border-slate-100 font-medium text-slate-500">{item.tema || '-'}</TableCell>
-                            <TableCell className="py-1.5 font-bold text-[#1e3a8a] border-r border-slate-100 leading-relaxed">{item.nama_kegiatan}</TableCell>
-                            <TableCell className="py-1.5 border-r border-slate-100 leading-relaxed pr-3">
+                          <TableRow key={item.idklp_kokurikuler} className="text-[11px] border-b border-slate-50 hover:bg-muted/30 transition-colors">
+                            <TableCell className="py-1.5 text-center border-r border-border text-muted-foreground">{idx + 1}</TableCell>
+                            <TableCell className="py-1.5 border-r border-border font-medium text-muted-foreground">{item.tema || '-'}</TableCell>
+                            <TableCell className="py-1.5 font-bold text-primary border-r border-border leading-relaxed">{item.nama_kegiatan}</TableCell>
+                            <TableCell className="py-1.5 border-r border-border leading-relaxed pr-3">
                               {item.targets && item.targets.length > 0 ? (
                                 <div className="space-y-2">
                                   {Object.entries(
@@ -811,10 +811,10 @@ export default function KelompokKokurikulerPage() {
                                     }, {})
                                   ).map(([dimensi, subdimensiList]: [string, any], idx) => (
                                     <div key={idx} className="flex items-start gap-1 leading-snug">
-                                      <span className="text-[#1e3a8a]">•</span>
+                                      <span className="text-primary">•</span>
                                       <div className="flex-1">
-                                        <span className="font-bold text-slate-800 uppercase tracking-tighter text-[9px]">{dimensi} :</span>
-                                        <div className="text-blue-600 font-medium ml-0.5 text-[9px]">
+                                        <span className="font-bold text-foreground  text-[11px]">{dimensi} :</span>
+                                        <div className="text-primary font-medium ml-0.5 text-[11px]">
                                           {subdimensiList.join(", ")}
                                         </div>
                                       </div>
@@ -822,7 +822,7 @@ export default function KelompokKokurikulerPage() {
                                   ))}
                                 </div>
                               ) : (
-                                <span className="text-slate-400 italic text-[9px]">Belum ada target capaian terpilih.</span>
+                                <span className="text-muted-foreground italic text-[11px]">Belum ada target capaian terpilih.</span>
                               )}
                             </TableCell>
                             <TableCell className="py-1.5 text-center">
@@ -831,7 +831,7 @@ export default function KelompokKokurikulerPage() {
                                 size="sm" 
                                 onClick={() => handleRemoveKegiatan(item.idklp_kokurikuler)}
                                 disabled={loadingAction}
-                                className="h-6 w-6 p-0 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-full"
+                                className="h-6 w-6 p-0 text-red-400 hover:text-destructive hover:bg-destructive/10 rounded-full"
                                 title="Hapus"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -851,7 +851,7 @@ export default function KelompokKokurikulerPage() {
                       size="sm"
                       onClick={handleRemoveAllKegiatan}
                       disabled={loadingAction || assignedKegiatan.length === 0}
-                      className="h-6 text-[9px] font-bold text-red-400 hover:text-red-600 hover:bg-red-50 uppercase tracking-widest gap-1 px-2"
+                      className="h-6 text-[11px] font-bold text-red-400 hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
                     >
                       <Trash2 className="h-3 w-3" />
                       Kosongkan Kegiatan
@@ -862,34 +862,34 @@ export default function KelompokKokurikulerPage() {
             ) : (
               /* LAYAR 2: PILIH KEGIATAN PROJEK */
               <div className="space-y-3">
-                <div className="flex justify-between items-center bg-slate-50/80 p-2 rounded-sm border border-slate-100">
+                <div className="flex justify-between items-center bg-muted/80 p-2 rounded-sm border border-border">
                   <div className="relative w-64">
-                    <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-slate-300" />
+                    <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3 w-3 text-muted-foreground" />
                     <Input 
                       placeholder="Cari kegiatan..."
                       value={searchKegiatanQuery}
                       onChange={(e) => setSearchKegiatanQuery(e.target.value)}
-                      className="pl-7 h-7 text-[10px] border-slate-200 bg-white"
+                      className="pl-7 h-7 text-[11px] border-border bg-white"
                     />
                   </div>
                   <Button 
                     onClick={() => setIsAddingKegiatan(false)}
                     variant="ghost"
-                    className="h-7 text-slate-500 text-[10px] font-bold gap-1.5 px-3 hover:bg-slate-200/50 uppercase tracking-tighter"
+                    className="h-11 text-muted-foreground text-[11px] font-bold gap-1.5 px-3 hover:bg-muted/50 "
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     KEMBALI
                   </Button>
                 </div>
 
-                <div className="border border-slate-100 rounded-sm overflow-hidden max-h-[350px] overflow-y-auto scrollbar-thin shadow-sm">
+                <div className="border border-border rounded-sm overflow-hidden max-h-[350px] overflow-y-auto scrollbar-thin shadow-sm">
                   <Table>
-                    <TableHeader className="bg-[#1e3a8a] sticky top-0 z-10">
+                    <TableHeader className="bg-primary sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
-                        <TableHead className="text-white text-[9px] font-bold h-8 uppercase text-center w-10">No</TableHead>
-                        <TableHead className="text-white text-[9px] font-bold h-8 uppercase w-32">Tema</TableHead>
-                        <TableHead className="text-white text-[9px] font-bold h-8 uppercase">Nama Kegiatan</TableHead>
-                        <TableHead className="text-white text-[9px] font-bold h-8 uppercase text-center w-24">Opsi</TableHead>
+                        <TableHead className="text-white text-[11px] font-bold h-8 text-center w-10">No</TableHead>
+                        <TableHead className="text-white text-[11px] font-bold h-8 w-32">Tema</TableHead>
+                        <TableHead className="text-white text-[11px] font-bold h-8 ">Nama Kegiatan</TableHead>
+                        <TableHead className="text-white text-[11px] font-bold h-8 text-center w-24">Opsi</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -897,7 +897,7 @@ export default function KelompokKokurikulerPage() {
                         k.nama_kegiatan.toLowerCase().includes(searchKegiatanQuery.toLowerCase())
                       ).length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={4} className="text-center py-20 text-slate-300 text-[10px] italic font-bold uppercase tracking-widest">
+                          <TableCell colSpan={4} className="text-center py-20 text-muted-foreground text-[11px] italic font-bold ">
                             Kegiatan tidak ditemukan.
                           </TableCell>
                         </TableRow>
@@ -905,17 +905,17 @@ export default function KelompokKokurikulerPage() {
                         availableKegiatan
                           .filter(k => k.nama_kegiatan.toLowerCase().includes(searchKegiatanQuery.toLowerCase()))
                           .map((item, idx) => (
-                            <TableRow key={item.id_kegiatan} className="text-[10px] border-b border-slate-50 hover:bg-blue-50/30">
-                              <TableCell className="py-1.5 text-center text-slate-400">{idx + 1}</TableCell>
-                              <TableCell className="py-1.5 text-slate-500 font-medium">{item.tema || 'Tema Projek'}</TableCell>
-                              <TableCell className="py-1.5 font-bold text-[#1e3a8a]">{item.nama_kegiatan}</TableCell>
+                            <TableRow key={item.id_kegiatan} className="text-[11px] border-b border-slate-50 hover:bg-muted/30">
+                              <TableCell className="py-1.5 text-center text-muted-foreground">{idx + 1}</TableCell>
+                              <TableCell className="py-1.5 text-muted-foreground font-medium">{item.tema || 'Tema Projek'}</TableCell>
+                              <TableCell className="py-1.5 font-bold text-primary">{item.nama_kegiatan}</TableCell>
                               <TableCell className="py-1.5 text-center">
                                 <Button 
                                   variant="outline" 
                                   size="sm" 
                                   onClick={() => handleAssignKegiatan(item.id_kegiatan)}
                                   disabled={loadingAction}
-                                  className="h-6 text-[9px] font-bold text-white bg-[#1e3a8a] border-none gap-1 px-3 hover:bg-black rounded-sm shadow-sm transition-all"
+                                  className="h-6 text-[11px] font-bold text-white bg-primary border-none gap-1 px-3 hover:bg-black rounded-sm shadow-sm transition-all"
                                 >
                                   <Plus className="h-3 w-3" />
                                   PILIH
@@ -931,11 +931,11 @@ export default function KelompokKokurikulerPage() {
             )}
           </div>
 
-          <DialogFooter className="bg-slate-50 px-5 py-3 border-t flex justify-end">
+          <DialogFooter className="bg-muted px-5 py-3 border-t flex justify-end">
             <Button 
               variant="outline" 
               onClick={() => setDataModalOpen(false)}
-              className="h-8 text-slate-500 border-slate-200 hover:bg-slate-100 text-[10px] font-bold uppercase tracking-wider px-6 shadow-sm"
+              className="h-8 text-muted-foreground border-border hover:bg-muted text-[11px] font-bold  px-6 shadow-sm"
             >
               Tutup Panel
             </Button>
@@ -946,16 +946,16 @@ export default function KelompokKokurikulerPage() {
       {/* Anggota Kelompok Sub-Modal */}
       <Dialog open={memberModalOpen} onOpenChange={setMemberModalOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-3xl bg-white shadow-2xl">
-          <DialogHeader className="bg-[#1e3a8a] px-5 py-3 border-b border-white/10">
+          <DialogHeader className="bg-primary px-5 py-3 border-b border-white/10">
             <div className="flex items-center gap-3">
               <div className="bg-white/10 p-1.5 rounded-md">
                 <Users className="h-4 w-4 text-white" />
               </div>
               <div>
-                <DialogTitle className="text-white text-sm font-bold uppercase tracking-tight">
+                <DialogTitle className="text-white text-sm font-bold ">
                   Data Anggota Kelompok
                 </DialogTitle>
-                <p className="text-blue-100/70 text-[9px] font-medium uppercase mt-0.5">
+                <p className="text-blue-100/70 text-[11px] font-medium mt-0.5">
                   {selectedKelompok?.nm_kelompok} • Fase {selectedKelompok?.fase}
                 </p>
               </div>
@@ -967,27 +967,27 @@ export default function KelompokKokurikulerPage() {
               /* LAYAR 1: DAFTAR ANGGOTA */
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    Daftar Anggota Saat Ini <span className="text-[#1e3a8a]">({memberList.length})</span>
+                  <p className="text-[11px] font-bold text-muted-foreground ">
+                    Daftar Anggota Saat Ini <span className="text-primary">({memberList.length})</span>
                   </p>
                   <Button 
                     onClick={handleSwitchToAddMember}
-                    className="h-7 bg-[#1e3a8a] hover:bg-black text-white text-[10px] font-bold gap-1.5 px-3 uppercase tracking-tighter"
+                    className="h-11 bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3 "
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Tambah Anggota
                   </Button>
                 </div>
 
-                <div className="border border-slate-100 rounded-sm overflow-hidden max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200 shadow-sm transition-all hover:border-blue-100">
+                <div className="border border-border rounded-sm overflow-hidden max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200 shadow-sm transition-all hover:border-border">
                   <Table className="relative">
                     <TableHeader className="bg-[#0f172a] sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
-                        <TableHead className="text-white font-bold text-[9px] h-8 text-center w-10 border-r border-white/5 uppercase">No</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 border-r border-white/5 uppercase">Nama Siswa</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 border-r border-white/5 uppercase">NISN</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 border-r border-white/5 uppercase">Kelas</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 text-center w-24 border-white/5 uppercase">
+                        <TableHead className="text-white font-bold text-[11px] h-8 text-center w-10 border-r border-white/5 ">No</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 border-r border-white/5 ">Nama Siswa</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 border-r border-white/5 ">NISN</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 border-r border-white/5 ">Kelas</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 text-center w-24 border-white/5 ">
                           Action
                         </TableHead>
                       </TableRow>
@@ -996,29 +996,29 @@ export default function KelompokKokurikulerPage() {
                       {loadingMemberModal ? (
                         <TableRow>
                           <TableCell colSpan={5} className="text-center py-10">
-                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-[#1e3a8a] opacity-40" />
+                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-primary opacity-40" />
                           </TableCell>
                         </TableRow>
                       ) : memberList.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={5} className="text-center py-10 px-4 text-slate-300 text-[10px] italic font-medium">
+                          <TableCell colSpan={5} className="text-center py-10 px-4 text-muted-foreground text-[11px] italic font-medium">
                             Anggota belum terdaftar.
                           </TableCell>
                         </TableRow>
                       ) : (
                         memberList.map((item, idx) => (
-                          <TableRow key={item.anggota_kelompok_id} className="text-[10px] border-b border-slate-50 hover:bg-blue-50/30 transition-colors">
-                            <TableCell className="py-1.5 text-center border-r border-slate-100 text-slate-400 font-medium">{idx + 1}</TableCell>
-                            <TableCell className="py-1.5 font-bold text-[#1e3a8a] border-r border-slate-100 uppercase">{item.nm_siswa}</TableCell>
-                            <TableCell className="py-1.5 border-r border-slate-100 text-slate-500">{item.nisn || '-'}</TableCell>
-                            <TableCell className="py-1.5 border-r border-slate-100 uppercase text-slate-500 font-medium">{item.nama_kelas_reguler || '-'}</TableCell>
+                          <TableRow key={item.anggota_kelompok_id} className="text-[11px] border-b border-slate-50 hover:bg-muted/30 transition-colors">
+                            <TableCell className="py-1.5 text-center border-r border-border text-muted-foreground font-medium">{idx + 1}</TableCell>
+                            <TableCell className="py-1.5 font-bold text-primary border-r border-border ">{item.nm_siswa}</TableCell>
+                            <TableCell className="py-1.5 border-r border-border text-muted-foreground">{item.nisn || '-'}</TableCell>
+                            <TableCell className="py-1.5 border-r border-border text-muted-foreground font-medium">{item.nama_kelas_reguler || '-'}</TableCell>
                             <TableCell className="py-1.5 text-center">
                               <Button 
                                 variant="ghost" 
                                 size="sm" 
                                 onClick={() => handleRemoveMember(item.anggota_kelompok_id)}
                                 disabled={loadingAction}
-                                className="h-6 w-6 p-0 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-full transition-all"
+                                className="h-6 w-6 p-0 text-red-400 hover:text-destructive hover:bg-destructive/10 rounded-full transition-all"
                                 title="Hapus Anggota"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -1038,7 +1038,7 @@ export default function KelompokKokurikulerPage() {
                       size="sm"
                       onClick={handleRemoveAllMembers}
                       disabled={loadingAction}
-                      className="h-6 text-[9px] font-bold text-red-400 hover:text-red-600 hover:bg-red-50 uppercase tracking-widest gap-1 px-2"
+                      className="h-6 text-[11px] font-bold text-red-400 hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
                     >
                       <Trash2 className="h-3 w-3" />
                       Hapus Semua Anggota
@@ -1049,10 +1049,10 @@ export default function KelompokKokurikulerPage() {
             ) : (
               /* LAYAR 2: TAMBAH ANGGOTA */
               <div className="space-y-3">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-slate-50/80 p-2 rounded-sm border border-slate-100">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center bg-muted/80 p-2 rounded-sm border border-border">
                   <div className="md:col-span-2 flex items-center gap-3">
-                    <div className="bg-white p-1 rounded border border-slate-200">
-                      <Filter className="h-3.5 w-3.5 text-slate-400" />
+                    <div className="bg-white p-1 rounded border border-border">
+                      <Filter className="h-3.5 w-3.5 text-muted-foreground" />
                     </div>
                     <div className="flex-1 max-w-[240px]">
                       <Select 
@@ -1062,12 +1062,12 @@ export default function KelompokKokurikulerPage() {
                           fetchAvailableSiswa(val);
                         }}
                       >
-                        <SelectTrigger className="h-8 text-[10px] border-slate-200 bg-white font-bold text-slate-600">
+                        <SelectTrigger className="h-11 text-[11px] border-border bg-white font-bold text-foreground">
                           <SelectValue placeholder="PILIH KELAS REGULER" />
                         </SelectTrigger>
                         <SelectContent>
                           {classList.map((c) => (
-                            <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id} className="text-[10px] uppercase font-medium">
+                            <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id} className="text-[11px] font-medium">
                               {c.nm_kelas}
                             </SelectItem>
                           ))}
@@ -1077,7 +1077,7 @@ export default function KelompokKokurikulerPage() {
                     <Button 
                       onClick={() => handleAssignMember(availableSiswa.map(s => s.peserta_didik_id))}
                       disabled={loadingAction || availableSiswa.length === 0}
-                      className="h-8 bg-[#1e3a8a] hover:bg-black text-white text-[10px] font-bold gap-1.5 px-3 uppercase tracking-tighter"
+                      className="h-8 bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3 "
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Tambah Semua
@@ -1087,7 +1087,7 @@ export default function KelompokKokurikulerPage() {
                     <Button 
                       onClick={() => setIsAddingMember(false)}
                       variant="ghost"
-                      className="h-8 text-slate-500 text-[10px] font-bold gap-1.5 px-3 hover:bg-slate-200/50 uppercase tracking-tighter"
+                      className="h-8 text-muted-foreground text-[11px] font-bold gap-1.5 px-3 hover:bg-muted/50 "
                     >
                       <ChevronLeft className="h-4 w-4" />
                       KEMBALI
@@ -1095,48 +1095,48 @@ export default function KelompokKokurikulerPage() {
                   </div>
                 </div>
 
-                <div className="border border-slate-100 rounded-sm overflow-hidden max-h-[350px] overflow-y-auto scrollbar-thin shadow-sm">
+                <div className="border border-border rounded-sm overflow-hidden max-h-[350px] overflow-y-auto scrollbar-thin shadow-sm">
                   <Table>
-                    <TableHeader className="bg-[#1e3a8a] sticky top-0 z-10">
+                    <TableHeader className="bg-primary sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
-                        <TableHead className="text-white font-bold text-[9px] h-8 text-center w-10 uppercase">No</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 uppercase">Nama Siswa</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 uppercase">NISN</TableHead>
-                        <TableHead className="text-white font-bold text-[9px] h-8 uppercase text-center w-28">Opsi</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 text-center w-10 ">No</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 ">Nama Siswa</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 ">NISN</TableHead>
+                        <TableHead className="text-white font-bold text-[11px] h-8 text-center w-28">Opsi</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {loadingMemberModal ? (
                         <TableRow>
                           <TableCell colSpan={4} className="text-center py-10">
-                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-[#1e3a8a] opacity-40" />
+                            <Loader2 className="h-5 w-5 animate-spin mx-auto text-primary opacity-40" />
                           </TableCell>
                         </TableRow>
                       ) : selectedRombelId && availableSiswa.length === 0 ? (
                         <TableRow>
-                          <TableCell colSpan={4} className="text-center py-10 text-slate-400 text-[10px] italic">
+                          <TableCell colSpan={4} className="text-center py-10 text-muted-foreground text-[11px] italic">
                             Tidak ada siswa ditemukan di kelas ini.
                           </TableCell>
                         </TableRow>
                       ) : !selectedRombelId ? (
                         <TableRow>
-                          <TableCell colSpan={4} className="text-center py-16 text-slate-300 text-[10px] font-bold uppercase tracking-widest">
+                          <TableCell colSpan={4} className="text-center py-16 text-muted-foreground text-[11px] font-bold ">
                             Pilih kelas reguler untuk menarik data siswa
                           </TableCell>
                         </TableRow>
                       ) : (
                         availableSiswa.map((item, idx) => (
-                          <TableRow key={item.peserta_didik_id} className="text-[10px] border-b border-slate-50 hover:bg-blue-50/30">
-                            <TableCell className="py-1.5 text-center w-10 text-slate-400">{idx + 1}</TableCell>
-                            <TableCell className="py-1.5 uppercase font-bold text-slate-600">{item.nm_siswa}</TableCell>
-                            <TableCell className="py-1.5 text-slate-500 font-medium">{item.nisn}</TableCell>
+                          <TableRow key={item.peserta_didik_id} className="text-[11px] border-b border-slate-50 hover:bg-muted/30">
+                            <TableCell className="py-1.5 text-center w-10 text-muted-foreground">{idx + 1}</TableCell>
+                            <TableCell className="py-1.5 font-bold text-foreground">{item.nm_siswa}</TableCell>
+                            <TableCell className="py-1.5 text-muted-foreground font-medium">{item.nisn}</TableCell>
                             <TableCell className="py-1.5 text-center">
                               <Button 
                                 variant="outline" 
                                 size="sm" 
                                 onClick={() => handleAssignMember(item.peserta_didik_id)}
                                 disabled={loadingAction}
-                                className="h-6 text-[9px] font-bold text-white bg-[#1e3a8a] border-none gap-1 px-3 hover:bg-black rounded-sm transition-all"
+                                className="h-6 text-[11px] font-bold text-white bg-primary border-none gap-1 px-3 hover:bg-black rounded-sm transition-all"
                               >
                                 <Plus className="h-3 w-3" />
                                 TAMBAHKAN
@@ -1152,11 +1152,11 @@ export default function KelompokKokurikulerPage() {
             )}
           </div>
 
-          <DialogFooter className="bg-slate-50 px-5 py-3 border-t flex justify-end">
+          <DialogFooter className="bg-muted px-5 py-3 border-t flex justify-end">
             <Button 
               variant="outline" 
               onClick={() => setMemberModalOpen(false)}
-              className="h-8 text-slate-500 border-slate-200 hover:bg-slate-100 text-[10px] font-bold uppercase tracking-wider px-6 shadow-sm"
+              className="h-8 text-muted-foreground border-border hover:bg-muted text-[11px] font-bold  px-6 shadow-sm"
             >
               Tutup Panel
             </Button>
@@ -1168,19 +1168,19 @@ export default function KelompokKokurikulerPage() {
       <Dialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-sm">
           <div className="p-6 text-center">
-            <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4 border border-red-100 shadow-sm">
-              <AlertCircle className="h-6 w-6 text-red-600" />
+            <div className="mx-auto w-12 h-12 bg-destructive/10 rounded-full flex items-center justify-center mb-4 border border-destructive/40 shadow-sm">
+              <AlertCircle className="h-6 w-6 text-destructive" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900 mb-1">Hapus Kelompok?</h3>
-            <p className="text-[11px] text-slate-500 mb-6 leading-relaxed">
-              Anda akan menghapus kelompok <span className="font-bold text-red-600">{itemToDelete?.nm_kelompok}</span>.
+            <h3 className="text-sm font-bold text-foreground mb-1">Hapus Kelompok?</h3>
+            <p className="text-[11px] text-muted-foreground mb-6 leading-relaxed">
+              Anda akan menghapus kelompok <span className="font-bold text-destructive">{itemToDelete?.nm_kelompok}</span>.
             </p>
             <div className="flex gap-2 justify-center w-full">
               <Button
                 variant="outline"
                 onClick={() => setConfirmDeleteOpen(false)}
                 disabled={loadingAction}
-                className="h-9 text-[11px] font-bold uppercase flex-1 border-slate-200 bg-white"
+                className="h-9 text-[11px] font-bold flex-1 border-border bg-white"
               >
                 Batal
               </Button>
@@ -1188,7 +1188,7 @@ export default function KelompokKokurikulerPage() {
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={loadingAction}
-                className="h-9 text-[11px] font-bold uppercase flex-1 bg-red-600 hover:bg-red-700 shadow-md"
+                className="h-9 text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive shadow-md"
               >
                 {loadingAction ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Hapus Sekarang'}
               </Button>

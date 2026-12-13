@@ -190,52 +190,52 @@ export default function DaftarTemaPage() {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-1 bg-[#1e3a8a] rounded-full" />
-            <h1 className="text-lg font-bold tracking-tight text-[#1e3a8a] uppercase">Daftar Tema Kokurikuler</h1>
+            <div className="h-6 w-1 bg-primary rounded-full" />
+            <h1 className="text-lg font-bold tracking-tight text-primary ">Daftar Tema Kokurikuler</h1>
           </div>
           <Button 
             onClick={handleAdd}
-            className="h-8 bg-[#1e3a8a] hover:bg-black text-white text-[11px] font-bold uppercase gap-2"
+            className="h-8 bg-primary hover:bg-black text-white text-[11px] font-bold gap-2"
           >
             <Plus className="h-3.5 w-3.5" />
             Tambah Tema
           </Button>
         </div>
-        <p className="text-slate-500 text-[11px] ml-3 italic">
+        <p className="text-muted-foreground text-[11px] ml-3 italic">
           Kelola tema P5 (Projek Penguatan Profil Pelajar Pancasila) dan kokurikuler lainnya.
         </p>
       </div>
 
-      <Card className="rounded-sm shadow-sm border border-blue-100 overflow-hidden bg-white">
-        <CardHeader className="py-2.5 px-4 bg-slate-50/50 border-b flex flex-row items-center justify-between">
+      <Card className="rounded-sm shadow-sm border border-border overflow-hidden bg-white">
+        <CardHeader className="py-2.5 px-4 bg-muted/50 border-b flex flex-row items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileText className="h-4 w-4 text-[#1e3a8a]" />
-            <CardTitle className="text-sm font-bold text-[#1e3a8a]">Daftar Tema</CardTitle>
+            <FileText className="h-4 w-4 text-primary" />
+            <CardTitle className="text-sm font-bold text-primary">Daftar Tema</CardTitle>
           </div>
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">TOTAL: {temaList.length}</p>
+          <p className="text-[11px] font-bold text-muted-foreground ">TOTAL: {temaList.length}</p>
         </CardHeader>
         <CardContent className="pt-4 px-4 pb-2">
           {/* Search Input */}
           <div className="flex items-center gap-2 mb-4">
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
               <Input
                 placeholder="Cari tema kokurikuler..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-8 text-xs border-slate-200 focus-visible:ring-[#1e3a8a] focus-visible:border-[#1e3a8a]"
+                className="pl-9 h-8 text-xs border-border focus-visible:ring-ring focus-visible:border-primary"
               />
             </div>
           </div>
 
-          <div className="rounded-sm border border-slate-100 overflow-hidden shadow-sm">
+          <div className="rounded-sm border border-border overflow-hidden shadow-sm">
             <Table>
-              <TableHeader className="bg-[#1e3a8a]">
+              <TableHeader className="bg-primary">
                 <TableRow className="hover:bg-transparent border-none">
-                  <TableHead className="w-[60px] text-white font-bold text-[10px] h-8 uppercase tracking-wider pl-4">No</TableHead>
-                  <TableHead className="text-white font-bold text-[10px] h-8 uppercase tracking-wider">Tema Kegiatan Kokurikuler</TableHead>
-                  <TableHead className="w-[120px] text-center text-white font-bold text-[10px] h-8 uppercase tracking-wider">Status</TableHead>
-                  <TableHead className="w-[100px] text-right text-white font-bold text-[10px] h-8 uppercase tracking-wider pr-4">Aksi</TableHead>
+                  <TableHead className="w-[60px] text-white font-bold text-[11px] h-8  pl-4">No</TableHead>
+                  <TableHead className="text-white font-bold text-[11px] h-8 ">Tema Kegiatan Kokurikuler</TableHead>
+                  <TableHead className="w-[120px] text-center text-white font-bold text-[11px] h-8 ">Status</TableHead>
+                  <TableHead className="w-[100px] text-right text-white font-bold text-[11px] h-8  pr-4">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -243,35 +243,35 @@ export default function DaftarTemaPage() {
                   <TableRow>
                     <TableCell colSpan={4} className="text-center py-20">
                       <div className="flex flex-col items-center gap-2">
-                        <Loader2 className="h-7 w-7 animate-spin text-[#1e3a8a] opacity-40" />
-                        <span className="text-[11px] font-bold text-slate-400 animate-pulse">Memuat data...</span>
+                        <Loader2 className="h-11 w-7 animate-spin text-primary opacity-40" />
+                        <span className="text-[11px] font-bold text-muted-foreground animate-pulse">Memuat data...</span>
                       </div>
                     </TableCell>
                   </TableRow>
                 ) : filteredTema.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center py-20">
-                      <div className="flex flex-col items-center gap-1 text-slate-300">
+                      <div className="flex flex-col items-center gap-1 text-muted-foreground">
                         <FileText className="h-10 w-10 mb-2 opacity-10" />
-                        <p className="text-[11px] font-bold uppercase tracking-widest">Tidak ada data</p>
+                        <p className="text-[11px] font-bold ">Tidak ada data</p>
                       </div>
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((tema, index) => (
-                    <TableRow key={tema.id_tema} className="hover:bg-blue-50/20 transition-colors border-slate-50 divide-x divide-slate-100">
-                      <TableCell className="py-1.5 pl-4 text-xs font-medium text-slate-400">
+                    <TableRow key={tema.id_tema} className="hover:bg-muted/20 transition-colors border-slate-50 divide-x divide-border">
+                      <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">
                         {startIndex + index + 1}
                       </TableCell>
-                      <TableCell className="py-1.5 text-[11px] font-bold text-[#1e3a8a] uppercase">
+                      <TableCell className="py-1.5 text-[11px] font-bold text-primary ">
                         {tema.nama_tema}
                       </TableCell>
                       <TableCell className="py-1.5 text-center">
                         <Badge 
                           variant="outline" 
                           className={tema.status === '1' 
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200 text-[9px] font-bold" 
-                            : "bg-slate-50 text-slate-500 border-slate-200 text-[9px] font-bold"
+                            ? "bg-muted text-primary border-emerald-200 text-[11px] font-bold" 
+                            : "bg-muted text-muted-foreground border-border text-[11px] font-bold"
                           }
                         >
                           {tema.status === '1' ? 'AKTIF' : 'NON-AKTIF'}
@@ -282,7 +282,7 @@ export default function DaftarTemaPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => handleEdit(tema)}
-                          className="h-7 w-7 p-0 text-blue-600 hover:bg-blue-50"
+                          className="h-11 w-7 p-0 text-primary hover:bg-muted"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
@@ -290,7 +290,7 @@ export default function DaftarTemaPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => handleDeleteClick(tema)}
-                          className="h-7 w-7 p-0 text-red-500 hover:bg-red-50"
+                          className="h-11 w-7 p-0 text-destructive hover:bg-destructive/10"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -305,7 +305,7 @@ export default function DaftarTemaPage() {
           {/* Pagination */}
           {!loading && filteredTema.length > itemsPerPage && (
             <div className="flex items-center justify-between py-4">
-              <p className="text-[10px] text-slate-500 font-medium">
+              <p className="text-[11px] text-muted-foreground font-medium">
                 Menampilkan {startIndex + 1} - {Math.min(startIndex + itemsPerPage, filteredTema.length)} dari {filteredTema.length} data
               </p>
               <div className="flex items-center gap-1">
@@ -314,22 +314,22 @@ export default function DaftarTemaPage() {
                   size="sm"
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="h-7 px-2 text-[10px] font-bold"
+                  className="h-11 px-2 text-[11px] font-bold"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 mr-1" />
                   PREV
                 </Button>
                 <div className="flex items-center gap-1 px-2">
-                  <span className="text-[10px] font-bold text-[#1e3a8a]">HALAMAN {currentPage}</span>
-                  <span className="text-[10px] text-slate-400">/</span>
-                  <span className="text-[10px] font-bold text-slate-400">{totalPages}</span>
+                  <span className="text-[11px] font-bold text-primary">HALAMAN {currentPage}</span>
+                  <span className="text-[11px] text-muted-foreground">/</span>
+                  <span className="text-[11px] font-bold text-muted-foreground">{totalPages}</span>
                 </div>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="h-7 px-2 text-[10px] font-bold"
+                  className="h-11 px-2 text-[11px] font-bold"
                 >
                   NEXT
                   <ChevronRight className="h-3.5 w-3.5 ml-1" />
@@ -343,7 +343,7 @@ export default function DaftarTemaPage() {
       {/* Add/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-md">
-          <DialogHeader className="bg-[#1e3a8a] px-6 py-4 text-white">
+          <DialogHeader className="bg-primary px-6 py-4 text-white">
             <DialogTitle className="text-white text-base">
               {editingTema ? 'Edit Tema Kokurikuler' : 'Tambah Tema Kokurikuler'}
             </DialogTitle>
@@ -353,22 +353,22 @@ export default function DaftarTemaPage() {
           </DialogHeader>
           <div className="px-6 py-4 space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="nama_tema" className="text-[10px] font-bold uppercase text-slate-400">Tema Kegiatan Kokurikuler</Label>
+              <Label htmlFor="nama_tema" className="text-[11px] font-bold text-muted-foreground">Tema Kegiatan Kokurikuler</Label>
               <Input
                 id="nama_tema"
                 value={formData.nama_tema}
                 onChange={(e) => setFormData({ ...formData, nama_tema: e.target.value })}
                 placeholder="Contoh: Pelestarian lingkungan hidup"
-                className="h-9 text-xs border-slate-200 focus-visible:ring-[#1e3a8a]"
+                className="h-9 text-xs border-border focus-visible:ring-ring"
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="status" className="text-[10px] font-bold uppercase text-slate-400">Status</Label>
+              <Label htmlFor="status" className="text-[11px] font-bold text-muted-foreground">Status</Label>
               <Select 
                 value={formData.status} 
                 onValueChange={(val) => setFormData({ ...formData, status: val })}
               >
-                <SelectTrigger className="h-9 text-xs border-slate-200">
+                <SelectTrigger className="h-11 text-xs border-border">
                   <SelectValue placeholder="Pilih status" />
                 </SelectTrigger>
                 <SelectContent>
@@ -378,12 +378,12 @@ export default function DaftarTemaPage() {
               </Select>
             </div>
           </div>
-          <DialogFooter className="bg-slate-50 px-6 py-3 border-t">
+          <DialogFooter className="bg-muted px-6 py-3 border-t">
             <Button 
               variant="outline" 
               onClick={() => setDialogOpen(false)}
               disabled={saving}
-              className="h-8 text-[11px] font-bold uppercase gap-2 border-slate-200"
+              className="h-8 text-[11px] font-bold gap-2 border-border"
             >
               <X className="h-3.5 w-3.5" />
               Batal
@@ -391,7 +391,7 @@ export default function DaftarTemaPage() {
             <Button 
               onClick={handleSave}
               disabled={saving}
-              className="h-8 bg-[#1e3a8a] hover:bg-black text-white text-[11px] font-bold uppercase gap-2"
+              className="h-8 bg-primary hover:bg-black text-white text-[11px] font-bold gap-2"
             >
               {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
               {editingTema ? 'Simpan Perubahan' : 'Tambah Tema'}
@@ -404,19 +404,19 @@ export default function DaftarTemaPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="p-0 overflow-hidden border-none sm:max-w-sm">
           <div className="p-6 text-center">
-            <div className="mx-auto w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mb-4 border border-red-100">
-              <AlertCircle className="h-6 w-6 text-red-600" />
+            <div className="mx-auto w-12 h-12 bg-destructive/10 rounded-full flex items-center justify-center mb-4 border border-destructive/40">
+              <AlertCircle className="h-6 w-6 text-destructive" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900 mb-1">Hapus Tema?</h3>
-            <p className="text-[11px] text-slate-500 mb-6">
-              Apakah Anda yakin ingin menghapus tema <span className="font-bold text-red-600">"{temaToDelete?.nama_tema}"</span>? Tindakan ini tidak dapat dibatalkan.
+            <h3 className="text-sm font-bold text-foreground mb-1">Hapus Tema?</h3>
+            <p className="text-[11px] text-muted-foreground mb-6">
+              Apakah Anda yakin ingin menghapus tema <span className="font-bold text-destructive">"{temaToDelete?.nama_tema}"</span>? Tindakan ini tidak dapat dibatalkan.
             </p>
             <div className="flex gap-2 justify-center">
               <Button
                 variant="outline"
                 onClick={() => setDeleteDialogOpen(false)}
                 disabled={deleting}
-                className="h-8 text-[11px] font-bold uppercase flex-1 border-slate-200"
+                className="h-8 text-[11px] font-bold flex-1 border-border"
               >
                 Batal
               </Button>
@@ -424,7 +424,7 @@ export default function DaftarTemaPage() {
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={deleting}
-                className="h-8 text-[11px] font-bold uppercase flex-1 bg-red-600 hover:bg-red-700"
+                className="h-8 text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive"
               >
                 {deleting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Ya, Hapus'}
               </Button>

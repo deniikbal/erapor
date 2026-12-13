@@ -56,7 +56,7 @@ export function SemesterSwitcher() {
             variant="outline"
             size="sm"
             className={cn(
-              "h-9 px-3 font-medium border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-200 transition-all shadow-sm bg-white",
+"h-9 px-3 font-medium border-border hover:bg-muted hover:text-primary hover:border-emerald-200 transition-all shadow-sm bg-white",
               activeSemester?.periode_aktif === '1' && "border-emerald-200"
             )}
             disabled={!isAdmin || isUpdating}
@@ -66,8 +66,8 @@ export function SemesterSwitcher() {
                 {isUpdating ? <Loader2 className="h-3 w-3 animate-spin" /> : <Calendar className="h-3 w-3" />}
               </div>
               <div className="flex flex-col items-start leading-none text-left hidden md:flex min-w-[100px]">
-                <span className="text-[9px] uppercase font-bold text-slate-500 tracking-wider">Semester Aktif</span>
-                <span className="truncate text-xs font-bold text-[#1e3a8a]">
+                <span className="text-[11px] font-bold text-muted-foreground ">Semester Aktif</span>
+                <span className="truncate text-xs font-bold text-primary">
                   {activeSemester?.nama_semester || 'Pilih Semester'}
                 </span>
               </div>
@@ -92,11 +92,11 @@ export function SemesterSwitcher() {
                   onClick={() => handleSelect(s.semester_id)}
                 >
                   <div className="flex flex-col">
-                    <span className="font-bold text-sm text-[#1e3a8a]">{s.nama_semester}</span>
-                    <span className="text-[10px] text-slate-500">{s.tahun_ajaran_id}</span>
+                    <span className="font-bold text-sm text-primary">{s.nama_semester}</span>
+                    <span className="text-[11px] text-muted-foreground">{s.tahun_ajaran_id}</span>
                   </div>
                   {activeSemester?.semester_id === s.semester_id && (
-                    <Check className="h-4 w-4 text-emerald-600" />
+                    <Check className="h-4 w-4 text-primary" />
                   )}
                 </DropdownMenuItem>
               ))}

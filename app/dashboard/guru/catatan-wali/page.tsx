@@ -149,7 +149,7 @@ export default function CatatanWaliMonitoringPage() {
                 <Card className="rounded-md border bg-card">
                     <CardContent className="p-4 flex items-center justify-between">
                         <div>
-                            <p className="text-[10px] uppercase font-bold text-muted-foreground">Total Siswa</p>
+                            <p className="text-[11px] font-bold text-muted-foreground">Total Siswa</p>
                             <p className="text-2xl font-semibold text-foreground">{stats.total}</p>
                         </div>
                         <User className="h-4 w-4 text-muted-foreground" />
@@ -158,8 +158,8 @@ export default function CatatanWaliMonitoringPage() {
                 <Card className="rounded-md border bg-card">
                     <CardContent className="p-4 flex items-center justify-between">
                         <div>
-                            <p className="text-[10px] uppercase font-bold text-muted-foreground">Sudah Terisi</p>
-                            <p className="text-2xl font-semibold text-emerald-600">{stats.filled}</p>
+                            <p className="text-[11px] font-bold text-muted-foreground">Sudah Terisi</p>
+                            <p className="text-2xl font-semibold text-primary">{stats.filled}</p>
                         </div>
                         <CheckCircle2 className="h-8 w-8 text-emerald-100" />
                     </CardContent>
@@ -167,10 +167,10 @@ export default function CatatanWaliMonitoringPage() {
                 <Card className="rounded-md border bg-card">
                     <CardContent className="p-4 flex items-center justify-between">
                         <div>
-                            <p className="text-[10px] uppercase font-bold text-muted-foreground">Belum Terisi</p>
-                            <p className="text-2xl font-semibold text-rose-600">{stats.empty}</p>
+                            <p className="text-[11px] font-bold text-muted-foreground">Belum Terisi</p>
+                            <p className="text-2xl font-semibold text-destructive">{stats.empty}</p>
                         </div>
-                        <AlertCircle className="h-8 w-8 text-rose-100" />
+                        <AlertCircle className="h-8 w-8 text-destructive" />
                     </CardContent>
                 </Card>
             </div>
@@ -180,7 +180,7 @@ export default function CatatanWaliMonitoringPage() {
                     <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="flex items-center gap-2 min-w-[120px]">
                             <Search className="h-3.5 w-3.5 text-muted-foreground" />
-                            <Label htmlFor="class-select" className="text-xs font-bold text-gray-500 uppercase">
+                            <Label htmlFor="class-select" className="text-xs font-bold text-muted-foreground ">
                                 Pilih Kelas
                             </Label>
                         </div>
@@ -190,7 +190,7 @@ export default function CatatanWaliMonitoringPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-8 bg-white border-input text-xs text-foreground font-semibold">
+                                <SelectTrigger id="class-select" className="h-11 bg-white border-input text-xs text-foreground font-semibold">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -252,17 +252,17 @@ export default function CatatanWaliMonitoringPage() {
                                 </TableRow>
                             ) : (
                                 filteredStudents.map((student, index) => (
-                                    <TableRow key={student.peserta_didik_id} className="hover:bg-muted/50 transition-colors border-b-slate-100 min-h-12">
-                                        <TableCell className="text-center font-bold text-muted-foreground text-[10px] border-r py-2">{index + 1}</TableCell>
+                                    <TableRow key={student.peserta_didik_id} className="hover:bg-muted/50 transition-colors border-b-border min-h-12">
+                                        <TableCell className="text-center font-bold text-muted-foreground text-[11px] border-r py-2">{index + 1}</TableCell>
                                         <TableCell className="font-bold text-foreground text-[11px] border-r py-2">{student.nm_siswa}</TableCell>
                                         <TableCell className="text-center border-r py-2 font-medium text-muted-foreground text-[11px]">{student.nis}</TableCell>
                                         <TableCell className="text-center border-r py-2">
                                             {student.has_note ? (
-                                                <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border-emerald-200 text-[10px] px-2 py-0 h-5 font-bold uppercase">
+                                                <Badge className="bg-muted text-primary hover:bg-emerald-200 border-emerald-200 text-[11px] px-2 py-0 h-5 font-bold ">
                                                     Terisi
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="destructive" className="bg-rose-100 text-rose-700 hover:bg-rose-200 border-rose-200 text-[10px] px-2 py-0 h-5 font-bold uppercase">
+                                                <Badge variant="destructive" className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-rose-200 text-[11px] px-2 py-0 h-5 font-bold ">
                                                     Kosong
                                                 </Badge>
                                             )}

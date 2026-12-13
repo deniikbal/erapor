@@ -248,7 +248,7 @@ export default function DataGuruPage() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Manajemen Guru</p>
+          <p className="text-[11px] tracking-wide text-muted-foreground">Manajemen Guru</p>
           <h1 className="text-base font-semibold">Data Pendidik &amp; Tenaga Kependidikan</h1>
         </div>
         <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
@@ -276,7 +276,7 @@ export default function DataGuruPage() {
                 {stat.value.toLocaleString('id-ID')}
               </p>
             )}
-            <p className="text-[10px] text-muted-foreground">{stat.description}</p>
+            <p className="text-[11px] text-muted-foreground">{stat.description}</p>
           </div>
         ))}
       </div>
@@ -291,14 +291,14 @@ export default function DataGuruPage() {
                 Daftar Guru &amp; Tenaga Kependidikan
               </CardTitle>
             </div>
-            <CardDescription className="text-[10px]">
+            <CardDescription className="text-[11px]">
               {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredGuru.length)} dari {filteredGuru.length}
             </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="p-3">
           <div className="relative mb-4">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Cari nama guru..."
               value={searchQuery}
@@ -348,7 +348,7 @@ export default function DataGuruPage() {
                         <Button
                           onClick={() => handleEditClick(guru)}
                           size="sm"
-                          className="h-7 px-2.5 text-[11px]"
+                          className="h-11 px-2.5 text-[11px]"
                         >
                           <Pencil className="h-3 w-3 mr-1" />
                           Edit
@@ -373,7 +373,7 @@ export default function DataGuruPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Previous
                 </Button>
@@ -391,13 +391,13 @@ export default function DataGuruPage() {
                           variant={currentPage === page ? "default" : "outline"}
                           size="sm"
                           onClick={() => paginate(page)}
-                          className="h-7 w-7 p-0 text-[11px]"
+                          className="h-11 w-7 p-0 text-[11px]"
                         >
                           {page}
                         </Button>
                       );
                     } else if (page === currentPage - 2 || page === currentPage + 2) {
-                      return <span key={page} className="px-1 text-xs text-slate-400">...</span>;
+                      return <span key={page} className="px-1 text-xs text-muted-foreground">...</span>;
                     }
                     return null;
                   })}
@@ -408,7 +408,7 @@ export default function DataGuruPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Next
                 </Button>
@@ -430,7 +430,7 @@ export default function DataGuruPage() {
 
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="nama">Nama Guru<span className="text-red-500"> *</span></Label>
+              <Label htmlFor="nama">Nama Guru<span className="text-destructive"> *</span></Label>
               <Input
                 id="nama"
                 placeholder="Contoh: Budi Santoso"

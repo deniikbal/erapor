@@ -805,7 +805,7 @@ export default function AdminNilaiRaporPage() {
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
                     <div className="h-6 w-1 bg-primary rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
+                    <h1 className="text-lg font-bold tracking-tight text-foreground ">
                         Cetak Nilai Rapor
                     </h1>
                 </div>
@@ -884,7 +884,7 @@ export default function AdminNilaiRaporPage() {
                     <CardContent className="py-3 px-4">
                         <div className="grid gap-x-4 gap-y-3 md:grid-cols-5">
                             <div className="space-y-1">
-                                <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Atas</Label>
+                                <Label htmlFor="margin_top" className="text-[11px] font-bold text-muted-foreground ml-1">Atas</Label>
                                 <Input
                                     id="margin_top"
                                     type="number"
@@ -897,7 +897,7 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Bawah</Label>
+                                <Label htmlFor="margin_bottom" className="text-[11px] font-bold text-muted-foreground ml-1">Bawah</Label>
                                 <Input
                                     id="margin_bottom"
                                     type="number"
@@ -910,7 +910,7 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Kiri</Label>
+                                <Label htmlFor="margin_left" className="text-[11px] font-bold text-muted-foreground ml-1">Kiri</Label>
                                 <Input
                                     id="margin_left"
                                     type="number"
@@ -923,7 +923,7 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Kanan</Label>
+                                <Label htmlFor="margin_right" className="text-[11px] font-bold text-muted-foreground ml-1">Kanan</Label>
                                 <Input
                                     id="margin_right"
                                     type="number"
@@ -936,7 +936,7 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-muted-foreground uppercase ml-1">Layout TTD</Label>
+                                <Label htmlFor="ttd_layout" className="text-[11px] font-bold text-muted-foreground ml-1">Layout TTD</Label>
                                 <select 
                                     id="ttd_layout"
                                     className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-xs font-bold focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
@@ -1046,7 +1046,7 @@ export default function AdminNilaiRaporPage() {
                                                                 <Button
                                                                     onClick={() => handleGeneratePDF(siswa)}
                                                                     size="sm"
-                                                                    className="h-7 px-3 bg-primary hover:bg-primary/90 text-[10px] font-semibold shadow-sm"
+                                                                    className="h-11 px-3 bg-primary hover:bg-primary/90 text-[11px] font-semibold shadow-sm"
                                                                     disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                                 >
                                                                     {generatingPdf === siswa.peserta_didik_id ? (
@@ -1168,7 +1168,7 @@ export default function AdminNilaiRaporPage() {
                             Harap capture log ini jika unduhan halaman Admin gagal.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="bg-slate-950 text-slate-50 p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-slate-800">
+                    <div className="bg-foreground text-background p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-border">
                         {debugLogs.length === 0 ? (
                             <p className="text-muted-foreground italic">Belum ada log Admin. Silakan coba generate PDF.</p>
                         ) : (

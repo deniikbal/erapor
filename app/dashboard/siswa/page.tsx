@@ -370,7 +370,7 @@ export default function DataSiswaPage() {
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Manajemen Siswa</p>
+          <p className="text-[11px] tracking-wide text-muted-foreground">Manajemen Siswa</p>
           <h1 className="text-base font-semibold">Data Siswa</h1>
         </div>
         <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
@@ -398,7 +398,7 @@ export default function DataSiswaPage() {
                 {stat.value.toLocaleString('id-ID')}
               </p>
             )}
-            <p className="text-[10px] text-muted-foreground">{stat.description}</p>
+            <p className="text-[11px] text-muted-foreground">{stat.description}</p>
           </div>
         ))}
       </div>
@@ -411,7 +411,7 @@ export default function DataSiswaPage() {
               <Users className="h-3.5 w-3.5 text-muted-foreground" />
               <CardTitle className="text-xs font-medium">Daftar Siswa</CardTitle>
             </div>
-            <CardDescription className="text-[10px]">
+            <CardDescription className="text-[11px]">
               {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredSiswa.length)} dari {filteredSiswa.length}
             </CardDescription>
           </div>
@@ -430,7 +430,7 @@ export default function DataSiswaPage() {
             </div>
             <div className="w-full sm:w-56">
               <Select value={selectedKelas} onValueChange={setSelectedKelas}>
-                <SelectTrigger className="h-9 text-xs">
+                <SelectTrigger className="h-11 text-xs">
                   <SelectValue placeholder="Filter Kelas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -446,7 +446,7 @@ export default function DataSiswaPage() {
             <Button
               onClick={handleExportExcel}
               variant="outline"
-              className="h-9 gap-1.5 border-indigo-200 px-3 text-[10px] font-bold text-indigo-700 hover:bg-indigo-50"
+              className="h-9 gap-1.5 border-border px-3 text-[11px] font-bold text-primary hover:bg-muted"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" />
               Export Excel
@@ -494,7 +494,7 @@ export default function DataSiswaPage() {
                         <Button
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
-                          className="h-7 px-2.5 text-[11px]"
+                          className="h-11 px-2.5 text-[11px]"
                         >
                           <Pencil className="h-3 w-3 mr-1" />
                           Edit
@@ -519,7 +519,7 @@ export default function DataSiswaPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Previous
                 </Button>
@@ -537,13 +537,13 @@ export default function DataSiswaPage() {
                           variant={currentPage === page ? "default" : "outline"}
                           size="sm"
                           onClick={() => paginate(page)}
-                          className="h-7 w-7 p-0 text-[11px]"
+                          className="h-11 w-7 p-0 text-[11px]"
                         >
                           {page}
                         </Button>
                       );
                     } else if (page === currentPage - 2 || page === currentPage + 2) {
-                      return <span key={page} className="px-1 text-xs text-slate-400">...</span>;
+                      return <span key={page} className="px-1 text-xs text-muted-foreground">...</span>;
                     }
                     return null;
                   })}
@@ -554,7 +554,7 @@ export default function DataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Next
                 </Button>
@@ -580,7 +580,7 @@ export default function DataSiswaPage() {
               <h3 className="text-sm font-semibold">Data Siswa</h3>
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
                 <div className="col-span-3 space-y-1">
-                  <Label htmlFor="nm_siswa" className="text-xs font-semibold text-slate-600">Nama Siswa *</Label>
+                  <Label htmlFor="nm_siswa" className="text-xs font-semibold text-foreground">Nama Siswa *</Label>
                   <Input
                     id="nm_siswa"
                     className="h-8 text-sm"
@@ -591,7 +591,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nis" className="text-xs font-semibold text-slate-600">NIS *</Label>
+                  <Label htmlFor="nis" className="text-xs font-semibold text-foreground">NIS *</Label>
                   <Input
                     id="nis"
                     className="h-8 text-sm"
@@ -602,7 +602,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nisn" className="text-xs font-semibold text-slate-600">NISN</Label>
+                  <Label htmlFor="nisn" className="text-xs font-semibold text-foreground">NISN</Label>
                   <Input
                     id="nisn"
                     className="h-8 text-sm"
@@ -613,13 +613,13 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="jenis_kelamin" className="text-xs font-semibold text-slate-600">Jenis Kelamin</Label>
+                  <Label htmlFor="jenis_kelamin" className="text-xs font-semibold text-foreground">Jenis Kelamin</Label>
                   <Select
                     value={formDataSiswa.jenis_kelamin}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, jenis_kelamin: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-8 text-sm">
+                    <SelectTrigger className="h-11 text-sm">
                       <SelectValue placeholder="Pilih" />
                     </SelectTrigger>
                     <SelectContent>
@@ -630,7 +630,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tempat_lahir" className="text-xs font-semibold text-slate-600">Tempat Lahir</Label>
+                  <Label htmlFor="tempat_lahir" className="text-xs font-semibold text-foreground">Tempat Lahir</Label>
                   <Input
                     id="tempat_lahir"
                     className="h-8 text-sm"
@@ -641,7 +641,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="tanggal_lahir" className="text-xs font-semibold text-slate-600">Tanggal Lahir</Label>
+                  <Label htmlFor="tanggal_lahir" className="text-xs font-semibold text-foreground">Tanggal Lahir</Label>
                   <Input
                     id="tanggal_lahir"
                     type="date"
@@ -653,13 +653,13 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="agama" className="text-xs font-semibold text-slate-600">Agama</Label>
+                  <Label htmlFor="agama" className="text-xs font-semibold text-foreground">Agama</Label>
                   <Select
                     value={formDataSiswa.agama}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, agama: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-8 text-sm">
+                    <SelectTrigger className="h-11 text-sm">
                       <SelectValue placeholder="Pilih" />
                     </SelectTrigger>
                     <SelectContent>
@@ -674,7 +674,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="col-span-3 space-y-1">
-                  <Label htmlFor="alamat_siswa" className="text-xs font-semibold text-slate-600">Alamat Siswa</Label>
+                  <Label htmlFor="alamat_siswa" className="text-xs font-semibold text-foreground">Alamat Siswa</Label>
                   <Input
                     id="alamat_siswa"
                     className="h-8 text-sm"
@@ -685,7 +685,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_siswa" className="text-xs font-semibold text-slate-600">No HP Siswa</Label>
+                  <Label htmlFor="telepon_siswa" className="text-xs font-semibold text-foreground">No HP Siswa</Label>
                   <Input
                     id="telepon_siswa"
                     className="h-8 text-sm"
@@ -696,7 +696,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nm_ayah" className="text-xs font-semibold text-slate-600">Nama Ayah</Label>
+                  <Label htmlFor="nm_ayah" className="text-xs font-semibold text-foreground">Nama Ayah</Label>
                   <Input
                     id="nm_ayah"
                     className="h-8 text-sm"
@@ -707,7 +707,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="nm_ibu" className="text-xs font-semibold text-slate-600">Nama Ibu</Label>
+                  <Label htmlFor="nm_ibu" className="text-xs font-semibold text-foreground">Nama Ibu</Label>
                   <Input
                     id="nm_ibu"
                     className="h-8 text-sm"
@@ -720,7 +720,7 @@ export default function DataSiswaPage() {
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                 <div className="space-y-1">
-                  <Label htmlFor="pekerjaan_ayah" className="text-xs font-semibold text-slate-600">Pekerjaan Ayah</Label>
+                  <Label htmlFor="pekerjaan_ayah" className="text-xs font-semibold text-foreground">Pekerjaan Ayah</Label>
                   <Input
                     id="pekerjaan_ayah"
                     className="h-8 text-sm"
@@ -731,7 +731,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="pekerjaan_ibu" className="text-xs font-semibold text-slate-600">Pekerjaan Ibu</Label>
+                  <Label htmlFor="pekerjaan_ibu" className="text-xs font-semibold text-foreground">Pekerjaan Ibu</Label>
                   <Input
                     id="pekerjaan_ibu"
                     className="h-8 text-sm"
@@ -750,13 +750,13 @@ export default function DataSiswaPage() {
               <h3 className="text-sm font-semibold">Data Pelengkap</h3>
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
                 <div className="space-y-1">
-                  <Label htmlFor="status_dalam_kel" className="text-xs font-semibold text-slate-600">Status Dalam Keluarga</Label>
+                  <Label htmlFor="status_dalam_kel" className="text-xs font-semibold text-foreground">Status Dalam Keluarga</Label>
                   <Select
                     value={formDataPelengkap.status_dalam_kel}
                     onValueChange={(value) => setFormDataPelengkap({ ...formDataPelengkap, status_dalam_kel: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-8 text-sm">
+                    <SelectTrigger className="h-11 text-sm">
                       <SelectValue placeholder="Pilih status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -768,7 +768,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="anak_ke" className="text-xs font-semibold text-slate-600">Anak Ke</Label>
+                  <Label htmlFor="anak_ke" className="text-xs font-semibold text-foreground">Anak Ke</Label>
                   <Input
                     id="anak_ke"
                     type="number"
@@ -780,7 +780,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="diterima_kelas" className="text-xs font-semibold text-slate-600">Diterima Di Kelas</Label>
+                  <Label htmlFor="diterima_kelas" className="text-xs font-semibold text-foreground">Diterima Di Kelas</Label>
                   <Input
                     id="diterima_kelas"
                     placeholder="X"
@@ -792,7 +792,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="col-span-3 space-y-1">
-                  <Label htmlFor="alamat_ortu" className="text-xs font-semibold text-slate-600">Alamat Orang Tua</Label>
+                  <Label htmlFor="alamat_ortu" className="text-xs font-semibold text-foreground">Alamat Orang Tua</Label>
                   <Input
                     id="alamat_ortu"
                     className="h-8 text-sm"
@@ -805,7 +805,7 @@ export default function DataSiswaPage() {
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                 <div className="space-y-1">
-                  <Label htmlFor="sekolah_asal" className="text-xs font-semibold text-slate-600">Sekolah Asal</Label>
+                  <Label htmlFor="sekolah_asal" className="text-xs font-semibold text-foreground">Sekolah Asal</Label>
                   <Input
                     id="sekolah_asal"
                     className="h-8 text-sm"
@@ -816,7 +816,7 @@ export default function DataSiswaPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <Label htmlFor="telepon_ortu" className="text-xs font-semibold text-slate-600">Telepon Orang Tua</Label>
+                  <Label htmlFor="telepon_ortu" className="text-xs font-semibold text-foreground">Telepon Orang Tua</Label>
                   <Input
                     id="telepon_ortu"
                     className="h-8 text-sm"

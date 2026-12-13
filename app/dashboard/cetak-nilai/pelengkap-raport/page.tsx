@@ -333,7 +333,7 @@ export default function PelengkapRaportPage() {
   }
 
   return (
-    <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
+    <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
       <div className="flex flex-col gap-1.5 pl-1">
         <h1 className="text-base font-semibold">
           Pelengkap Raport
@@ -348,13 +348,13 @@ export default function PelengkapRaportPage() {
         <CardHeader className="py-3 px-4 border-b border-input">
           <div className="flex items-center gap-2">
             <SettingsIcon className="h-4 w-4 text-foreground" />
-            <CardTitle className="text-sm font-semibold text-foreground uppercase">Pengaturan Margin PDF</CardTitle>
+            <CardTitle className="text-sm font-semibold text-foreground ">Pengaturan Margin PDF</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="py-3 px-4">
           <div className="grid gap-4 md:grid-cols-4">
             <div className="space-y-1.5">
-              <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Atas (mm)</Label>
+              <Label htmlFor="margin_top" className="text-[11px] font-bold text-muted-foreground ">Margin Atas (mm)</Label>
               <Input
                 id="margin_top"
                 type="number"
@@ -366,7 +366,7 @@ export default function PelengkapRaportPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Bawah (mm)</Label>
+              <Label htmlFor="margin_bottom" className="text-[11px] font-bold text-muted-foreground ">Margin Bawah (mm)</Label>
               <Input
                 id="margin_bottom"
                 type="number"
@@ -378,7 +378,7 @@ export default function PelengkapRaportPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Kiri (mm)</Label>
+              <Label htmlFor="margin_left" className="text-[11px] font-bold text-muted-foreground ">Margin Kiri (mm)</Label>
               <Input
                 id="margin_left"
                 type="number"
@@ -390,7 +390,7 @@ export default function PelengkapRaportPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase">Margin Kanan (mm)</Label>
+              <Label htmlFor="margin_right" className="text-[11px] font-bold text-muted-foreground ">Margin Kanan (mm)</Label>
               <Input
                 id="margin_right"
                 type="number"
@@ -403,7 +403,7 @@ export default function PelengkapRaportPage() {
             </div>
           </div>
           <div className="mt-3 flex justify-end px-1">
-            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-8 px-4 text-[11px] font-bold tracking-normal">
+            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-11 px-4 text-[11px] font-bold tracking-normal">
               {savingMargin ? (
                 <>
                   <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -424,7 +424,7 @@ export default function PelengkapRaportPage() {
             <div>
               <div className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-foreground" />
-                <CardTitle className="text-sm font-semibold text-foreground uppercase">Daftar Siswa</CardTitle>
+                <CardTitle className="text-sm font-semibold text-foreground ">Daftar Siswa</CardTitle>
               </div>
               <p className="text-[11px] text-muted-foreground font-medium">Klik tombol cetak untuk mengunduh identitas siswa.</p>
             </div>
@@ -450,7 +450,7 @@ export default function PelengkapRaportPage() {
                 )}
               </Button>
               {generatingBulk && bulkProgress.total > 0 && (
-                <div className="text-[10px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
+                <div className="text-[11px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
                   {bulkProgress.currentStudent}
                 </div>
               )}
@@ -463,11 +463,11 @@ export default function PelengkapRaportPage() {
             <Table>
               <TableHeader className="bg-muted/50">
                 <TableRow className="hover:bg-transparent border-none">
-                   <TableHead className="w-[50px] text-muted-foreground font-semibold text-[10px] uppercase text-center h-10 ">No</TableHead>
-                   <TableHead className="text-muted-foreground font-semibold text-[10px] uppercase h-10 ">Nama Lengkap Siswa</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 ">NIS</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 ">Kelas</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10">Unduh PDF</TableHead>
+                   <TableHead className="w-[50px] text-muted-foreground font-semibold text-[11px] text-center h-10 ">No</TableHead>
+                   <TableHead className="text-muted-foreground font-semibold text-[11px] h-10 ">Nama Lengkap Siswa</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10 ">NIS</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10 ">Kelas</TableHead>
+                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10">Unduh PDF</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -481,14 +481,14 @@ export default function PelengkapRaportPage() {
                   currentItems.map((siswa, index) => (
                     <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors border-b border-border">
                       <TableCell className="text-center font-bold text-muted-foreground text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="font-bold text-foreground text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="font-bold text-foreground text-[11px] py-1.5 tracking-wide">{siswa.nm_siswa}</TableCell>
                       <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
                       <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
                       <TableCell className="text-center py-1.5">
                         <Button
                           onClick={() => handleGeneratePDF(siswa)}
                           size="sm"
-                          className="bg-red-700 hover:bg-red-800 h-7 px-3 text-[10px] font-bold uppercase tracking-tighter"
+                          className="bg-destructive hover:bg-destructive/90 h-7 px-3 text-[11px] font-bold "
                           disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                         >
                           {generatingPdf === siswa.peserta_didik_id ? (
@@ -537,7 +537,7 @@ export default function PelengkapRaportPage() {
                       onClick={() => handleGeneratePDF(siswa)}
                       size="sm"
                       variant="default"
-                      className="w-full bg-red-600 hover:bg-red-700"
+                      className="w-full bg-destructive hover:bg-destructive"
                       disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                     >
                       {generatingPdf === siswa.peserta_didik_id ? (
@@ -570,7 +570,7 @@ export default function PelengkapRaportPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Sebelumnya
                 </Button>
@@ -596,7 +596,7 @@ export default function PelengkapRaportPage() {
                         variant={currentPage === pageNum ? 'default' : 'outline'}
                         size="sm"
                         onClick={() => paginate(pageNum)}
-                        className={`h-7 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
+                        className={`h-11 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
                       >
                         {pageNum}
                       </Button>
@@ -609,7 +609,7 @@ export default function PelengkapRaportPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-7 text-[11px]"
+                  className="h-11 text-[11px]"
                 >
                   Berikutnya
                 </Button>

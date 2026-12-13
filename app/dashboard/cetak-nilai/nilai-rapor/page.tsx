@@ -905,7 +905,7 @@ export default function NilaiRaporPage() {
     }
 
     return (
-        <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
+        <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
             <div className="flex flex-col gap-1.5 pl-1">
                 <h1 className="text-base font-semibold">
                     Nilai Rapor (Halaman Nilai)
@@ -915,7 +915,7 @@ export default function NilaiRaporPage() {
                 </p>
                 {activeSemester && (
                     <div className="flex items-center gap-2 mt-1">
-                        <span className="text-[10px] font-bold bg-primary text-foreground-foreground px-1.5 py-0 rounded-sm">
+                        <span className="text-[11px] font-bold bg-primary text-foreground-foreground px-1.5 py-0 rounded-sm">
                             Semester Aktif
                         </span>
                         <span className="text-[11px] font-bold text-foreground">
@@ -930,13 +930,13 @@ export default function NilaiRaporPage() {
                 <CardHeader className="py-3 px-4 border-b border-input">
                     <div className="flex items-center gap-2">
                         <SettingsIcon className="h-4 w-4 text-foreground" />
-                        <CardTitle className="text-sm font-semibold text-foreground uppercase">Pengaturan Margin & Tata Letak</CardTitle>
+                        <CardTitle className="text-sm font-semibold text-foreground ">Pengaturan Margin & Tata Letak</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent className="py-3 px-4">
                     <div className="grid gap-4 md:grid-cols-5">
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_top" className="text-[10px] font-bold text-muted-foreground uppercase">Atas (mm)</Label>
+                            <Label htmlFor="margin_top" className="text-[11px] font-bold text-muted-foreground ">Atas (mm)</Label>
                             <Input
                                 id="margin_top"
                                 type="number"
@@ -948,7 +948,7 @@ export default function NilaiRaporPage() {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_bottom" className="text-[10px] font-bold text-muted-foreground uppercase">Bawah (mm)</Label>
+                            <Label htmlFor="margin_bottom" className="text-[11px] font-bold text-muted-foreground ">Bawah (mm)</Label>
                             <Input
                                 id="margin_bottom"
                                 type="number"
@@ -960,7 +960,7 @@ export default function NilaiRaporPage() {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_left" className="text-[10px] font-bold text-muted-foreground uppercase">Kiri (mm)</Label>
+                            <Label htmlFor="margin_left" className="text-[11px] font-bold text-muted-foreground ">Kiri (mm)</Label>
                             <Input
                                 id="margin_left"
                                 type="number"
@@ -972,7 +972,7 @@ export default function NilaiRaporPage() {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="margin_right" className="text-[10px] font-bold text-muted-foreground uppercase">Kanan (mm)</Label>
+                            <Label htmlFor="margin_right" className="text-[11px] font-bold text-muted-foreground ">Kanan (mm)</Label>
                             <Input
                                 id="margin_right"
                                 type="number"
@@ -984,7 +984,7 @@ export default function NilaiRaporPage() {
                             />
                         </div>
                         <div className="space-y-1.5">
-                            <Label htmlFor="ttd_layout" className="text-[10px] font-bold text-muted-foreground uppercase">Layout TTD</Label>
+                            <Label htmlFor="ttd_layout" className="text-[11px] font-bold text-muted-foreground ">Layout TTD</Label>
                             <select
                                 id="ttd_layout"
                                 className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-[11px] font-bold text-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
@@ -999,7 +999,7 @@ export default function NilaiRaporPage() {
                     </div>
 
                     <div className="mt-3 flex justify-end px-1">
-                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-8 px-4 text-[11px] font-bold tracking-normal">
+                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-11 px-4 text-[11px] font-bold tracking-normal">
                             {savingMargin ? (
                                 <>
                                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -1020,7 +1020,7 @@ export default function NilaiRaporPage() {
                         <div>
                             <div className="flex items-center gap-2">
                                 <FileText className="h-4 w-4 text-foreground" />
-                                <CardTitle className="text-sm font-semibold text-foreground uppercase">Daftar Siswa</CardTitle>
+                                <CardTitle className="text-sm font-semibold text-foreground ">Daftar Siswa</CardTitle>
                             </div>
                             <p className="text-[11px] text-muted-foreground font-medium italic">Pilih siswa untuk mengunduh laporan hasil belajar.</p>
                         </div>
@@ -1046,7 +1046,7 @@ export default function NilaiRaporPage() {
                                 )}
                             </Button>
                             {generatingBulk && bulkProgress.total > 0 && (
-                                <div className="text-[10px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
+                                <div className="text-[11px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
                                     {bulkProgress.currentStudent}
                                 </div>
                             )}
@@ -1059,11 +1059,11 @@ export default function NilaiRaporPage() {
                         <Table>
                             <TableHeader className="bg-muted/50">
                                 <TableRow className="hover:bg-transparent border-none">
-                                     <TableHead className="w-[50px] text-muted-foreground font-semibold text-[10px] uppercase text-center h-10  px-1">No</TableHead>
-                                     <TableHead className="text-muted-foreground font-semibold text-[10px] uppercase h-10  px-3">Nama Lengkap Siswa</TableHead>
-                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10  px-1">NIS</TableHead>
-                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10  px-1">Kelas</TableHead>
-                                     <TableHead className="text-center text-muted-foreground font-semibold text-[10px] uppercase h-10 px-1">Unduh Rapor</TableHead>
+                                     <TableHead className="w-[50px] text-muted-foreground font-semibold text-[11px] text-center h-10  px-1">No</TableHead>
+                                     <TableHead className="text-muted-foreground font-semibold text-[11px] h-10  px-3">Nama Lengkap Siswa</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10  px-1">NIS</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10  px-1">Kelas</TableHead>
+                                     <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10 px-1">Unduh Rapor</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -1077,14 +1077,14 @@ export default function NilaiRaporPage() {
                                     currentItems.map((siswa, index) => (
                                         <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors border-b border-border">
                                             <TableCell className="text-center font-bold text-muted-foreground text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
-                                            <TableCell className="font-bold text-foreground text-[11px] py-1.5 uppercase tracking-wide">{siswa.nm_siswa}</TableCell>
+                                            <TableCell className="font-bold text-foreground text-[11px] py-1.5 tracking-wide">{siswa.nm_siswa}</TableCell>
                                             <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
                                             <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
                                             <TableCell className="text-center py-1.5">
                                                 <Button
                                                     onClick={() => handleGeneratePDF(siswa)}
                                                     size="sm"
-                                                    className="bg-red-700 hover:bg-red-800 h-7 px-3 text-[10px] font-bold uppercase tracking-tighter"
+                                                    className="bg-destructive hover:bg-destructive/90 h-7 px-3 text-[11px] font-bold "
                                                     disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                 >
                                                     {generatingPdf === siswa.peserta_didik_id ? (
@@ -1133,7 +1133,7 @@ export default function NilaiRaporPage() {
                                             onClick={() => handleGeneratePDF(siswa)}
                                             size="sm"
                                             variant="default"
-                                            className="w-full bg-red-600 hover:bg-red-700"
+                                            className="w-full bg-destructive hover:bg-destructive"
                                             disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                         >
                                             {generatingPdf === siswa.peserta_didik_id ? (
@@ -1166,7 +1166,7 @@ export default function NilaiRaporPage() {
                                     size="sm"
                                     onClick={prevPage}
                                     disabled={currentPage === 1}
-                                    className="h-7 text-[11px]"
+                                    className="h-11 text-[11px]"
                                 >
                                     Sebelumnya
                                 </Button>
@@ -1192,7 +1192,7 @@ export default function NilaiRaporPage() {
                                                 variant={currentPage === pageNum ? 'default' : 'outline'}
                                                 size="sm"
                                                 onClick={() => paginate(pageNum)}
-                                                className={`h-7 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
+                                                className={`h-11 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
                                             >
                                                 {pageNum}
                                             </Button>
@@ -1205,7 +1205,7 @@ export default function NilaiRaporPage() {
                                     size="sm"
                                     onClick={nextPage}
                                     disabled={currentPage === totalPages}
-                                    className="h-7 text-[11px]"
+                                    className="h-11 text-[11px]"
                                 >
                                     Berikutnya
                                 </Button>
@@ -1276,14 +1276,14 @@ export default function NilaiRaporPage() {
                             Log ini mencatat setiap langkah pembuatan PDF. Harap capture log ini jika unduhan gagal.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="bg-slate-950 text-slate-50 p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-slate-800">
+                    <div className="bg-foreground text-background p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-border">
                         {debugLogs.length === 0 ? (
                             <p className="text-muted-foreground italic">Belum ada log. Silakan coba generate PDF terlebih dahulu.</p>
                         ) : (
                             debugLogs.map((log, i) => (
                                 <div key={i} className={
                                     log.includes('!!!') || log.includes('!!') ? 'text-red-400 font-bold' : 
-                                    log.includes('===') ? 'text-green-400 font-bold border-b border-slate-800 pb-1 mt-2' : 
+                                    log.includes('===') ? 'text-green-400 font-bold border-b border-border pb-1 mt-2' : 
                                     log.includes('SUKSES') ? 'text-green-400 font-bold' : ''
                                 }>
                                     {log}

@@ -226,7 +226,7 @@ export default function DataLogoPage() {
     return (
       <div className="space-y-2">
         {imageSrc && !hasError ? (
-          <div className="relative w-full h-48 border rounded-lg overflow-hidden bg-gray-50">
+          <div className="relative w-full h-48 border rounded-lg overflow-hidden bg-muted">
             <Image
               src={imageSrc}
               alt={label}
@@ -240,7 +240,7 @@ export default function DataLogoPage() {
             />
           </div>
         ) : (
-          <div className="w-full h-48 border rounded-lg flex items-center justify-center bg-gray-50">
+          <div className="w-full h-48 border rounded-lg flex items-center justify-center bg-muted">
             <div className="text-center text-muted-foreground">
               <ImageIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
               <p className="text-sm">

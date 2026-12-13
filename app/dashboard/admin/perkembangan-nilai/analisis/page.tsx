@@ -129,20 +129,20 @@ export default function AdminAnalisisPenurunanPage() {
     }
 
     return (
-        <div className="space-y-6 text-slate-900">
+        <div className="space-y-6 text-foreground">
             <div className="flex items-center gap-3">
-                <div className="h-8 w-1.5 bg-[#1e3a8a] rounded-full" />
-                <h1 className="text-2xl font-bold tracking-tight text-[#1e3a8a] uppercase">
+                <div className="h-8 w-1.5 bg-primary rounded-full" />
+                <h1 className="text-2xl font-bold tracking-tight text-primary ">
                     Analisis Penurunan Nilai
                 </h1>
             </div>
 
-            <Card className="rounded-sm shadow-sm border-none bg-gradient-to-r from-[#1e3a8a]/5 to-white py-4">
+            <Card className="rounded-sm shadow-sm border-none bg-card py-4">
                 <CardContent className="py-2">
                     <div className="flex flex-col md:flex-row md:items-center gap-6">
                         <div className="flex items-center gap-3 min-w-[150px]">
-                            <Layers className="h-5 w-5 text-[#1e3a8a]" />
-                            <Label htmlFor="class-select" className="text-sm font-bold text-slate-600 uppercase">
+                            <Layers className="h-5 w-5 text-primary" />
+                            <Label htmlFor="class-select" className="text-sm font-bold text-foreground ">
                                 Pilih Rombel :
                             </Label>
                         </div>
@@ -152,7 +152,7 @@ export default function AdminAnalisisPenurunanPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="bg-white border-blue-100 focus:ring-[#1e3a8a] font-bold text-[#1e3a8a]">
+                                <SelectTrigger id="class-select" className="bg-white border-border focus:ring-ring font-bold text-primary">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -167,7 +167,7 @@ export default function AdminAnalisisPenurunanPage() {
                         {semesters && (
                             <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-600 rounded-full text-white shadow-sm ml-auto">
                                 <BarChart3 className="h-4 w-4" />
-                                <span className="text-[11px] font-bold uppercase tracking-wider">
+                                <span className="text-[11px] font-bold ">
                                     {semesters.previous} vs {semesters.current}
                                 </span>
                             </div>
@@ -177,33 +177,33 @@ export default function AdminAnalisisPenurunanPage() {
             </Card>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="border-none shadow-sm bg-slate-50 border-l-4 border-l-slate-400">
+                <Card className="border-none shadow-sm bg-muted border-l-4 border-l-border">
                     <CardContent className="pt-4">
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Total Mapel</p>
-                        <p className="text-2xl font-black text-slate-800">{analysisData.length}</p>
+                        <p className="text-[11px] font-bold text-muted-foreground ">Total Mapel</p>
+                        <p className="text-2xl font-black text-foreground">{analysisData.length}</p>
                     </CardContent>
                 </Card>
-                <Card className="border-none shadow-sm bg-red-50 border-l-4 border-l-red-500">
+                <Card className="border-none shadow-sm bg-destructive/10 border-l-4 border-l-red-500">
                     <CardContent className="pt-4">
-                        <p className="text-[10px] font-bold text-red-600 uppercase tracking-widest">Mapel Menurun</p>
-                        <p className="text-2xl font-black text-red-700">{subjectsWithDecrease.length}</p>
+                        <p className="text-[11px] font-bold text-destructive ">Mapel Menurun</p>
+                        <p className="text-2xl font-black text-destructive">{subjectsWithDecrease.length}</p>
                     </CardContent>
                 </Card>
-                <Card className="border-none shadow-sm bg-emerald-50 border-l-4 border-l-emerald-500">
+                <Card className="border-none shadow-sm bg-muted border-l-4 border-l-emerald-500">
                     <CardContent className="pt-4">
-                        <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Mapel Meningkat</p>
-                        <p className="text-2xl font-black text-emerald-700">{subjectsWithIncrease.length}</p>
+                        <p className="text-[11px] font-bold text-primary ">Mapel Meningkat</p>
+                        <p className="text-2xl font-black text-primary">{subjectsWithIncrease.length}</p>
                     </CardContent>
                 </Card>
                 <Card className={cn(
-                    "border-none shadow-sm border-l-4",
-                    avgDelta < 0 ? "bg-amber-50 border-l-amber-500" : "bg-blue-50 border-l-blue-500"
+"border-none shadow-sm border-l-4",
+                    avgDelta < 0 ? "bg-muted border-l-amber-500" : "bg-muted border-l-blue-500"
                 )}>
                     <CardContent className="pt-4">
-                        <p className="text-[10px] font-bold uppercase tracking-widest opacity-70">Rata-rata Delta</p>
+                        <p className="text-[11px] font-bold  opacity-70">Rata-rata Delta</p>
                         <div className="flex items-center gap-2">
                             <p className="text-2xl font-black">{avgDelta > 0 ? '+' : ''}{avgDelta.toFixed(2)}</p>
-                            {avgDelta < 0 ? <TrendingDown className="h-5 w-5 text-red-500" /> : <TrendingUp className="h-5 w-5 text-emerald-500" />}
+                            {avgDelta < 0 ? <TrendingDown className="h-5 w-5 text-destructive" /> : <TrendingUp className="h-5 w-5 text-primary" />}
                         </div>
                     </CardContent>
                 </Card>
@@ -217,22 +217,22 @@ export default function AdminAnalisisPenurunanPage() {
             )}
 
             <Card className="rounded-sm shadow-md border-none overflow-hidden bg-white">
-                <CardHeader className="bg-[#1e3a8a] text-white py-4">
-                    <CardTitle className="text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                <CardHeader className="bg-primary text-white py-4">
+                    <CardTitle className="text-sm font-bold  flex items-center gap-2">
                         <BarChart3 className="h-4 w-4" />
                         Detail Perbandingan Nilai Rata-rata Kelas
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-0 px-4 pb-4">
                     <Table className="mt-4 border rounded-md overflow-hidden">
-                        <TableHeader className="bg-slate-100">
+                        <TableHeader className="bg-muted">
                             <TableRow>
-                                <TableHead className="w-[60px] text-center font-bold text-slate-700 text-xs uppercase py-3">No</TableHead>
-                                <TableHead className="font-bold text-slate-700 text-xs uppercase py-3">Mata Pelajaran</TableHead>
-                                <TableHead className="text-center font-bold text-slate-700 text-xs uppercase py-3">Avg {semesters?.previous.split(' ')[0] || 'Lalu'}</TableHead>
-                                <TableHead className="text-center font-bold text-slate-700 text-xs uppercase py-3">Avg {semesters?.current.split(' ')[0] || 'Sekarang'}</TableHead>
-                                <TableHead className="text-center font-bold text-slate-700 text-xs uppercase py-3">Selisih (Delta)</TableHead>
-                                <TableHead className="text-center font-bold text-slate-700 text-xs uppercase py-3 w-[150px]">Status</TableHead>
+                                <TableHead className="w-[60px] text-center font-bold text-foreground text-xs py-3">No</TableHead>
+                                <TableHead className="font-bold text-foreground text-xs py-3">Mata Pelajaran</TableHead>
+                                <TableHead className="text-center font-bold text-foreground text-xs py-3">Avg {semesters?.previous.split(' ')[0] || 'Lalu'}</TableHead>
+                                <TableHead className="text-center font-bold text-foreground text-xs py-3">Avg {semesters?.current.split(' ')[0] || 'Sekarang'}</TableHead>
+                                <TableHead className="text-center font-bold text-foreground text-xs py-3">Selisih (Delta)</TableHead>
+                                <TableHead className="text-center font-bold text-foreground text-xs py-3 w-[150px]">Status</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -249,40 +249,40 @@ export default function AdminAnalisisPenurunanPage() {
                                 ))
                             ) : analysisData.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={6} className="h-40 text-center text-slate-400 italic font-medium">
+                                    <TableCell colSpan={6} className="h-40 text-center text-muted-foreground italic font-medium">
                                         Data tidak ditemukan untuk rombel ini pada periode perbandingan.
                                     </TableCell>
                                 </TableRow>
                             ) : (
                                 analysisData.map((item, index) => (
-                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-slate-50 transition-colors">
-                                        <TableCell className="text-center font-bold text-slate-400 py-3">{index + 1}</TableCell>
-                                        <TableCell className="font-bold text-[#1e3a8a] py-3">{item.nm_mapel}</TableCell>
-                                        <TableCell className="text-center font-medium text-slate-500 py-3">{item.avg_prev ?? 'N/A'}</TableCell>
-                                        <TableCell className="text-center font-bold text-slate-700 py-3">{item.avg_cur}</TableCell>
+                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-muted transition-colors">
+                                        <TableCell className="text-center font-bold text-muted-foreground py-3">{index + 1}</TableCell>
+                                        <TableCell className="font-bold text-primary py-3">{item.nm_mapel}</TableCell>
+                                        <TableCell className="text-center font-medium text-muted-foreground py-3">{item.avg_prev ?? 'N/A'}</TableCell>
+                                        <TableCell className="text-center font-bold text-foreground py-3">{item.avg_cur}</TableCell>
                                         <TableCell className={cn(
-                                            "text-center font-black py-3",
-                                            item.delta === null ? "text-slate-300" :
-                                            item.delta < 0 ? "text-red-600" : 
-                                            item.delta > 0 ? "text-emerald-600" : "text-slate-400"
+"text-center font-black py-3",
+                                            item.delta === null ? "text-muted-foreground" :
+                                            item.delta < 0 ? "text-destructive" : 
+                                            item.delta > 0 ? "text-primary" : "text-muted-foreground"
                                         )}>
                                             {item.delta !== null ? (item.delta > 0 ? `+${item.delta}` : item.delta) : '-'}
                                         </TableCell>
                                         <TableCell className="text-center py-3">
                                             {item.delta === null ? (
-                                                <Badge variant="outline" className="bg-slate-50 text-slate-400 border-slate-200">
+                                                <Badge variant="outline" className="bg-muted text-muted-foreground border-border">
                                                     <Minus className="h-3 w-3 mr-1" /> No Data
                                                 </Badge>
                                             ) : item.delta < 0 ? (
-                                                <Badge className="bg-red-50 text-red-700 border-red-200 hover:bg-red-100 shadow-none gap-1 font-bold">
+                                                <Badge className="bg-destructive/10 text-destructive border-destructive/40 hover:bg-destructive/10 shadow-none gap-1 font-bold">
                                                     <ArrowDownRight className="h-3 w-3" /> Menurun
                                                 </Badge>
                                             ) : item.delta > 0 ? (
-                                                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 shadow-none gap-1 font-bold">
+                                                <Badge className="bg-muted text-primary border-emerald-200 hover:bg-muted shadow-none gap-1 font-bold">
                                                     <ArrowUpRight className="h-3 w-3" /> Meningkat
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-100">
+                                                <Badge variant="outline" className="bg-muted text-primary border-border">
                                                     Stabil
                                                 </Badge>
                                             )}
@@ -295,18 +295,18 @@ export default function AdminAnalisisPenurunanPage() {
                 </CardContent>
             </Card>
 
-            <div className="flex flex-col md:flex-row items-center gap-4 text-[11px] text-slate-400 italic p-2 border-t mt-4">
+            <div className="flex flex-col md:flex-row items-center gap-4 text-[11px] text-muted-foreground italic p-2 border-t mt-4">
                 <div className="flex items-center gap-2">
-                    <Info className="h-3.5 w-3.5 text-blue-500" />
+                    <Info className="h-3.5 w-3.5 text-primary" />
                     <span>Analisis dihitung berdasarkan rata-rata nilai pengetahuan seluruh siswa di rombel terpilih.</span>
                 </div>
                 <div className="md:ml-auto flex items-center gap-4">
                     <div className="flex items-center gap-1.5">
-                        <div className="h-2 w-2 rounded-full bg-red-500" />
+                        <div className="h-2 w-2 rounded-full bg-destructive/100" />
                         <span>Kritis (Menurun)</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                        <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                        <div className="h-2 w-2 rounded-full bg-muted0" />
                         <span>Positif (Meningkat)</span>
                     </div>
                 </div>

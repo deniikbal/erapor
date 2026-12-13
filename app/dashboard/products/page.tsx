@@ -62,10 +62,10 @@ export default function ProductsPage() {
                     <p
                       className={`text-xs ${
                         product.status === 'In Stock'
-                          ? 'text-emerald-600'
+                          ? 'text-primary'
                           : product.status === 'Low Stock'
-                          ? 'text-yellow-600'
-                          : 'text-red-600'
+                          ? 'text-foreground'
+                          : 'text-destructive'
                       }`}
                     >
                       {product.status}

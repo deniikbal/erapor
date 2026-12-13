@@ -114,7 +114,7 @@ export default function AdminStatusPenilaianPage() {
     return (
         <div className="space-y-3">
             <div>
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Perkembangan Nilai</p>
+                <p className="text-[11px] tracking-wide text-muted-foreground">Perkembangan Nilai</p>
                 <h1 className="text-base font-semibold">Monitoring Status Penilaian Guru</h1>
               </div>
 
@@ -133,7 +133,7 @@ export default function AdminStatusPenilaianPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-8 bg-background border-input focus:ring-ring font-medium text-sm">
+                                <SelectTrigger id="class-select" className="h-11 bg-background border-input focus:ring-ring font-medium text-sm">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -160,11 +160,11 @@ export default function AdminStatusPenilaianPage() {
                     <Table className="mt-4 border rounded-md">
                         <TableHeader className="bg-muted/50">
                             <TableRow className="hover:bg-transparent border-none">
-                                <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center text-[9px] py-1.5">No</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[9px] py-1.5">Mata Pelajaran</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[9px] py-1.5">Guru Pengampu</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[9px] py-1.5">Rombel</TableHead>
-                                <TableHead className="text-muted-foreground font-medium p-0 text-center text-[9px] py-1.5" colSpan={2}>
+                                <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center text-[11px] py-1.5">No</TableHead>
+                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[11px] py-1.5">Mata Pelajaran</TableHead>
+                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[11px] py-1.5">Guru Pengampu</TableHead>
+                                <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1.5">Rombel</TableHead>
+                                <TableHead className="text-muted-foreground font-medium p-0 text-center text-[11px] py-1.5" colSpan={2}>
                                     <div className="border-b border-border py-0.5">Progres Nilai Rapor</div>
                                     <div className="grid grid-cols-2">
                                         <span className="py-0.5 border-r border-border">Angka</span>
@@ -205,7 +205,7 @@ export default function AdminStatusPenilaianPage() {
                                                     </span>
                                                 </div>
                                                 {item.nama_guru === '-' && (
-                                                    <span className="text-[9px] text-red-500 italic font-medium pl-4">
+                                                    <span className="text-[11px] text-destructive italic font-medium pl-4">
                                                         Mapping guru kosong
                                                     </span>
                                                 )}
@@ -213,12 +213,12 @@ export default function AdminStatusPenilaianPage() {
                                         </TableCell>
                                         <TableCell className="text-center border-r font-medium text-muted-foreground py-1.5 text-xs">{item.rombel}</TableCell>
                                         <TableCell className="p-0 border-r w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_nilai === item.total_siswa ? 'bg-emerald-50 text-emerald-700 font-medium border-y border-emerald-100' : 'bg-red-50 text-red-600 font-medium border-y border-red-100'}`}>
+                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_nilai === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-emerald-100' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
                                                 {item.count_nilai} / {item.total_siswa}
                                             </div>
                                         </TableCell>
                                         <TableCell className="p-0 w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_deskripsi === item.total_siswa ? 'bg-emerald-50 text-emerald-700 font-medium border-y border-emerald-100' : 'bg-red-50 text-red-600 font-medium border-y border-red-100'}`}>
+                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_deskripsi === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-emerald-100' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
                                                 {item.count_deskripsi} / {item.total_siswa}
                                             </div>
                                         </TableCell>
@@ -230,17 +230,17 @@ export default function AdminStatusPenilaianPage() {
                 </CardContent>
             </Card>
 
-            <div className="flex flex-wrap items-center gap-4 text-[10px] mt-2">
-                <div className="flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded-sm border border-emerald-100 shadow-sm">
-                    <div className="h-2 w-2 rounded-sm bg-emerald-500" />
-                    <span className="font-medium text-emerald-700">Sudah Lengkap</span>
+            <div className="flex flex-wrap items-center gap-4 text-[11px] mt-2">
+                <div className="flex items-center gap-1.5 bg-muted px-2 py-0.5 rounded-sm border border-emerald-100 shadow-sm">
+                    <div className="h-2 w-2 rounded-sm bg-muted0" />
+                    <span className="font-medium text-primary">Sudah Lengkap</span>
                 </div>
-                <div className="flex items-center gap-1.5 bg-red-50 px-2 py-0.5 rounded-sm border border-red-100 shadow-sm">
-                    <div className="h-2 w-2 rounded-sm bg-red-500" />
-                    <span className="font-medium text-red-700">Belum Lengkap</span>
+                <div className="flex items-center gap-1.5 bg-destructive/10 px-2 py-0.5 rounded-sm border border-destructive/40 shadow-sm">
+                    <div className="h-2 w-2 rounded-sm bg-destructive/100" />
+                    <span className="font-medium text-destructive">Belum Lengkap</span>
                 </div>
                 <div className="flex-1" />
-                <div className="text-[9px] text-muted-foreground italic">
+                <div className="text-[11px] text-muted-foreground italic">
                     * Data disinkronkan dengan tabel_nilaiakhir dan tabel_deskripsi
                 </div>
             </div>

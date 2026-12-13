@@ -212,7 +212,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-lg">
                     <img src="/erap-icon.png" alt="ERAP+" className="h-8 w-8" />
                     <div className="flex items-center">
-                        <span className="text-xl font-bold text-[#1e3a8a]">ERAP</span>
+                        <span className="text-xl font-bold text-primary">ERAP</span>
                         <span className="text-xl font-bold text-[#10b981]">+</span>
                     </div>
                 </Link>
@@ -247,15 +247,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                                                 asChild
                                                                 isActive={pathname === subItem.href}
                                                                 className={cn(
-                                                                    "relative transition-all duration-200",
-                                                                    pathname === subItem.href && "bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100"
+"relative transition-all duration-200",
+                                                                    pathname === subItem.href && "bg-muted text-primary font-semibold hover:bg-muted"
                                                                 )}
                                                             >
                                                                 <Link href={subItem.href}>
                                                                     {pathname === subItem.href && (
                                                                         <div className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-blue-600" />
                                                                     )}
-                                                                    <subItem.icon className={cn("h-4 w-4", pathname === subItem.href && "text-blue-600")} />
+                                                                    <subItem.icon className={cn("h-4 w-4", pathname === subItem.href && "text-primary")} />
                                                                     <span>{subItem.title}</span>
                                                                 </Link>
                                                             </SidebarMenuSubButton>
@@ -272,15 +272,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                             tooltip={item.title}
                                             isActive={pathname === item.href}
                                             className={cn(
-                                                "relative transition-all duration-200",
-                                                pathname === item.href && "bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100 hover:text-blue-800"
+"relative transition-all duration-200",
+                                                pathname === item.href && "bg-muted text-primary font-semibold hover:bg-muted hover:text-primary"
                                             )}
                                         >
                                             <Link href={item.href!}>
                                                 {pathname === item.href && (
                                                     <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-blue-600" />
                                                 )}
-                                                <item.icon className={cn("h-4 w-4", pathname === item.href && "text-blue-600")} />
+                                                <item.icon className={cn("h-4 w-4", pathname === item.href && "text-primary")} />
                                                 <span>{item.title}</span>
                                             </Link>
                                         </SidebarMenuButton>

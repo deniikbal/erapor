@@ -115,15 +115,15 @@ export default function PeringkatKelasPage() {
     const getRankIcon = (rank: number) => {
         if (rank === 1) return <Trophy className="h-4 w-4 text-yellow-500" />;
         if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
-        if (rank === 3) return <Medal className="h-4 w-4 text-amber-600" />;
+        if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
         return null;
     };
 
     const getRankBadge = (rank: number) => {
-        if (rank === 1) return "bg-yellow-50 text-yellow-700 border-yellow-200";
+        if (rank === 1) return "bg-muted text-foreground border-yellow-200";
         if (rank === 2) return "bg-background text-foreground border-border";
-        if (rank === 3) return "bg-amber-50 text-amber-700 border-amber-200";
-        return "bg-gray-50 text-gray-600 border-border";
+        if (rank === 3) return "bg-muted text-foreground border-border";
+        return "bg-muted text-foreground border-border";
     };
 
     if (loading) {
@@ -143,7 +143,7 @@ export default function PeringkatKelasPage() {
     }
 
     return (
-        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-slate-900">
+        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
             <div className="flex flex-col gap-1.5 pl-1">
                 <h1 className="text-base font-semibold">Peringkat Siswa (Rangking)
                 </h1>
@@ -155,7 +155,7 @@ export default function PeringkatKelasPage() {
                 <CardContent className="py-3 px-4">
                     <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="flex items-center gap-2">
-                            <Label htmlFor="class-select" className="text-[10px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                            <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
                                 <ChevronRight className="h-3 w-3 text-foreground" /> Pilih Kelas Perwalian
                             </Label>
                         </div>
@@ -165,7 +165,7 @@ export default function PeringkatKelasPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-8 bg-background border-input font-medium text-sm">
+                                <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -178,7 +178,7 @@ export default function PeringkatKelasPage() {
                             </Select>
                         </div>
                         {selectedClassId && (
-                           <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-medium bg-background px-3 py-1 rounded-sm border border-border">
+                           <div className="flex items-center gap-2 text-[11px] text-muted-foreground font-medium bg-background px-3 py-1 rounded-sm border border-border">
                                <Info className="h-3 w-3 text-muted-foreground" />
                                <span>E-Rapor menghitung total nilai akhir seluruh mata pelajaran yang sudah terisi.</span>
                            </div>
@@ -190,11 +190,11 @@ export default function PeringkatKelasPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <Card className="rounded-md border bg-card">
                     <CardContent className="pt-4 px-4 pb-4 flex items-center gap-3">
-                        <div className="p-2 bg-slate-200 rounded-lg">
-                            <User className="h-5 w-5 text-slate-800" />
+                        <div className="p-2 bg-muted rounded-lg">
+                            <User className="h-5 w-5 text-foreground" />
                         </div>
                         <div>
-                            <p className="text-[10px] text-muted-foreground font-medium tracking-normal">Total Siswa</p>
+                            <p className="text-[11px] text-muted-foreground font-medium tracking-normal">Total Siswa</p>
                             <p className="text-lg font-semibold">{rankingData.length}</p>
                         </div>
                     </CardContent>
@@ -205,7 +205,7 @@ export default function PeringkatKelasPage() {
                             <Star className="h-5 w-5 text-foreground" />
                         </div>
                         <div>
-                            <p className="text-[10px] text-foreground font-medium tracking-normal">Rerata Tertinggi</p>
+                            <p className="text-[11px] text-foreground font-medium tracking-normal">Rerata Tertinggi</p>
                             <p className="text-lg font-semibold">
                                 {rankingData.length > 0 ? rankingData[0].average : 0}
                             </p>
@@ -218,8 +218,8 @@ export default function PeringkatKelasPage() {
                             <Trophy className="h-5 w-5 text-foreground" />
                         </div>
                         <div className="min-w-0">
-                            <p className="text-[10px] text-foreground font-medium tracking-normal">Peringkat 1</p>
-                            <p className="text-sm font-semibold text-foreground truncate uppercase">
+                            <p className="text-[11px] text-foreground font-medium tracking-normal">Peringkat 1</p>
+                            <p className="text-sm font-semibold text-foreground truncate ">
                                 {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
                             </p>
                         </div>
@@ -231,7 +231,7 @@ export default function PeringkatKelasPage() {
                             <Medal className="h-5 w-5 text-foreground" />
                         </div>
                         <div>
-                            <p className="text-[10px] text-foreground font-medium tracking-normal">Capaian Kelas</p>
+                            <p className="text-[11px] text-foreground font-medium tracking-normal">Capaian Kelas</p>
                             <p className="text-lg font-semibold">
                                 {rankingData.length > 0 ? (rankingData.reduce((acc, curr) => acc + curr.average, 0) / rankingData.length).toFixed(1) : 0}
                             </p>
@@ -252,13 +252,13 @@ export default function PeringkatKelasPage() {
                             <Table className="border rounded-md border-collapse">
                                 <TableHeader className="bg-muted/50">
                                     <TableRow className="hover:bg-transparent border-none">
-                                        <TableHead className="text-muted-foreground font-semibold w-[50px] border-r border-border text-center sticky left-0 z-[10] bg-muted/50 py-1 md:py-2 text-[10px]">
+                                        <TableHead className="text-muted-foreground font-semibold w-[50px] border-r border-border text-center sticky left-0 z-[10] bg-muted/50 py-1 md:py-2 text-[11px]">
                                             Rank
                                         </TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border min-w-[200px] sticky left-[50px] z-[10] bg-muted/50 py-1 md:py-2 text-[10px]">
+                                        <TableHead className="text-muted-foreground font-semibold border-r border-border min-w-[200px] sticky left-[50px] z-[10] bg-muted/50 py-1 md:py-2 text-[11px]">
                                             Nama Siswa
                                         </TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center px-1 text-[10px]">
+                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center px-1 text-[11px]">
                                             NISN
                                         </TableHead>
                                         
@@ -266,7 +266,7 @@ export default function PeringkatKelasPage() {
                                         {subjects.map((sub) => (
                                             <TableHead 
                                                 key={sub.mata_pelajaran_id}
-                                                className="text-muted-foreground font-semibold border-r border-border text-center text-[9px] min-w-[50px] px-1"
+                                                className="text-muted-foreground font-semibold border-r border-border text-center text-[11px] min-w-[50px] px-1"
                                                 title={sub.nm_mapel}
                                             >
                                                 <div className="flex flex-col items-center leading-none">
@@ -275,8 +275,8 @@ export default function PeringkatKelasPage() {
                                             </TableHead>
                                         ))}
     
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center bg-muted/50 min-w-[70px] text-[10px]">Total</TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-border text-center bg-muted/50 min-w-[70px] text-[10px]">Rerata</TableHead>
+                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center bg-muted/50 min-w-[70px] text-[11px]">Total</TableHead>
+                                        <TableHead className="text-muted-foreground font-semibold border-border text-center bg-muted/50 min-w-[70px] text-[11px]">Rerata</TableHead>
                                     </TableRow>
                                 </TableHeader>
                             <TableBody>
@@ -304,12 +304,12 @@ export default function PeringkatKelasPage() {
                                         <TableRow 
                                             key={item.peserta_didik_id} 
                                             className={cn(
-                                                "hover:bg-muted/50 transition-colors",
+"hover:bg-muted/50 transition-colors",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background/50'
                                             )}
                                         >
                                             <TableCell className={cn(
-                                                "text-center font-semibold border-r sticky left-0 z-[5] w-[50px] py-1.5 text-[11px]",
+"text-center font-semibold border-r sticky left-0 z-[5] w-[50px] py-1.5 text-[11px]",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background'
                                             )}>
                                                 <div className="flex items-center justify-center gap-1 text-foreground">
@@ -320,12 +320,12 @@ export default function PeringkatKelasPage() {
                                                 </div>
                                             </TableCell>
                                             <TableCell className={cn(
-                                                "font-medium text-foreground border-r sticky left-[50px] z-[5] min-w-[200px] py-1.5 text-[11px]",
+"font-medium text-foreground border-r sticky left-[50px] z-[5] min-w-[200px] py-1.5 text-[11px]",
                                                 index % 2 === 0 ? 'bg-white' : 'bg-background'
                                             )}>
-                                                <span className="uppercase truncate block">{item.nm_siswa}</span>
+                                                <span className="truncate block">{item.nm_siswa}</span>
                                             </TableCell>
-                                            <TableCell className="text-center text-[10px] text-muted-foreground font-medium border-r border-border py-1.5">
+                                            <TableCell className="text-center text-[11px] text-muted-foreground font-medium border-r border-border py-1.5">
                                                 {item.nisn || '-'}
                                             </TableCell>
                                             
@@ -335,8 +335,8 @@ export default function PeringkatKelasPage() {
                                                     <TableCell 
                                                         key={sub.mata_pelajaran_id} 
                                                         className={cn(
-                                                            "text-center border-r border-border text-[11px] py-1.5",
-                                                            val && val < 75 ? "text-red-500 font-semibold" : "text-foreground font-medium"
+"text-center border-r border-border text-[11px] py-1.5",
+                                                            val && val < 75 ? "text-destructive font-semibold" : "text-foreground font-medium"
                                                         )}
                                                     >
                                                         {val ?? '-'}
@@ -361,7 +361,7 @@ export default function PeringkatKelasPage() {
 
 
             
-            <div className="text-[11px] text-gray-400 italic flex items-center gap-1.5 px-1">
+            <div className="text-[11px] text-muted-foreground italic flex items-center gap-1.5 px-1">
                 <ChevronRight className="h-3 w-3" />
                 <span>Catatan: Kolom mata pelajaran menggunakan nama singkatan/pendek. Arahkan kursor ke judul kolom untuk melihat nama lengkap mata pelajaran.</span>
             </div>

@@ -161,8 +161,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold">
           <img src="/erap-icon.png" alt="ERAP+" className="h-8 w-8" />
           <div className="flex items-center">
-            <span className="text-xl font-bold text-[#1e3a8a]">ERAP</span>
-            <span className="text-xl font-bold text-[#1e3a8a] tracking-tight">+</span>
+            <span className="text-xl font-bold text-primary">ERAP</span>
+            <span className="text-xl font-bold text-primary tracking-tight">+</span>
           </div>
         </Link>
       </div>

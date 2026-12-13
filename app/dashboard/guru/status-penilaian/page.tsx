@@ -136,7 +136,7 @@ export default function StatusPenilaianPage() {
                     <div className="flex flex-col md:flex-row md:items-center gap-4">
                         <div className="flex items-center gap-2 min-w-[120px]">
                             <Search className="h-3.5 w-3.5 text-muted-foreground" />
-                            <Label htmlFor="class-select" className="text-xs font-medium text-gray-500 uppercase">
+                            <Label htmlFor="class-select" className="text-xs font-medium text-muted-foreground ">
                                 Pilih Kelas
                             </Label>
                         </div>
@@ -146,7 +146,7 @@ export default function StatusPenilaianPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-8 bg-white border-input text-xs text-foreground font-semibold">
+                                <SelectTrigger id="class-select" className="h-11 bg-white border-input text-xs text-foreground font-semibold">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -177,7 +177,7 @@ export default function StatusPenilaianPage() {
                                 <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border">Mata Pelajaran</TableHead>
                                 <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border">Guru Pengampu</TableHead>
                                 <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border text-center">Rombel</TableHead>
-                                <TableHead className="text-muted-foreground font-medium p-0 text-[10px] text-center" colSpan={2}>
+                                <TableHead className="text-muted-foreground font-medium p-0 text-[11px] text-center" colSpan={2}>
                                     <div className="border-b border-border py-1">Kelengkapan Data Nilai</div>
                                     <div className="grid grid-cols-2">
                                         <span className="py-1 border-r border-border">Nilai Pengetahuan</span>
@@ -206,8 +206,8 @@ export default function StatusPenilaianPage() {
                                 </TableRow>
                             ) : (
                                 statusData.map((item, index) => (
-                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-muted/50 transition-colors border-b-slate-100 h-10">
-                                        <TableCell className="text-center font-medium text-muted-foreground text-[10px] border-r py-1">{index + 1}</TableCell>
+                                    <TableRow key={item.mata_pelajaran_id} className="hover:bg-muted/50 transition-colors border-b-border h-10">
+                                        <TableCell className="text-center font-medium text-muted-foreground text-[11px] border-r py-1">{index + 1}</TableCell>
                                         <TableCell className="font-medium text-foreground text-[11px] border-r py-1">{item.nm_mapel}</TableCell>
                                         <TableCell className="border-r py-1">
                                             <div className="flex flex-col gap-0.5">
@@ -219,14 +219,14 @@ export default function StatusPenilaianPage() {
                                                 </div>
                                             </div>
                                         </TableCell>
-                                        <TableCell className="text-center border-r py-1 font-medium text-muted-foreground text-[10px]">{item.rombel}</TableCell>
+                                        <TableCell className="text-center border-r py-1 font-medium text-muted-foreground text-[11px]">{item.rombel}</TableCell>
                                         <TableCell className="p-0 border-r w-[110px]">
-                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_nilai === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_nilai === item.total_siswa ? 'bg-muted text-primary' : 'bg-destructive/10 text-destructive'}`}>
                                                 {item.count_nilai} / {item.total_siswa}
                                             </div>
                                         </TableCell>
                                         <TableCell className="p-0 w-[110px]">
-                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_deskripsi === item.total_siswa ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                                            <div className={`flex items-center justify-center h-10 text-[11px] font-medium ${item.count_deskripsi === item.total_siswa ? 'bg-muted text-primary' : 'bg-destructive/10 text-destructive'}`}>
                                                 {item.count_deskripsi} / {item.total_siswa}
                                             </div>
                                         </TableCell>

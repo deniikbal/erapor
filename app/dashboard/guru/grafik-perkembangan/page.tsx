@@ -249,7 +249,7 @@ export default function GrafikPerkembanganPage() {
                         </p>
                     </div>
 
-                    <TabsList className="flex w-fit bg-slate-100/50 p-1 border border-border rounded-lg shrink-0">
+                    <TabsList className="flex w-fit bg-muted/50 p-1 border border-border rounded-lg shrink-0">
                         <TabsTrigger 
                             value="per-siswa" 
                             className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=inactive]:text-muted-foreground text-[11px] h-8 px-3 rounded-md flex items-center gap-1.5"
@@ -270,14 +270,14 @@ export default function GrafikPerkembanganPage() {
                         <CardContent className="py-3 px-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="class-select" className="text-[10px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                                    <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
                                         <Users className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
                                     </Label>
                                     <Select
                                         value={selectedClassId}
                                         onValueChange={setSelectedClassId}
                                     >
-                                        <SelectTrigger id="class-select" className="h-8 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder="Pilih kelas..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -291,7 +291,7 @@ export default function GrafikPerkembanganPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="student-select" className="text-[10px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                                    <Label htmlFor="student-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
                                         <User className="h-3 w-3 text-foreground" /> Pilih Peserta Didik
                                     </Label>
                                     <Select
@@ -299,7 +299,7 @@ export default function GrafikPerkembanganPage() {
                                         onValueChange={setSelectedStudentId}
                                         disabled={loadingStudents}
                                     >
-                                        <SelectTrigger id="student-select" className="h-8 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="student-select" className="h-11 bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder={loadingStudents ? "Memuat siswa..." : "Pilih siswa..."} />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -336,7 +336,7 @@ export default function GrafikPerkembanganPage() {
                                     <Skeleton className="h-full w-full" />
                                 </div>
                             ) : chartData.length === 0 ? (
-                                <div className="flex flex-col items-center justify-center h-[400px] text-muted-foreground bg-gray-50/50 rounded-lg border-2 border-dashed border-gray-200">
+                                <div className="flex flex-col items-center justify-center h-[400px] text-muted-foreground bg-muted/50 rounded-lg border-2 border-dashed border-border">
                                     <p>Tidak ada data nilai untuk siswa ini</p>
                                 </div>
                             ) : (
@@ -414,20 +414,20 @@ export default function GrafikPerkembanganPage() {
                                 <Table className="border rounded-md">
                                     <TableHeader className="bg-muted/50">
                                         <TableRow className="hover:bg-transparent border-none">
-                                            <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[10px] font-semibold" rowSpan={2}>No</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[10px] font-semibold" rowSpan={2}>Mata Pelajaran</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px] font-semibold" rowSpan={2}>No</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px] font-semibold" rowSpan={2}>Mata Pelajaran</TableHead>
                                             <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={semesters.length + 2}>
-                                                <div className="py-1 uppercase text-[9px] font-semibold">Statistik Nilai Per Semester</div>
+                                                <div className="py-1 text-[11px] font-semibold">Statistik Nilai Per Semester</div>
                                             </TableHead>
                                         </TableRow>
                                         <TableRow className="hover:bg-transparent border-none bg-muted/50">
                                             {semesters.map((sem) => (
-                                                <TableHead key={sem.id} className="text-muted-foreground font-medium border-r border-border text-center text-[9px] py-1">
+                                                <TableHead key={sem.id} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">
                                                     {sem.name.replace('Semester ', 'Smt. ')}
                                                 </TableHead>
                                             ))}
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[9px] py-1">Rata-Rata</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium text-center text-[9px] py-1">Tren</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Rata-Rata</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Tren</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -451,7 +451,7 @@ export default function GrafikPerkembanganPage() {
                                                     {semesters.map((sem) => (
                                                         <TableCell key={sem.id} className="text-center border-r border-border py-1.5 text-[11px] font-medium">
                                                             {item[sem.id] !== undefined ? (
-                                                                <span className={item[sem.id] < 75 ? 'text-red-600 font-medium' : 'text-foreground'}>
+                                                                <span className={item[sem.id] < 75 ? 'text-destructive font-medium' : 'text-foreground'}>
                                                                     {Number(item[sem.id]).toFixed(1)}
                                                                 </span>
                                                             ) : '-'}
@@ -462,7 +462,7 @@ export default function GrafikPerkembanganPage() {
                                                     </TableCell>
                                                     <TableCell className="text-center py-1.5 text-[11px]">
                                                         {(() => {
-                                                            if (semesters.length < 2) return <span className="text-slate-300">-</span>;
+                                                            if (semesters.length < 2) return <span className="text-muted-foreground">-</span>;
                                                             
                                                             const lastSemId = semesters[semesters.length - 1].id;
                                                             const prevSemId = semesters[semesters.length - 2].id;
@@ -470,23 +470,23 @@ export default function GrafikPerkembanganPage() {
                                                             const lastVal = item[lastSemId];
                                                             const prevVal = item[prevSemId];
                                                             
-                                                            if (lastVal === undefined || prevVal === undefined) return <span className="text-slate-300">-</span>;
+                                                            if (lastVal === undefined || prevVal === undefined) return <span className="text-muted-foreground">-</span>;
                                                             
                                                             const diff = lastVal - prevVal;
                                                             
                                                             if (diff > 0) return (
-                                                                <div className="flex items-center justify-center gap-0.5 text-emerald-700 font-medium">
+                                                                <div className="flex items-center justify-center gap-0.5 text-primary font-medium">
                                                                     <ArrowUpRight className="h-3 w-3" />
                                                                     <span>+{diff.toFixed(1)}</span>
                                                                 </div>
                                                             );
                                                             if (diff < 0) return (
-                                                                <div className="flex items-center justify-center gap-0.5 text-red-600 font-medium">
+                                                                <div className="flex items-center justify-center gap-0.5 text-destructive font-medium">
                                                                     <ArrowDownRight className="h-3 w-3" />
                                                                     <span>{diff.toFixed(1)}</span>
                                                                 </div>
                                                             );
-                                                            return <Minus className="h-3 w-3 mx-auto text-slate-300" />;
+                                                            return <Minus className="h-3 w-3 mx-auto text-muted-foreground" />;
                                                         })()}
                                                     </TableCell>
                                                 </TableRow>
@@ -504,14 +504,14 @@ export default function GrafikPerkembanganPage() {
                         <CardContent className="py-3 px-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="class-select-mapel" className="text-[10px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                                    <Label htmlFor="class-select-mapel" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
                                         <Users className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
                                     </Label>
                                     <Select
                                         value={selectedClassId}
                                         onValueChange={setSelectedClassId}
                                     >
-                                        <SelectTrigger id="class-select-mapel" className="h-8 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="class-select-mapel" className="h-11 bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder="Pilih kelas..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -525,7 +525,7 @@ export default function GrafikPerkembanganPage() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="subject-select" className="text-[10px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                                    <Label htmlFor="subject-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
                                         <BookOpen className="h-3.5 w-3.5 text-foreground" /> Pilih Mata Pelajaran
                                     </Label>
                                     <Select
@@ -533,7 +533,7 @@ export default function GrafikPerkembanganPage() {
                                         onValueChange={setSelectedSubjectId}
                                         disabled={loadingStudents}
                                     >
-                                        <SelectTrigger id="subject-select" className="h-8 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="subject-select" className="h-11 bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder={loadingStudents ? "Memuat mapel..." : "Pilih mapel..."} />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -552,49 +552,49 @@ export default function GrafikPerkembanganPage() {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                         <Card 
                             className={cn(
-                                "border transition-all cursor-pointer",
+"border transition-all cursor-pointer",
                                 mapelFilter === 'all' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('all')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[10px] font-medium tracking-normal", mapelFilter === 'all' ? "text-slate-300" : "text-muted-foreground")}>Total Siswa</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'all' ? "text-muted-foreground" : "text-muted-foreground")}>Total Siswa</p>
                                 <p className="text-lg font-semibold">{analysisMapel.length}</p>
                             </CardContent>
                         </Card>
                         <Card 
                             className={cn(
-                                "border transition-all cursor-pointer",
+"border transition-all cursor-pointer",
                                 mapelFilter === 'down' ? "bg-destructive/10 ring-2 ring-destructive ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('down')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[10px] font-medium tracking-normal", mapelFilter === 'down' ? "text-red-100" : "text-red-600")}>Siswa Menurun</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'down' ? "text-red-100" : "text-destructive")}>Siswa Menurun</p>
                                 <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta < 0).length}</p>
                             </CardContent>
                         </Card>
                         <Card 
                             className={cn(
-                                "border transition-all cursor-pointer",
-                                mapelFilter === 'up' ? "bg-emerald-100 ring-2 ring-emerald-600 ring-offset-1" : "bg-card"
+"border transition-all cursor-pointer",
+                                mapelFilter === 'up' ? "bg-muted ring-2 ring-emerald-600 ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('up')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[10px] font-medium tracking-normal", mapelFilter === 'up' ? "text-emerald-100" : "text-emerald-700")}>Siswa Meningkat</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'up' ? "text-emerald-100" : "text-primary")}>Siswa Meningkat</p>
                                 <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta > 0).length}</p>
                             </CardContent>
                         </Card>
                         <Card 
                             className={cn(
-                                "border transition-all cursor-pointer",
-                                mapelFilter === 'stable' ? "bg-[#E6F4EA] ring-2 ring-ring ring-offset-1" : "bg-card"
+"border transition-all cursor-pointer",
+                                mapelFilter === 'stable' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('stable')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[10px] font-medium tracking-normal", mapelFilter === 'stable' ? "text-foreground" : "text-foreground")}>Siswa Stabil</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'stable' ? "text-foreground" : "text-foreground")}>Siswa Stabil</p>
                                 <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta === 0).length}</p>
                             </CardContent>
                         </Card>
@@ -607,7 +607,7 @@ export default function GrafikPerkembanganPage() {
                                 <div className="flex flex-col">
                                     <span>Detil Perkembangan Per Siswa: {subjects.find(s => s.mata_pelajaran_id === selectedSubjectId)?.nm_mapel || ''}</span>
                                     {analysisTeacher && (
-                                        <span className="text-[10px] font-medium opacity-80 mt-0.5 capitalize">Guru: {analysisTeacher.toLowerCase()}</span>
+                                        <span className="text-[11px] font-medium opacity-80 mt-0.5 capitalize">Guru: {analysisTeacher.toLowerCase()}</span>
                                     )}
                                 </div>
                             </CardTitle>
@@ -617,16 +617,16 @@ export default function GrafikPerkembanganPage() {
                                 <Table className="border rounded-md">
                                     <TableHeader className="bg-muted/50">
                                         <TableRow className="hover:bg-transparent border-none">
-                                            <TableHead className="w-[50px] text-center font-medium text-muted-foreground text-[10px] py-1.5 border-r border-border font-semibold">No</TableHead>
-                                            <TableHead className="font-medium text-muted-foreground text-[10px] py-1.5 border-r border-border font-semibold">Nama Siswa</TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[10px] py-1.5 border-r border-border font-semibold">
+                                            <TableHead className="w-[50px] text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">No</TableHead>
+                                            <TableHead className="font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">Nama Siswa</TableHead>
+                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">
                                                 {analysisSemesters?.previous?.name || 'Semester Lalu'}
                                             </TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[10px] py-1.5 border-r border-border font-semibold">
+                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">
                                                 {analysisSemesters?.current?.name || 'Semester Sekarang'}
                                             </TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[10px] py-1.5 border-r border-border font-semibold">Selisih</TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[10px] py-1.5 font-semibold w-[120px]">Status</TableHead>
+                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">Selisih</TableHead>
+                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 font-semibold w-[120px]">Status</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -662,32 +662,32 @@ export default function GrafikPerkembanganPage() {
                                                 }
 
                                                 return filteredData.map((item, index) => (
-                                                    <TableRow key={item.peserta_didik_id} className="hover:bg-background transition-colors border-b-slate-100">
-                                                        <TableCell className="text-center font-medium text-muted-foreground py-1.5 text-[10px]">{index + 1}</TableCell>
+                                                    <TableRow key={item.peserta_didik_id} className="hover:bg-background transition-colors border-b-border">
+                                                        <TableCell className="text-center font-medium text-muted-foreground py-1.5 text-[11px]">{index + 1}</TableCell>
                                                         <TableCell className="font-medium text-foreground py-1.5 text-[11px]">{item.nm_siswa}</TableCell>
                                                         <TableCell className="text-center font-medium text-muted-foreground py-1.5 text-[11px]">{item.nilai_prev ?? '-'}</TableCell>
                                                         <TableCell className="text-center font-medium text-foreground py-1.5 text-[11px]">{item.nilai_cur ?? '-'}</TableCell>
                                                         <TableCell className={cn(
-                                                            "text-center font-semibold py-1.5 text-[11px]",
-                                                            item.delta === null ? "text-slate-300" :
-                                                            item.delta < 0 ? "text-red-600" : 
-                                                            item.delta > 0 ? "text-emerald-700" : "text-muted-foreground"
+"text-center font-semibold py-1.5 text-[11px]",
+                                                            item.delta === null ? "text-muted-foreground" :
+                                                            item.delta < 0 ? "text-destructive" : 
+                                                            item.delta > 0 ? "text-primary" : "text-muted-foreground"
                                                         )}>
                                                             {item.delta !== null ? (item.delta > 0 ? `+${item.delta}` : item.delta) : '-'}
                                                         </TableCell>
                                                         <TableCell className="text-center py-1.5">
                                                             {item.delta === null ? (
-                                                                <Badge variant="outline" className="text-muted-foreground opacity-50 text-[9px] h-5 px-1.5">N/A</Badge>
+                                                                <Badge variant="outline" className="text-muted-foreground opacity-50 text-[11px] h-5 px-1.5">N/A</Badge>
                                                             ) : item.delta < 0 ? (
-                                                                <Badge className="bg-red-100 text-red-700 border-red-200 shadow-none gap-1 font-medium text-[9px] h-5 px-1.5">
+                                                                <Badge className="bg-destructive/10 text-destructive border-destructive/40 shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
                                                                     <ArrowDownRight className="h-2.5 w-2.5" /> Turun
                                                                 </Badge>
                                                             ) : item.delta > 0 ? (
-                                                                <Badge className="bg-emerald-100 text-emerald-700 border-emerald-200 shadow-none gap-1 font-medium text-[9px] h-5 px-1.5">
+                                                                <Badge className="bg-muted text-primary border-emerald-200 shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
                                                                     <ArrowUpRight className="h-2.5 w-2.5" /> Naik
                                                                 </Badge>
                                                             ) : (
-                                                                <Badge variant="outline" className="text-muted-foreground font-medium border-input text-[9px] h-5 px-1.5">Stabil</Badge>
+                                                                <Badge variant="outline" className="text-muted-foreground font-medium border-input text-[11px] h-5 px-1.5">Stabil</Badge>
                                                             )}
                                                         </TableCell>
                                                     </TableRow>

@@ -73,7 +73,7 @@ export default function DataSekolahPage() {
 
   const InfoItem = ({ label, value }: { label: string; value: string | null }) => (
     <div className="space-y-0.5">
-      <p className="text-[10px] text-muted-foreground">{label}</p>
+      <p className="text-[11px] text-muted-foreground">{label}</p>
       <p className="text-xs font-medium text-foreground">{value || '-'}</p>
     </div>
   );
@@ -83,9 +83,9 @@ export default function DataSekolahPage() {
       <div className="space-y-3 pb-4">
         <Skeleton className="h-4 w-40" />
         <div className="rounded-md border bg-card p-4 space-y-3 animate-pulse">
-          <Skeleton className="h-4 w-32 bg-slate-100" />
-          <Skeleton className="h-10 w-full bg-slate-50" />
-          <Skeleton className="h-10 w-full bg-slate-50" />
+          <Skeleton className="h-4 w-32 bg-muted" />
+          <Skeleton className="h-10 w-full bg-muted" />
+          <Skeleton className="h-10 w-full bg-muted" />
         </div>
       </div>
     );
@@ -108,7 +108,7 @@ export default function DataSekolahPage() {
 
       {/* ── Header ── */}
       <div>
-        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Referensi</p>
+        <p className="text-[11px] tracking-wide text-muted-foreground">Referensi</p>
         <h1 className="text-base font-semibold">Data Sekolah</h1>
       </div>
 
@@ -133,7 +133,7 @@ export default function DataSekolahPage() {
         </div>
         <div className="p-4 space-y-4">
           {/* Alamat */}
-          <div className="rounded-lg bg-slate-50 px-4 py-3">
+          <div className="rounded-lg bg-muted px-4 py-3">
             <InfoItem label="Alamat Lengkap" value={sekolah.alamat} />
           </div>
           <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -146,9 +146,9 @@ export default function DataSekolahPage() {
 
           {/* divider */}
           <div className="flex items-center gap-2">
-            <div className="h-px flex-1 bg-slate-100" />
-            <span className="text-[9px] font-bold tracking-wide text-slate-300">Informasi Kontak</span>
-            <div className="h-px flex-1 bg-slate-100" />
+            <div className="h-px flex-1 bg-muted" />
+            <span className="text-[11px] font-bold tracking-wide text-muted-foreground">Informasi Kontak</span>
+            <div className="h-px flex-1 bg-muted" />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -158,7 +158,7 @@ export default function DataSekolahPage() {
               { icon: Mail, label: 'Email', value: sekolah.email },
               { icon: Globe, label: 'Website', value: sekolah.website },
             ].map((item) => (
-              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-blue-50 bg-slate-50/50 p-3">
+              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-blue-50 bg-muted/50 p-3">
                 <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
                 <InfoItem label={item.label} value={item.value} />
               </div>
@@ -178,7 +178,7 @@ export default function DataSekolahPage() {
             onClick={handleEditClick}
             size="sm"
             variant="outline"
-            className="h-7 gap-1.5 border-input px-3 text-[10px] font-bold text-foreground hover:bg-accent uppercase"
+            className="h-11 gap-1.5 border-input px-3 text-[11px] font-bold text-foreground hover:bg-accent "
           >
             <Pencil className="h-3 w-3" />
             Edit Data

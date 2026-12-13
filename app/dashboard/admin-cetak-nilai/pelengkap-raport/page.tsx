@@ -307,7 +307,7 @@ export default function AdminPelengkapRaportPage() {
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
                     <div className="h-6 w-1 bg-primary rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-foreground uppercase">
+                    <h1 className="text-lg font-bold tracking-tight text-foreground ">
                         Cetak Pelengkap Raport
                     </h1>
                 </div>
@@ -446,11 +446,11 @@ export default function AdminPelengkapRaportPage() {
                             <Table>
                                 <TableHeader className="bg-muted/50">
                                     <TableRow className="hover:bg-transparent border-none">
-                                         <TableHead className="text-muted-foreground font-bold w-[50px]  text-center uppercase text-[10px] py-1.5 px-2">No</TableHead>
-                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3">Nama Lengkap</TableHead>
-                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3">NIS</TableHead>
-                                         <TableHead className="text-muted-foreground font-bold  uppercase text-[10px] py-1.5 px-3 text-center">Kelas</TableHead>
-                                         <TableHead className="text-muted-foreground font-bold w-[120px] text-right uppercase text-[10px] py-1.5 px-3">Aksi</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold w-[50px]  text-center text-[11px] py-1.5 px-2">No</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  text-[11px] py-1.5 px-3">Nama Lengkap</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  text-[11px] py-1.5 px-3">NIS</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold  text-[11px] py-1.5 px-3 text-center">Kelas</TableHead>
+                                         <TableHead className="text-muted-foreground font-bold w-[120px] text-right text-[11px] py-1.5 px-3">Aksi</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -473,7 +473,7 @@ export default function AdminPelengkapRaportPage() {
                                                     <Button
                                                         onClick={() => handleGeneratePDF(siswa)}
                                                         size="sm"
-                                                        className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-[11px]"
+                                                        className="h-11 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-[11px]"
                                                         disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                     >
                                                         {generatingPdf === siswa.peserta_didik_id ? (

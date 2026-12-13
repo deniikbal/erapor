@@ -84,7 +84,7 @@ export default function PeringkatLaluPage() {
     return (
         <div className="space-y-3 pb-4">
             <div>
-                <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Perkembangan Nilai</p>
+                <p className="text-[11px] tracking-wide text-muted-foreground">Perkembangan Nilai</p>
                 <h1 className="text-base font-semibold">Peringkat Semester Lalu</h1>
             </div>
 
@@ -112,7 +112,7 @@ export default function PeringkatLaluPage() {
                     <div className="flex items-center gap-2">
                         <Label className="text-[11px] text-muted-foreground">Kelas Sekarang</Label>
                         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger className="h-8 w-40 text-xs">
+                            <SelectTrigger className="h-11 w-40 text-xs">
                                 <SelectValue placeholder="Pilih kelas" />
                             </SelectTrigger>
                             <SelectContent>
@@ -156,7 +156,7 @@ export default function PeringkatLaluPage() {
                                     </TableCell>
                                     <TableCell className="text-center">
                                         {s.peringkat ? (
-                                            <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[10px] tabular-nums">
+                                            <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[11px] tabular-nums">
                                                 {s.peringkat} / {s.jumlah_siswa}
                                             </Badge>
                                         ) : (

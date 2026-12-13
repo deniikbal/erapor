@@ -46,7 +46,7 @@ export default async function DebugLogin() {
             <div className="p-8 space-y-4">
                 <h1 className="text-2xl font-bold">🔍 Debug Login</h1>
 
-                <div className="bg-gray-100 p-4 rounded space-y-2">
+                <div className="bg-muted p-4 rounded space-y-2">
                     <p><strong>Username:</strong> {user.userid}</p>
                     <p><strong>Nama:</strong> {user.nama}</p>
                     <p><strong>Level:</strong> {user.level}</p>
@@ -56,7 +56,7 @@ export default async function DebugLogin() {
                     <p className="text-lg mt-4"><strong>Test Result:</strong> {testResult}</p>
                 </div>
 
-                <div className="bg-blue-50 border border-blue-200 p-4 rounded">
+                <div className="bg-muted border border-border p-4 rounded">
                     <p className="font-mono text-sm">Password Hash: {user.password.substring(0, 50)}...</p>
                     {user.salt && <p className="font-mono text-sm">Salt: {user.salt.substring(0, 20)}...</p>}
                 </div>
@@ -66,7 +66,7 @@ export default async function DebugLogin() {
         return (
             <div className="p-8">
                 <h1 className="text-2xl font-bold mb-4">❌ Error</h1>
-                <pre className="bg-red-50 p-4 rounded">{JSON.stringify(error, null, 2)}</pre>
+                <pre className="bg-destructive/10 p-4 rounded">{JSON.stringify(error, null, 2)}</pre>
             </div>
         );
     }
