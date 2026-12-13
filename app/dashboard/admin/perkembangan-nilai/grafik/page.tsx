@@ -79,12 +79,12 @@ interface SemesterInfo {
 }
 
 const COLORS = [
-    '#3b82f6', // Smt 1 (Blue)
-    '#ef4444', // Smt 2 (Red)
-    '#10b981', // Smt 3 (Green)
-    '#60a5fa', // Smt 4 (Light Blue)
-    '#f59e0b', // Smt 5 (Yellow)
-    '#8b5cf6', // Smt 6 (Purple)
+    'hsl(138 68% 22%)',
+    'hsl(138 68% 30%)',
+    'hsl(138 60% 38%)',
+    'hsl(138 50% 46%)',
+    'hsl(138 40% 56%)',
+    'hsl(138 30% 66%)',
 ];
 
 export default function AdminGrafikPerkembanganPage() {
@@ -340,29 +340,29 @@ export default function AdminGrafikPerkembanganPage() {
                                             data={chartData}
                                             margin={{ top: 20, right: 20, bottom: 20, left: 0 }}
                                         >
-                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                                             <XAxis 
                                                 dataKey="subject" 
-                                                tick={{ fontSize: 10, fontWeight: 500, fill: '#64748b' }} 
+                                                tick={{ fontSize: 10, fontWeight: 500, fill: 'hsl(var(--muted-foreground))' }} 
                                                 interval={0}
-                                                axisLine={{ stroke: '#cbd5e1' }}
+                                                axisLine={{ stroke: 'hsl(var(--border))' }}
                                             />
                                             <YAxis 
                                                 domain={[0, 100]} 
                                                 ticks={[0, 20, 40, 60, 80, 100]}
-                                                tick={{ fontSize: 12, fontWeight: 600, fill: '#64748b' }}
-                                                label={{ value: 'Nilai Rapor', angle: -90, position: 'insideLeft', offset: 10, fontSize: 12, fontWeight: 500, fill: '#65a30d' }}
-                                                axisLine={{ stroke: '#cbd5e1' }}
+                                                tick={{ fontSize: 12, fontWeight: 600, fill: 'hsl(var(--muted-foreground))' }}
+                                                label={{ value: 'Nilai Rapor', angle: -90, position: 'insideLeft', offset: 10, fontSize: 12, fontWeight: 500, fill: 'hsl(var(--primary))' }}
+                                                axisLine={{ stroke: 'hsl(var(--border))' }}
                                             />
                                             <Tooltip 
                                                 contentStyle={{ 
                                                     borderRadius: '12px', 
-                                                    border: '1px solid #e2e8f0', 
+                                                    border: '1px solid hsl(var(--border))', 
                                                     boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
                                                     fontSize: '12px',
                                                     fontWeight: 'bold'
                                                 }}
-                                                cursor={{ fill: '#f1f5f9' }}
+                                                cursor={{ fill: 'hsl(var(--muted))' }}
                                             />
                                             <Legend 
                                                 verticalAlign="bottom" 
@@ -386,9 +386,9 @@ export default function AdminGrafikPerkembanganPage() {
                                                 type="monotone" 
                                                 dataKey="average" 
                                                 name="Rata-Rata"
-                                                stroke="#65a30d" 
+                                                stroke="hsl(var(--primary))" 
                                                 strokeWidth={4} 
-                                                dot={{ fill: '#65a30d', r: 5, strokeWidth: 2, stroke: '#fff' }}
+                                                dot={{ fill: 'hsl(var(--primary))', r: 5, strokeWidth: 2, stroke: '#fff' }}
                                                 activeDot={{ r: 7, strokeWidth: 2, stroke: '#fff' }}
                                             />
                                         </ComposedChart>

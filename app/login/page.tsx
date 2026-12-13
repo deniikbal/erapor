@@ -112,7 +112,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-white overflow-hidden relative font-sans">
       {/* Kolom kiri: foto sekolah, hanya desktop */}
-      <div className="hidden lg:flex lg:flex-[2.5] relative bg-[#f8fafc] border-r border-border items-center justify-center p-8">
+      <div className="hidden lg:flex lg:flex-[2.5] relative bg-muted border-r border-border items-center justify-center p-8">
         <div className="relative w-full h-full max-h-[85vh] rounded-md overflow-hidden border border-border">
           <img
             src="/img/login.jpeg"

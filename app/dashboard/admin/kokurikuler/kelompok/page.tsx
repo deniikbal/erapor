@@ -770,7 +770,7 @@ export default function KelompokKokurikulerPage() {
 
                 <div className="border border-border rounded-sm overflow-hidden shadow-sm shadow-blue-50/50">
                   <Table className="relative">
-                    <TableHeader className="bg-[#0f172a] sticky top-0 z-10">
+                    <TableHeader className="bg-foreground sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
                         <TableHead className="text-white font-bold text-[11px] h-9 text-center w-10 border-r border-white/5 ">No</TableHead>
                         <TableHead className="text-white font-bold text-[11px] h-9 w-32 border-r border-white/5 ">Tema</TableHead>
@@ -981,7 +981,7 @@ export default function KelompokKokurikulerPage() {
 
                 <div className="border border-border rounded-sm overflow-hidden max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-slate-200 shadow-sm transition-all hover:border-border">
                   <Table className="relative">
-                    <TableHeader className="bg-[#0f172a] sticky top-0 z-10">
+                    <TableHeader className="bg-foreground sticky top-0 z-10">
                       <TableRow className="hover:bg-transparent border-none">
                         <TableHead className="text-white font-bold text-[11px] h-8 text-center w-10 border-r border-white/5 ">No</TableHead>
                         <TableHead className="text-white font-bold text-[11px] h-8 border-r border-white/5 ">Nama Siswa</TableHead>
