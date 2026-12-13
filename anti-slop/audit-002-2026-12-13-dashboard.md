@@ -45,3 +45,45 @@ Urutan perbaikan yang disarankan: 1, 3, 2, 4, lalu 5 sampai 9.
 
 - [CONFIRM] Seluruh angka pada laporan ini diukur di harness, bukan halaman signed-in. Perlu satu tangkapan layar dashboard setelah login untuk memastikan spacing akhir dan warna chip level sama dengan harness.
 - [CONFIRM] Temuan 1 baris "Tidak dapat memuat status sinkronisasi." terukur 1.00:1 pada harness; kemungkinan kelas `text-destructive` tidak ikut ter-generate di chunk CSS yang dipakai harness. Perlu dicek di halaman asli apakah teks ini benar-benar tidak terbaca.
+
+## Hasil perbaikan (temuan 1-9, 2026-12-13)
+
+File diubah: `app/dashboard/page.tsx`, `app/globals.css`, `components/ui/sidebar.tsx`.
+
+| No | Tindakan |
+|---|---|
+| 1 | `--muted-foreground` digelapkan dari `45.1%` ke `40%`; `text-slate-400/500` dihapus seluruhnya (0 sisa); `--destructive` digelapkan dari `84.2% 60.2%` ke `72% 45%` karena merah lama hanya 3.78:1 di atas putih; semua teks 9-10px dinaikkan |
+| 2 | Item sidebar `h-8` -> `h-11`, trigger sidebar `h-7 w-7` -> `h-11 w-11` (di `components/ui/sidebar.tsx`), tombol "Sinkron sekarang" `h-7` -> `h-11`, tautan inline dapat `min-h-[44px]`, kartu akses cepat `min-h-[44px]` |
+| 3 | Statistik dapat `statsError` + Alert `role="alert"` berisi "Jumlah siswa, guru, dan kelas gagal dimuat." dan tombol "Coba lagi" yang memanggil ulang `fetchStats` (diubah jadi `useCallback`); respons `!ok` kini juga dianggap gagal, bukan hanya exception |
+| 4 | `h1` = "Dashboard" 20px; nama pengguna dan levelnya pindah ke baris deskripsi, bukan lagi menjadi judul |
+| 5 | Semester hardcoded "2025/2026 Genap" diganti `activeSemester?.nama_semester` |
+| 6 | 4 panah `ArrowRight` dihapus, import-nya ikut dibuang |
+| 7 | 0 elemen uppercase (sebelumnya 4); seluruh teks mikro minimum 11px |
+| 8 | `TrendingUp`, `Zap`, `BadgeCheck`, dan dua dot dekoratif dihapus, termasuk import-nya |
+| 9 | Keluarga warna mentah dihapus: 0 `slate-`, 0 `amber-`, 0 `green-`. Status berhasil kini `bg-muted` + ikon `text-primary`, gagal `bg-destructive/10` + `text-destructive`, pill metrik `border-border bg-muted` |
+
+### Verifikasi terukur
+
+Kontras (diukur di Chromium dengan komposit latar transparan bertingkat, CSS chunk produksi `0bda164fef96cf35.css`):
+
+- teks sekunder di `bg-muted/40` 12px: **5.55:1**
+- teks sekunder di `bg-muted` 12px: **5.27:1**
+- teks sekunder di card 11px: **5.74:1**
+- label pill metrik di `bg-muted` 11px: **5.27:1**
+- teks destructive di `bg-destructive/10` 12px: **4.95:1**
+- chip gagal 11px: **4.95:1**, chip berhasil 11px: **4.96:1**
+- judul halaman 20px: **19.13:1**
+- teks destructive di card 12px: **5.83:1**
+
+Target sentuh: tombol 130x**44**, tautan 104x**44**, item sidebar 733x**44**.
+
+Sisa pola bermasalah di `app/dashboard/page.tsx`: 0 kelas `text-[9px]`, 0 `text-[10px]`, 0 uppercase, 0 `slate-`, 0 `amber-`, 0 `green-`, 0 `ArrowRight`, 0 `TrendingUp`, 0 `Zap`, 0 `BadgeCheck`, 0 string "2025/2026 Genap".
+
+Regresi halaman login setelah token berubah: 9 teks diukur, 0 gagal kontras, 0 target di bawah 44px, `h1` "Masuk ke e-Rapor", `lang="id"`. Alert error login terukur **5.83:1**.
+
+Build `npm run build` sukses, `tsc --noEmit` bersih, `pm2 restart erapor`, halaman login 200, `/dashboard` tanpa sesi tetap redirect ke `/login`.
+
+### Sisa yang belum dikerjakan
+
+Temuan 10-12 (kartu Informasi Akun mengulang nama dan semester, ukuran teks mikro, dua grid kartu seragam) belum disentuh karena di luar nomor yang dipilih. Butuh satu kali login untuk mengukur halaman signed-in secara langsung.
+
