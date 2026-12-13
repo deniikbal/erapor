@@ -1174,9 +1174,9 @@ export default function AdminNilaiRaporPage() {
                         ) : (
                             debugLogs.map((log, i) => (
                                 <div key={i} className={
-                                    log.includes('!!!') || log.includes('!!') ? 'text-red-400 font-bold' : 
+                                    log.includes('!!!') || log.includes('!!') ? 'bg-destructive text-destructive-foreground font-bold px-1 rounded-sm0 font-bold' : 
                                     log.includes('===') ? 'text-foreground font-bold border-b pb-1 mt-2' : 
-                                    log.includes('SUKSES') || log.includes('[OK]') ? 'text-green-400 font-bold' : ''
+                                    log.includes('SUKSES') || log.includes('[OK]') ? 'text-background font-bold' : ''
                                 }>
                                     {log}
                                 </div>

@@ -54,7 +54,7 @@ interface SemesterInfo {
 function PredikatBadge({ predikat }: { predikat: string | null }) {
     if (!predikat) return <span className="text-muted-foreground">—</span>;
     const color =
-        predikat.toUpperCase().startsWith('A') ? 'bg-muted text-emerald-800'
+        predikat.toUpperCase().startsWith('A') ? 'bg-muted text-foreground'
         : predikat.toUpperCase().startsWith('B') ? 'bg-muted text-primary'
         : predikat.toUpperCase().startsWith('C') ? 'bg-muted text-foreground'
         : 'bg-destructive/10 text-destructive';

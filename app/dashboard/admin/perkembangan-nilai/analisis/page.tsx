@@ -165,7 +165,7 @@ export default function AdminAnalisisPenurunanPage() {
                             </Select>
                         </div>
                         {semesters && (
-                            <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-600 rounded-full text-white shadow-sm ml-auto">
+                            <div className="flex items-center gap-2 px-4 py-1.5 bg-primary rounded-full text-white shadow-sm ml-auto">
                                 <BarChart3 className="h-4 w-4" />
                                 <span className="text-[11px] font-bold ">
                                     {semesters.previous} vs {semesters.current}
@@ -278,7 +278,7 @@ export default function AdminAnalisisPenurunanPage() {
                                                     <ArrowDownRight className="h-3 w-3" /> Menurun
                                                 </Badge>
                                             ) : item.delta > 0 ? (
-                                                <Badge className="bg-muted text-primary border-emerald-200 hover:bg-muted shadow-none gap-1 font-bold">
+                                                <Badge className="bg-muted text-primary border-border hover:bg-muted shadow-none gap-1 font-bold">
                                                     <ArrowUpRight className="h-3 w-3" /> Meningkat
                                                 </Badge>
                                             ) : (

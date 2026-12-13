@@ -56,13 +56,13 @@ export function SemesterSwitcher() {
             variant="outline"
             size="sm"
             className={cn(
-"h-9 px-3 font-medium border-border hover:bg-muted hover:text-primary hover:border-emerald-200 transition-all shadow-sm bg-white",
-              activeSemester?.periode_aktif === '1' && "border-emerald-200"
+"h-9 px-3 font-medium border-border hover:bg-muted hover:text-primary hover:border-border transition-all shadow-sm bg-white",
+              activeSemester?.periode_aktif === '1' && "border-border"
             )}
             disabled={!isAdmin || isUpdating}
           >
             <div className="flex items-center gap-2">
-              <div className="flex h-5 w-5 items-center justify-center rounded-md bg-emerald-600 text-white shrink-0">
+              <div className="flex h-5 w-5 items-center justify-center rounded-md bg-primary text-white shrink-0">
                 {isUpdating ? <Loader2 className="h-3 w-3 animate-spin" /> : <Calendar className="h-3 w-3" />}
               </div>
               <div className="flex flex-col items-start leading-none text-left hidden md:flex min-w-[100px]">

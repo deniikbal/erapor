@@ -372,7 +372,7 @@ export default function GuruUpdateDataSiswaPage() {
               </div>
             ) : (
               currentItems.map((siswa, index) => (
-                <div key={siswa.peserta_didik_id} className="p-3 border border-blue-50 rounded-sm bg-background/30">
+                <div key={siswa.peserta_didik_id} className="p-3 border border-border rounded-sm bg-background/30">
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center gap-2">
                       <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-foreground text-[11px] font-bold border border-input">
@@ -485,7 +485,7 @@ export default function GuruUpdateDataSiswaPage() {
           <div className="max-h-[70vh] overflow-y-auto px-6 py-4 space-y-3">
             {/* Section: Data Utama */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 border-b border-blue-50 pb-1">
+              <div className="flex items-center gap-2 border-b border-border pb-1">
                 <GraduationCap className="h-4 w-4 text-foreground" />
                 <h3 className="text-[11px] font-semibold text-foreground ">Data Identitas Siswa</h3>
               </div>
@@ -628,7 +628,7 @@ export default function GuruUpdateDataSiswaPage() {
 
             {/* Section: Data Orang Tua */}
             <div className="space-y-4">
-               <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
+               <div className="flex items-center gap-2 border-b border-border pb-1 pt-2">
                 <Users className="h-4 w-4 text-foreground" />
                 <h3 className="text-[11px] font-semibold text-foreground ">Data Orang Tua</h3>
               </div>
@@ -688,7 +688,7 @@ export default function GuruUpdateDataSiswaPage() {
 
             {/* Section: Data Pelengkap */}
             <div className="space-y-4">
-              <div className="flex items-center gap-2 border-b border-blue-50 pb-1 pt-2">
+              <div className="flex items-center gap-2 border-b border-border pb-1 pt-2">
                 <UserCog className="h-4 w-4 text-foreground" />
                 <h3 className="text-[11px] font-semibold text-foreground ">Data Pelengkap Riwayat</h3>
               </div>

@@ -138,7 +138,7 @@ export default function GuruAnalisisPenurunanPage() {
     return (
         <div className="space-y-6 text-foreground">
             <div className="flex items-center gap-3">
-                <div className="h-8 w-1.5 bg-blue-600 rounded-full" />
+                <div className="h-8 w-1.5 bg-primary rounded-full" />
                 <h1 className="text-2xl font-bold tracking-tight text-primary ">
                     Analisis Penurunan Nilai Kelas
                 </h1>
@@ -159,7 +159,7 @@ export default function GuruAnalisisPenurunanPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="bg-white border-border focus:ring-blue-500 font-bold text-primary">
+                                <SelectTrigger id="class-select" className="bg-white border-border focus:ring-ring font-bold text-primary">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -172,7 +172,7 @@ export default function GuruAnalisisPenurunanPage() {
                             </Select>
                         </div>
                         {semesters && (
-                            <div className="flex items-center gap-2 px-4 py-1.5 bg-blue-600 rounded-full text-white shadow-sm ml-auto">
+                            <div className="flex items-center gap-2 px-4 py-1.5 bg-primary rounded-full text-white shadow-sm ml-auto">
                                 <BarChart3 className="h-4 w-4" />
                                 <span className="text-[11px] font-bold ">
                                     {semesters.previous} vs {semesters.current}
@@ -224,7 +224,7 @@ export default function GuruAnalisisPenurunanPage() {
             )}
 
             <Card className="rounded-sm shadow-md border-none overflow-hidden bg-white">
-                <CardHeader className="bg-blue-600 text-white py-4">
+                <CardHeader className="bg-primary text-white py-4">
                     <CardTitle className="text-sm font-bold  flex items-center gap-2">
                         <TrendingDown className="h-4 w-4" />
                         Detail Perkembangan Rata-rata Nilai
@@ -283,7 +283,7 @@ export default function GuruAnalisisPenurunanPage() {
                                                     <ArrowDownRight className="h-3 w-3" /> Turun
                                                 </Badge>
                                             ) : item.delta > 0 ? (
-                                                <Badge className="bg-muted text-primary border-emerald-200 shadow-none gap-1">
+                                                <Badge className="bg-muted text-primary border-border shadow-none gap-1">
                                                     <ArrowUpRight className="h-3 w-3" /> Naik
                                                 </Badge>
                                             ) : (

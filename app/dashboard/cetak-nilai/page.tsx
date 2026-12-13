@@ -68,8 +68,8 @@ export default function CetakNilaiPage() {
             </div>
 
             {/* Information Card */}
-            <Card className="rounded-sm shadow-sm border border-blue-50 bg-muted/30">
-                <CardHeader className="py-4 px-6 border-b border-blue-50 bg-white">
+            <Card className="rounded-sm shadow-sm border border-border bg-muted/30">
+                <CardHeader className="py-4 px-6 border-b border-border bg-white">
                     <CardTitle className="text-sm font-black text-primary ">Panduan Pencetakan</CardTitle>
                 </CardHeader>
                 <CardContent className="p-6 space-y-6">

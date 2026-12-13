@@ -86,9 +86,9 @@ export default function BackupPage() {
             )}
           </Button>
           {done && (
-            <Alert className="border-green-300 bg-muted">
+            <Alert className="border-border bg-muted">
               <CheckCircle2 className="h-4 w-4 text-primary" />
-              <AlertDescription className="text-green-800">
+              <AlertDescription className="text-foreground">
                 Backup selesai. File .sql sudah terunduh. Simpan di tempat aman.
               </AlertDescription>
             </Alert>

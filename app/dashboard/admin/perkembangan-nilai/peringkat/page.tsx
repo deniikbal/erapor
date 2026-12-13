@@ -149,7 +149,7 @@ export default function AdminPeringkatKelasPage() {
     }, [rankingMode, selectedClassId, selectedGrade, fetchRankingData]);
 
     const getRankIcon = (rank: number) => {
-        if (rank === 1) return <Trophy className="h-4 w-4 text-yellow-500" />;
+        if (rank === 1) return <Trophy className="h-4 w-4 text-foreground" />;
         if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
         if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
         return null;
@@ -473,7 +473,7 @@ export default function AdminPeringkatKelasPage() {
                 </div>
                 <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-yellow-400" />
+                        <div className="h-3 w-3 rounded-sm bg-muted-foreground" />
                         <span className="text-[11px] font-medium text-foreground">Peringkat 1</span>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -481,7 +481,7 @@ export default function AdminPeringkatKelasPage() {
                         <span className="text-[11px] font-medium text-foreground">Peringkat 2</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-amber-600" />
+                        <div className="h-3 w-3 rounded-sm bg-muted" />
                         <span className="text-[11px] font-medium text-foreground">Peringkat 3</span>
                     </div>
                 </div>

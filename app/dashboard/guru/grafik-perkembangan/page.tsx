@@ -570,19 +570,19 @@ export default function GrafikPerkembanganPage() {
                             onClick={() => setMapelFilter('down')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'down' ? "text-red-100" : "text-destructive")}>Siswa Menurun</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'down' ? "text-destructive-foreground" : "text-destructive")}>Siswa Menurun</p>
                                 <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta < 0).length}</p>
                             </CardContent>
                         </Card>
                         <Card 
                             className={cn(
 "border transition-all cursor-pointer",
-                                mapelFilter === 'up' ? "bg-muted ring-2 ring-emerald-600 ring-offset-1" : "bg-card"
+                                mapelFilter === 'up' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
                             )}
                             onClick={() => setMapelFilter('up')}
                         >
                             <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'up' ? "text-emerald-100" : "text-primary")}>Siswa Meningkat</p>
+                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'up' ? "text-primary-foreground" : "text-primary")}>Siswa Meningkat</p>
                                 <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta > 0).length}</p>
                             </CardContent>
                         </Card>
@@ -683,7 +683,7 @@ export default function GrafikPerkembanganPage() {
                                                                     <ArrowDownRight className="h-2.5 w-2.5" /> Turun
                                                                 </Badge>
                                                             ) : item.delta > 0 ? (
-                                                                <Badge className="bg-muted text-primary border-emerald-200 shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
+                                                                <Badge className="bg-muted text-primary border-border shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
                                                                     <ArrowUpRight className="h-2.5 w-2.5" /> Naik
                                                                 </Badge>
                                                             ) : (

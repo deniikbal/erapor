@@ -1282,9 +1282,9 @@ export default function NilaiRaporPage() {
                         ) : (
                             debugLogs.map((log, i) => (
                                 <div key={i} className={
-                                    log.includes('!!!') || log.includes('!!') ? 'text-red-400 font-bold' : 
-                                    log.includes('===') ? 'text-green-400 font-bold border-b border-border pb-1 mt-2' : 
-                                    log.includes('SUKSES') ? 'text-green-400 font-bold' : ''
+                                    log.includes('!!!') || log.includes('!!') ? 'bg-destructive text-destructive-foreground font-bold px-1 rounded-sm' : 
+                                    log.includes('===') ? 'text-background font-bold border-b border-background/30 pb-1 mt-2' : 
+                                    log.includes('SUKSES') ? 'text-background font-bold' : ''
                                 }>
                                     {log}
                                 </div>

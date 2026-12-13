@@ -161,7 +161,7 @@ export default function CatatanWaliMonitoringPage() {
                             <p className="text-[11px] font-bold text-muted-foreground">Sudah Terisi</p>
                             <p className="text-2xl font-semibold text-primary">{stats.filled}</p>
                         </div>
-                        <CheckCircle2 className="h-8 w-8 text-emerald-100" />
+                        <CheckCircle2 className="h-8 w-8 text-primary-foreground" />
                     </CardContent>
                 </Card>
                 <Card className="rounded-md border bg-card">
@@ -258,11 +258,11 @@ export default function CatatanWaliMonitoringPage() {
                                         <TableCell className="text-center border-r py-2 font-medium text-muted-foreground text-[11px]">{student.nis}</TableCell>
                                         <TableCell className="text-center border-r py-2">
                                             {student.has_note ? (
-                                                <Badge className="bg-muted text-primary hover:bg-emerald-200 border-emerald-200 text-[11px] px-2 py-0 h-5 font-bold ">
+                                                <Badge className="bg-muted text-primary hover:bg-muted border-border text-[11px] px-2 py-0 h-5 font-bold ">
                                                     Terisi
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="destructive" className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-rose-200 text-[11px] px-2 py-0 h-5 font-bold ">
+                                                <Badge variant="destructive" className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-destructive/40 text-[11px] px-2 py-0 h-5 font-bold ">
                                                     Kosong
                                                 </Badge>
                                             )}

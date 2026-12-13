@@ -158,7 +158,7 @@ export default function DataSekolahPage() {
               { icon: Mail, label: 'Email', value: sekolah.email },
               { icon: Globe, label: 'Website', value: sekolah.website },
             ].map((item) => (
-              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-blue-50 bg-muted/50 p-3">
+              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3">
                 <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
                 <InfoItem label={item.label} value={item.value} />
               </div>

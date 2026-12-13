@@ -967,9 +967,9 @@ export default function LegerRaporPage() {
                                             <div key={i} className="flex items-center justify-between py-3 px-5 hover:bg-background/50 transition-colors">
                                                 <div className="flex items-center gap-4">
                                                     <div className={`h-8 w-8 rounded-full flex items-center justify-center font-semibold text-xs ${
-                                                        i === 0 ? 'bg-muted text-foreground ring-2 ring-amber-500/20' : 
+                                                        i === 0 ? 'bg-muted text-foreground ring-2 ring-ring/20' : 
                                                         i === 1 ? 'bg-muted text-foreground ring-2 ring-border/20' : 
-                                                        'bg-muted text-foreground ring-2 ring-orange-500/20'
+                                                        'bg-muted text-foreground ring-2 ring-ring/20'
                                                     }`}>
                                                         {s.rank}
                                                     </div>

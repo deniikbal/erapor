@@ -284,7 +284,7 @@ export default function DataMapelPage() {
                 <DialogContent className="sm:max-w-[450px] p-0 overflow-hidden border-none shadow-2xl">
                     <DialogHeader className="border-b px-4 py-3">
                         <DialogTitle className="text-sm font-semibold">Edit Mata Pelajaran</DialogTitle>
-                        <DialogDescription className="text-blue-100 text-[11px]">
+                        <DialogDescription className="text-primary-foreground text-[11px]">
                             Sesuaikan nama dan singkatan mata pelajaran.
                         </DialogDescription>
                     </DialogHeader>

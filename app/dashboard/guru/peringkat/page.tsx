@@ -113,14 +113,14 @@ export default function PeringkatKelasPage() {
     }, [selectedClassId, fetchRankingData]);
 
     const getRankIcon = (rank: number) => {
-        if (rank === 1) return <Trophy className="h-4 w-4 text-yellow-500" />;
+        if (rank === 1) return <Trophy className="h-4 w-4 text-foreground" />;
         if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
         if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
         return null;
     };
 
     const getRankBadge = (rank: number) => {
-        if (rank === 1) return "bg-muted text-foreground border-yellow-200";
+        if (rank === 1) return "bg-muted text-foreground border-border";
         if (rank === 2) return "bg-background text-foreground border-border";
         if (rank === 3) return "bg-muted text-foreground border-border";
         return "bg-muted text-foreground border-border";

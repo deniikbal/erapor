@@ -259,7 +259,7 @@ export default function DaftarTemaPage() {
                   </TableRow>
                 ) : (
                   currentItems.map((tema, index) => (
-                    <TableRow key={tema.id_tema} className="hover:bg-muted/20 transition-colors border-slate-50 divide-x divide-border">
+                    <TableRow key={tema.id_tema} className="hover:bg-muted/20 transition-colors border-border divide-x divide-border">
                       <TableCell className="py-1.5 pl-4 text-xs font-medium text-muted-foreground">
                         {startIndex + index + 1}
                       </TableCell>
@@ -270,7 +270,7 @@ export default function DaftarTemaPage() {
                         <Badge 
                           variant="outline" 
                           className={tema.status === '1' 
-                            ? "bg-muted text-primary border-emerald-200 text-[11px] font-bold" 
+                            ? "bg-muted text-primary border-border text-[11px] font-bold" 
                             : "bg-muted text-muted-foreground border-border text-[11px] font-bold"
                           }
                         >
@@ -347,7 +347,7 @@ export default function DaftarTemaPage() {
             <DialogTitle className="text-white text-base">
               {editingTema ? 'Edit Tema Kokurikuler' : 'Tambah Tema Kokurikuler'}
             </DialogTitle>
-            <DialogDescription className="text-blue-100 text-[11px]">
+            <DialogDescription className="text-primary-foreground text-[11px]">
               {editingTema ? 'Perbarui informasi tema yang sudah ada.' : 'Masukkan tema baru untuk projek kokurikuler.'}
             </DialogDescription>
           </DialogHeader>

@@ -421,7 +421,7 @@ export default function KegiatanKokurikulerPage() {
                   </TableRow>
                 ) : (
                   filteredKegiatan.map((k, index) => (
-                    <TableRow key={k.id_kegiatan} className="hover:bg-muted/20 divide-x divide-border border-b border-slate-50 transition-colors">
+                    <TableRow key={k.id_kegiatan} className="hover:bg-muted/20 divide-x divide-border border-b border-border transition-colors">
                       <TableCell className="py-2.5 pl-4 text-xs font-medium text-muted-foreground align-top">
                         {index + 1}
                       </TableCell>
@@ -510,7 +510,7 @@ export default function KegiatanKokurikulerPage() {
             <DialogTitle className="text-white text-base">
               {editingKegiatan ? 'Edit Kegiatan Kokurikuler' : 'Tambah Kegiatan Kokurikuler'}
             </DialogTitle>
-            <DialogDescription className="text-blue-100 text-[11px]">
+            <DialogDescription className="text-primary-foreground text-[11px]">
               {editingKegiatan ? 'Perbarui rincian kegiatan projek.' : 'Masukkan rincian kegiatan projek baru untuk tema terpilih.'}
             </DialogDescription>
           </DialogHeader>
@@ -633,7 +633,7 @@ export default function KegiatanKokurikulerPage() {
                 <DialogTitle className="text-white text-sm font-bold tracking-wide">
                   Data Profil Lulusan pada Kegiatan
                 </DialogTitle>
-                <p className="text-blue-100 text-[11px] italic font-medium">
+                <p className="text-primary-foreground text-[11px] italic font-medium">
                   {selectedKegiatanForProfil?.nama_kegiatan}
                 </p>
               </div>
@@ -642,7 +642,7 @@ export default function KegiatanKokurikulerPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => { setIsAddingCapaian(false); setSearchSubdimensiQuery(''); }}
-                  className="h-8 border-border text-blue-100 hover:bg-blue-800 hover:text-white text-[11px] font-bold gap-1 bg-transparent"
+                  className="h-8 border-border text-primary-foreground hover:bg-primary/90 hover:text-white text-[11px] font-bold gap-1 bg-transparent"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" /> Kembali
                 </Button>
@@ -709,7 +709,7 @@ export default function KegiatanKokurikulerPage() {
                               size="sm"
                               disabled={loadingAction}
                               onClick={() => handleRemoveTarget(item.id_target)}
-                              className="h-11 w-7 p-0 text-red-400 hover:bg-destructive/10 hover:text-destructive"
+                              className="h-11 w-7 p-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
@@ -801,8 +801,8 @@ export default function KegiatanKokurikulerPage() {
                                   onClick={() => handleAssignTarget(item.id_subdimensi)}
                                   className={`h-11 px-3 text-[11px] font-bold gap-1 transition-all ${
                                     isAssigned
-                                      ? 'bg-muted text-primary border-emerald-200 cursor-default'
-                                      : 'border-blue-300 text-primary hover:bg-primary hover:text-white hover:border-primary'
+                                      ? 'bg-muted text-primary border-border cursor-default'
+                                      : 'border-border text-primary hover:bg-primary hover:text-white hover:border-primary'
                                   }`}
                                 >
                                   {isAssigned ? (

@@ -558,7 +558,7 @@ export default function KelompokKokurikulerPage() {
                   </TableRow>
                 ) : (
                   filteredKelompok.map((k, index) => (
-                    <TableRow key={k.kelompok_id} className="hover:bg-muted/20 divide-x divide-border border-b border-slate-50 transition-colors">
+                    <TableRow key={k.kelompok_id} className="hover:bg-muted/20 divide-x divide-border border-b border-border transition-colors">
                       <TableCell className="py-2.5 text-center text-xs font-medium text-muted-foreground">
                         {index + 1}
                       </TableCell>
@@ -606,7 +606,7 @@ export default function KelompokKokurikulerPage() {
                           <Button 
                             variant="outline" 
                             size="sm" 
-                            className="h-8 text-[11px] font-bold text-foreground border-yellow-500/50 gap-1.5 px-3 hover:bg-muted"
+                            className="h-8 text-[11px] font-bold text-foreground border-border gap-1.5 px-3 hover:bg-muted"
                           >
                             <Edit className="h-3.5 w-3.5 text-foreground" />
                             Edit
@@ -615,7 +615,7 @@ export default function KelompokKokurikulerPage() {
                             variant="outline" 
                             size="sm" 
                             onClick={() => { setItemToDelete(k); setConfirmDeleteOpen(true); }}
-                            className="h-8 text-[11px] font-bold text-foreground border-red-500/50 gap-1.5 px-3 hover:bg-destructive/10"
+                            className="h-8 text-[11px] font-bold text-foreground border-destructive/40 gap-1.5 px-3 hover:bg-destructive/10"
                           >
                             <Trash2 className="h-3.5 w-3.5 text-destructive" />
                             Hapus
@@ -650,7 +650,7 @@ export default function KelompokKokurikulerPage() {
                   value={formData.nm_kelompok}
                   onChange={(e) => setFormData({ ...formData, nm_kelompok: e.target.value })}
                   placeholder=""
-                  className="h-10 text-sm border-border focus-visible:ring-indigo-500 rounded-md"
+                  className="h-10 text-sm border-border focus-visible:ring-ring rounded-md"
                 />
               </div>
             </div>
@@ -744,7 +744,7 @@ export default function KelompokKokurikulerPage() {
                 <DialogTitle className="text-white text-sm font-bold ">
                   Data Kokurikuler Kelompok
                 </DialogTitle>
-                <p className="text-blue-100/70 text-[11px] font-medium mt-0.5">
+                <p className="text-primary-foreground text-[11px] font-medium mt-0.5">
                   {selectedKelompok?.nm_kelompok} • Fase {selectedKelompok?.fase}
                 </p>
               </div>
@@ -796,7 +796,7 @@ export default function KelompokKokurikulerPage() {
                         </TableRow>
                       ) : (
                         assignedKegiatan.map((item, idx) => (
-                          <TableRow key={item.idklp_kokurikuler} className="text-[11px] border-b border-slate-50 hover:bg-muted/30 transition-colors">
+                          <TableRow key={item.idklp_kokurikuler} className="text-[11px] border-b border-border hover:bg-muted/30 transition-colors">
                             <TableCell className="py-1.5 text-center border-r border-border text-muted-foreground">{idx + 1}</TableCell>
                             <TableCell className="py-1.5 border-r border-border font-medium text-muted-foreground">{item.tema || '-'}</TableCell>
                             <TableCell className="py-1.5 font-bold text-primary border-r border-border leading-relaxed">{item.nama_kegiatan}</TableCell>
@@ -831,7 +831,7 @@ export default function KelompokKokurikulerPage() {
                                 size="sm" 
                                 onClick={() => handleRemoveKegiatan(item.idklp_kokurikuler)}
                                 disabled={loadingAction}
-                                className="h-6 w-6 p-0 text-red-400 hover:text-destructive hover:bg-destructive/10 rounded-full"
+                                className="h-6 w-6 p-0 text-destructive hover:text-destructive hover:bg-destructive/10 rounded-full"
                                 title="Hapus"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -851,7 +851,7 @@ export default function KelompokKokurikulerPage() {
                       size="sm"
                       onClick={handleRemoveAllKegiatan}
                       disabled={loadingAction || assignedKegiatan.length === 0}
-                      className="h-6 text-[11px] font-bold text-red-400 hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
+                      className="h-6 text-[11px] font-bold text-destructive hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
                     >
                       <Trash2 className="h-3 w-3" />
                       Kosongkan Kegiatan
@@ -905,7 +905,7 @@ export default function KelompokKokurikulerPage() {
                         availableKegiatan
                           .filter(k => k.nama_kegiatan.toLowerCase().includes(searchKegiatanQuery.toLowerCase()))
                           .map((item, idx) => (
-                            <TableRow key={item.id_kegiatan} className="text-[11px] border-b border-slate-50 hover:bg-muted/30">
+                            <TableRow key={item.id_kegiatan} className="text-[11px] border-b border-border hover:bg-muted/30">
                               <TableCell className="py-1.5 text-center text-muted-foreground">{idx + 1}</TableCell>
                               <TableCell className="py-1.5 text-muted-foreground font-medium">{item.tema || 'Tema Projek'}</TableCell>
                               <TableCell className="py-1.5 font-bold text-primary">{item.nama_kegiatan}</TableCell>
@@ -955,7 +955,7 @@ export default function KelompokKokurikulerPage() {
                 <DialogTitle className="text-white text-sm font-bold ">
                   Data Anggota Kelompok
                 </DialogTitle>
-                <p className="text-blue-100/70 text-[11px] font-medium mt-0.5">
+                <p className="text-primary-foreground text-[11px] font-medium mt-0.5">
                   {selectedKelompok?.nm_kelompok} • Fase {selectedKelompok?.fase}
                 </p>
               </div>
@@ -1007,7 +1007,7 @@ export default function KelompokKokurikulerPage() {
                         </TableRow>
                       ) : (
                         memberList.map((item, idx) => (
-                          <TableRow key={item.anggota_kelompok_id} className="text-[11px] border-b border-slate-50 hover:bg-muted/30 transition-colors">
+                          <TableRow key={item.anggota_kelompok_id} className="text-[11px] border-b border-border hover:bg-muted/30 transition-colors">
                             <TableCell className="py-1.5 text-center border-r border-border text-muted-foreground font-medium">{idx + 1}</TableCell>
                             <TableCell className="py-1.5 font-bold text-primary border-r border-border ">{item.nm_siswa}</TableCell>
                             <TableCell className="py-1.5 border-r border-border text-muted-foreground">{item.nisn || '-'}</TableCell>
@@ -1018,7 +1018,7 @@ export default function KelompokKokurikulerPage() {
                                 size="sm" 
                                 onClick={() => handleRemoveMember(item.anggota_kelompok_id)}
                                 disabled={loadingAction}
-                                className="h-6 w-6 p-0 text-red-400 hover:text-destructive hover:bg-destructive/10 rounded-full transition-all"
+                                className="h-6 w-6 p-0 text-destructive hover:text-destructive hover:bg-destructive/10 rounded-full transition-all"
                                 title="Hapus Anggota"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -1038,7 +1038,7 @@ export default function KelompokKokurikulerPage() {
                       size="sm"
                       onClick={handleRemoveAllMembers}
                       disabled={loadingAction}
-                      className="h-6 text-[11px] font-bold text-red-400 hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
+                      className="h-6 text-[11px] font-bold text-destructive hover:text-destructive hover:bg-destructive/10  gap-1 px-2"
                     >
                       <Trash2 className="h-3 w-3" />
                       Hapus Semua Anggota
@@ -1126,7 +1126,7 @@ export default function KelompokKokurikulerPage() {
                         </TableRow>
                       ) : (
                         availableSiswa.map((item, idx) => (
-                          <TableRow key={item.peserta_didik_id} className="text-[11px] border-b border-slate-50 hover:bg-muted/30">
+                          <TableRow key={item.peserta_didik_id} className="text-[11px] border-b border-border hover:bg-muted/30">
                             <TableCell className="py-1.5 text-center w-10 text-muted-foreground">{idx + 1}</TableCell>
                             <TableCell className="py-1.5 font-bold text-foreground">{item.nm_siswa}</TableCell>
                             <TableCell className="py-1.5 text-muted-foreground font-medium">{item.nisn}</TableCell>

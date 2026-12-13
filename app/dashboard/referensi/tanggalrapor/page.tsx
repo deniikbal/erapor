@@ -289,7 +289,7 @@ export default function DataTanggalRaporPage() {
           <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
           <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
         </div>
-        <Button onClick={handleCreateClick} className="bg-blue-600 hover:bg-blue-700">
+        <Button onClick={handleCreateClick} className="bg-primary hover:bg-primary">
           <Plus className="h-4 w-4 mr-2" />
           Tambah Data
         </Button>

@@ -434,7 +434,7 @@ export default function SyncPage() {
 
             {/* Progress Bar */}
             {syncing && (
-              <div className="space-y-2 py-2 border-t border-b border-slate-50 my-2">
+              <div className="space-y-2 py-2 border-t border-b border-border my-2">
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[11px] font-bold ">
                     <span className="text-muted-foreground">Progress Sinkronisasi</span>
@@ -502,7 +502,7 @@ export default function SyncPage() {
                       </div>
 
                       {expandedSchemas.has(schema.name) && (
-                        <div className="bg-muted/50 py-1 px-3 space-y-1 border-t border-slate-50">
+                        <div className="bg-muted/50 py-1 px-3 space-y-1 border-t border-border">
                           {schema.tables.map((table) => (
                             <div key={table.name} className="flex items-center gap-3 p-2 hover:bg-white transition-colors rounded-sm border border-transparent hover:border-border group">
                               <Checkbox
@@ -514,7 +514,7 @@ export default function SyncPage() {
                                 <div className="font-mono text-[11px] font-bold text-foreground group-hover:text-primary flex items-center gap-2">
                                   {table.name}
                                   {selectiveSyncTables.includes(table.name) ? (
-                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-muted text-primary font-black ">Selective</Badge>
+                                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-border bg-muted text-primary font-black ">Selective</Badge>
                                   ) : (
                                     <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-border bg-muted text-foreground font-black ">Forced</Badge>
                                   )}
@@ -540,7 +540,7 @@ export default function SyncPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-green-200 bg-muted text-primary font-black ">Selective Sync</Badge>
+                    <Badge variant="outline" className="h-4 text-[7px] px-1 py-0 border-border bg-muted text-primary font-black ">Selective Sync</Badge>
                     <span className="text-[11px] font-bold text-foreground">Aman (Tidak Menimpa Editan)</span>
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">

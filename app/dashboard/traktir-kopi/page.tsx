@@ -119,7 +119,7 @@ export default function TraktirKopiPage() {
                                 onClick={handleCopyNote}
                                 size="sm"
                                 variant="outline"
-                                className="h-9 text-[11px] font-bold border-blue-300 text-primary hover:bg-muted"
+                                className="h-9 text-[11px] font-bold border-border text-primary hover:bg-muted"
                             >
                                 {copied ? (
                                     <>

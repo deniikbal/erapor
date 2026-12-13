@@ -213,12 +213,12 @@ export default function AdminStatusPenilaianPage() {
                                         </TableCell>
                                         <TableCell className="text-center border-r font-medium text-muted-foreground py-1.5 text-xs">{item.rombel}</TableCell>
                                         <TableCell className="p-0 border-r w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_nilai === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-emerald-100' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
+                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_nilai === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-border' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
                                                 {item.count_nilai} / {item.total_siswa}
                                             </div>
                                         </TableCell>
                                         <TableCell className="p-0 w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_deskripsi === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-emerald-100' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
+                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_deskripsi === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-border' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
                                                 {item.count_deskripsi} / {item.total_siswa}
                                             </div>
                                         </TableCell>
@@ -231,7 +231,7 @@ export default function AdminStatusPenilaianPage() {
             </Card>
 
             <div className="flex flex-wrap items-center gap-4 text-[11px] mt-2">
-                <div className="flex items-center gap-1.5 bg-muted px-2 py-0.5 rounded-sm border border-emerald-100 shadow-sm">
+                <div className="flex items-center gap-1.5 bg-muted px-2 py-0.5 rounded-sm border border-border shadow-sm">
                     <div className="h-2 w-2 rounded-sm bg-muted0" />
                     <span className="font-medium text-primary">Sudah Lengkap</span>
                 </div>

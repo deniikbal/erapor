@@ -422,7 +422,7 @@ export default function DataKelasPage() {
         <DialogContent className="sm:max-w-[700px] p-0 overflow-hidden border-none shadow-2xl">
           <DialogHeader className="py-3 px-6 bg-primary text-foreground">
             <DialogTitle className="text-foreground text-base">Anggota Kelas</DialogTitle>
-            <DialogDescription className="text-blue-100 text-[11px]">
+            <DialogDescription className="text-primary-foreground text-[11px]">
                Daftar siswa terdaftar di kelas <span className="font-semibold text-foreground">{selectedKelas?.nm_kelas}</span>
             </DialogDescription>
           </DialogHeader>

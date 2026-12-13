@@ -253,7 +253,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                                             >
                                                                 <Link href={subItem.href}>
                                                                     {pathname === subItem.href && (
-                                                                        <div className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-blue-600" />
+                                                                        <div className="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-1 rounded-r-full bg-primary" />
                                                                     )}
                                                                     <subItem.icon className={cn("h-4 w-4", pathname === subItem.href && "text-primary")} />
                                                                     <span>{subItem.title}</span>
@@ -278,7 +278,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                         >
                                             <Link href={item.href!}>
                                                 {pathname === item.href && (
-                                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-blue-600" />
+                                                    <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-primary" />
                                                 )}
                                                 <item.icon className={cn("h-4 w-4", pathname === item.href && "text-primary")} />
                                                 <span>{item.title}</span>
