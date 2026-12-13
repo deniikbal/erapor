@@ -8,6 +8,7 @@ interface SemesterContextType {
   activeSemester: Semester | null;
   semesters: Semester[];
   loading: boolean;
+  error: boolean;
   refreshActiveSemester: () => Promise<void>;
   updateActiveSemester: (semesterId: string) => Promise<boolean>;
 }
@@ -18,6 +19,7 @@ export function SemesterProvider({ children }: { children: React.ReactNode }) {
   const [activeSemester, setActiveSemester] = useState<Semester | null>(null);
   const [semesters, setSemesters] = useState<Semester[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const fetchSemesters = useCallback(async () => {
     try {
@@ -25,9 +27,12 @@ export function SemesterProvider({ children }: { children: React.ReactNode }) {
       const result = await response.json();
       if (response.ok) {
         setSemesters(result.data || []);
+        return;
       }
-    } catch (error) {
-      console.error('Fetch semesters error:', error);
+      setError(true);
+    } catch (err) {
+      console.error('Fetch semesters error:', err);
+      setError(true);
     }
   }, []);
 
@@ -45,6 +50,7 @@ export function SemesterProvider({ children }: { children: React.ReactNode }) {
 
   const refreshActiveSemester = async () => {
     setLoading(true);
+    setError(false);
     await Promise.all([fetchSemesters(), fetchActiveSemester()]);
     setLoading(false);
   };
@@ -84,6 +90,7 @@ export function SemesterProvider({ children }: { children: React.ReactNode }) {
         activeSemester,
         semesters,
         loading,
+        error,
         refreshActiveSemester,
         updateActiveSemester,
       }}
