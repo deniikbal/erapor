@@ -47,6 +47,27 @@ export async function PATCH(request: NextRequest) {
 
     const sql = getDbClient();
 
+    // Kunci dulu nilai BARU, baru ditulis ke tabel_sekolah. Trigger
+    // trg_jaga_identitas_sekolah menahan semua tulisan ke nama sekolah, NIP, dan
+    // nama kepala sekolah, sehingga forced sync (DELETE + INSERT) maupun restore
+    // dump aplikasi resmi tidak bisa menimpanya lagi. Kalau tabel kunci belum ada
+    // (DB lama), edit tetap jalan tanpa perlindungan.
+    try {
+      await sql`
+        INSERT INTO tabel_sekolah_kunci (id, kunci_sekolah, kunci_kepsek, nama, nip_kepsek, nm_kepsek, diubah)
+        SELECT 1, true, true, s.nama, ${nip_kepsek}, ${nm_kepsek}, now()
+        FROM tabel_sekolah s
+        WHERE s.sekolah_id = ${sekolah_id}
+        ON CONFLICT (id) DO UPDATE SET
+          nip_kepsek = EXCLUDED.nip_kepsek,
+          nm_kepsek = EXCLUDED.nm_kepsek,
+          kunci_kepsek = true,
+          diubah = now()
+      `;
+    } catch (kunciError) {
+      console.warn('Kunci identitas sekolah tidak tersimpan:', kunciError);
+    }
+
     const result = await sql`
       UPDATE tabel_sekolah
       SET nm_kepsek = ${nm_kepsek}, nip_kepsek = ${nip_kepsek}
