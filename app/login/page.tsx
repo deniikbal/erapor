@@ -135,7 +135,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Username */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-[#E6F4EA]/40">
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-white">
               <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
                 <Label htmlFor="username" className="text-xs font-semibold text-foreground">Username</Label>
               </div>
@@ -152,7 +152,7 @@ export default function LoginPage() {
             </div>
 
             {/* Password */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-[#E6F4EA]/40">
+            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-white">
               <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
                 <Label htmlFor="password" className="text-xs font-semibold text-foreground">Kata sandi</Label>
               </div>
@@ -190,6 +190,7 @@ export default function LoginPage() {
                 <Label htmlFor="sekolah" className="text-xs font-semibold text-foreground">Sekolah</Label>
               </div>
               <Select
+                key={`sekolah-${sekolahs.length}`}
                 value={selectedSekolah}
                 onValueChange={setSelectedSekolah}
                 disabled={loading || fetchingData || !!dataError || sekolahs.length === 0}
@@ -216,6 +217,7 @@ export default function LoginPage() {
                 <Label htmlFor="semester" className="text-xs font-semibold text-foreground">Semester</Label>
               </div>
               <Select
+                key={`semester-${semesters.length}`}
                 value={selectedSemester}
                 onValueChange={setSelectedSemester}
                 disabled={loading || fetchingData || !!dataError || semesters.length === 0}
