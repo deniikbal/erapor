@@ -146,7 +146,7 @@ const menuItems: MenuItem[] = [
         icon: TrendingUp,
         allowedLevels: ['Admin'],
         submenu: [
-            { title: 'Status Penilaian', href: '/dashboard/admin/perkembangan-nilai/status', icon: Table },
+            { title: 'Status Penilaian', href: '/dashboard/admin/perkembangan-nilai/status-nilai', icon: Table },
             { title: 'Statistik Nilai Rapor', href: '/dashboard/admin/perkembangan-nilai/grafik', icon: TrendingUp },
         ],
     },
