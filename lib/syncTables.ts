@@ -18,6 +18,14 @@ export const SELECTIVE_SYNC_TABLES: readonly string[] = [
   'tabel_cat_wali',
 ] as const;
 
+/**
+ * Tabel yang TIDAK boleh disentuh sync sama sekali (bukan selective, tapi dilewati).
+ * tabel_tanggalrapor: tanggal rapor & tanggal_pelengkap diisi admin di web, dan
+ * tabel ini tidak punya PRIMARY KEY di lokal sehingga selective sync tidak bisa
+ * memetakan baris per baris.
+ */
+export const SYNC_SKIP_TABLES: readonly string[] = ['tabel_tanggalrapor'] as const;
+
 export function isSelectiveSyncTable(tableName: string): boolean {
   return SELECTIVE_SYNC_TABLES.includes(tableName);
 }

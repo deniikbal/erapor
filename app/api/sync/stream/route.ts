@@ -5,7 +5,7 @@ import {
   ensureSyncMetadataTable,
   recordSyncMetadata,
 } from '@/lib/syncMetadata';
-import { SELECTIVE_SYNC_TABLES, SYNC_PRIMARY_KEY_OVERRIDES } from '@/lib/syncTables';
+import { SELECTIVE_SYNC_TABLES, SYNC_SKIP_TABLES, SYNC_PRIMARY_KEY_OVERRIDES } from '@/lib/syncTables';
 
 export async function POST(request: Request) {
     const encoder = new TextEncoder();
@@ -111,6 +111,13 @@ export async function POST(request: Request) {
 
                 for (const tableInfo of allTables) {
                     const { schema, table: tableName } = tableInfo;
+
+                    if (SYNC_SKIP_TABLES.includes(tableName)) {
+                        console.log(`Skipping ${schema}.${tableName}: dikelola di web, sync tidak boleh menimpa`);
+                        sendEvent({ type: 'skipped', schema, table: tableName, records: 0, mode: 'skip' });
+                        continue;
+                    }
+
                     const isSelective = selectiveSyncTables.includes(tableName);
                     console.log(`Syncing table: ${schema}.${tableName} [${isSelective ? 'SELECTIVE' : 'FORCED'}]`);
 
