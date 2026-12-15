@@ -99,6 +99,14 @@ const menuItems: MenuItem[] = [
         icon: Activity,
         allowedLevels: ['Guru'],
         submenu: [
+            { title: 'Perkembangan Nilai', href: '/dashboard/guru/analisis-penurunan', icon: Activity },
+        ],
+    },
+    {
+        title: 'Laporan Nilai',
+        icon: FileText,
+        allowedLevels: ['Guru'],
+        submenu: [
             { title: 'Peringkat Siswa', href: '/dashboard/guru/peringkat', icon: Medal },
             { title: 'Rekap Semester Lalu', href: '/dashboard/guru/rekap-nilai-lalu', icon: History },
             { title: 'Peringkat Semester Lalu', href: '/dashboard/guru/peringkat-lalu', icon: Medal },
@@ -153,6 +161,14 @@ const menuItems: MenuItem[] = [
     {
         title: 'Perkembangan Nilai',
         icon: Activity,
+        allowedLevels: ['Admin'],
+        submenu: [
+            { title: 'Perkembangan Nilai', href: '/dashboard/admin/perkembangan-nilai/analisis', icon: Activity },
+        ],
+    },
+    {
+        title: 'Laporan Nilai',
+        icon: FileText,
         allowedLevels: ['Admin'],
         submenu: [
             { title: 'Peringkat Kelas', href: '/dashboard/admin/perkembangan-nilai/peringkat', icon: Medal },
