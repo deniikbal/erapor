@@ -78,12 +78,14 @@ interface SemesterInfo {
 
 // Semester dibedakan per warna (bukan gradasi) supaya batang mudah diidentifikasi.
 const COLORS = [
-    'hsl(215 75% 45%)', // biru
-    'hsl(145 65% 32%)', // hijau
-    'hsl(32 90% 42%)',  // oranye
-    'hsl(275 60% 52%)', // ungu
-    'hsl(187 70% 35%)', // teal
-    'hsl(330 70% 45%)', // magenta
+    'hsl(215 90% 42%)', // biru
+    'hsl(28 95% 45%)',  // oranye
+    'hsl(145 75% 28%)', // hijau
+    'hsl(275 70% 45%)', // ungu
+    'hsl(0 78% 45%)',   // merah
+    'hsl(187 85% 30%)', // teal
+    'hsl(325 80% 42%)', // magenta
+    'hsl(48 95% 32%)',  // emas
 ];
 
 export default function GrafikPerkembanganPage() {
