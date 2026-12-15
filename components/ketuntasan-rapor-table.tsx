@@ -28,8 +28,6 @@ import {
 } from '@/components/ui/dialog';
 import { Layers } from 'lucide-react';
 import {
-    LineChart,
-    Line,
     BarChart,
     Bar,
     Legend,
@@ -148,22 +146,6 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
         }
     };
 
-    // Rerata nilai seluruh mapel per semester -> tren perkembangan siswa.
-    const rerataTrend = [1, 2, 3, 4, 5, 6]
-        .map((n) => {
-            const semesterId = slots[n - 1]?.semester_id;
-            if (!semesterId) return null;
-            const vals = modalRows
-                .map((row) => row[semesterId])
-                .filter((v) => v !== undefined && v !== null) as number[];
-            if (vals.length === 0) return null;
-            return {
-                name: `Smt ${n}`,
-                rerata: Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)),
-            };
-        })
-        .filter(Boolean) as { name: string; rerata: number }[];
-
     // Satu batang per semester untuk tiap mapel (sumbu X = mapel, Y = capaian nilai).
     const semesterSeries = [1, 2, 3, 4, 5, 6]
         .map((n) => ({ n, id: slots[n - 1]?.semester_id, label: slots[n - 1]?.label || `Smt ${n}` }))
@@ -271,7 +253,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             </Card>
 
             <Dialog open={!!modalStudent} onOpenChange={(open) => !open && setModalStudent(null)}>
-                <DialogContent className="max-w-5xl">
+                <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-semibold">Nilai Rapor: {modalStudent?.nm_siswa}</DialogTitle>
                         <DialogDescription className="text-[11px]">
@@ -324,35 +306,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                         </div>
                     )}
 
-                    {!modalLoading && rerataTrend.length > 0 && (
-                        <div className="rounded-md border border-border bg-white p-2">
-                            <p className="text-[11px] font-semibold text-foreground px-1 pb-1">Grafik Perkembangan Rerata Nilai Rapor</p>
-                            <div className="h-[180px] w-full">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <LineChart data={rerataTrend} margin={{ top: 10, right: 16, bottom: 0, left: -10 }}>
-                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                                        <XAxis dataKey="name" tick={{ fontSize: 10, fontWeight: 600 }} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                                        <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tick={{ fontSize: 10 }} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                                        <Tooltip
-                                            formatter={(value: any) => [Number(value).toFixed(2), 'Rerata']}
-                                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', fontSize: '12px' }}
-                                        />
-                                        <Line
-                                            type="monotone"
-                                            dataKey="rerata"
-                                            name="Rerata"
-                                            stroke="hsl(var(--primary))"
-                                            strokeWidth={3}
-                                            dot={{ fill: 'hsl(var(--primary))', r: 4 }}
-                                            activeDot={{ r: 6 }}
-                                        />
-                                    </LineChart>
-                                </ResponsiveContainer>
-                            </div>
-                        </div>
-                    )}
-
-                    <div className="max-h-[60vh] overflow-auto">
+                    <div className="overflow-auto">
                         <Table className="border rounded-md">
                             <TableHeader className="bg-muted/50">
                                 <TableRow className="hover:bg-transparent border-none">
@@ -409,7 +363,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             </Dialog>
 
             <Dialog open={!!deskripsiStudent} onOpenChange={(open) => !open && setDeskripsiStudent(null)}>
-                <DialogContent className="max-w-5xl">
+                <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-semibold">Deskripsi Rapor: {deskripsiStudent?.nm_siswa}</DialogTitle>
                         <DialogDescription className="text-[11px]">
