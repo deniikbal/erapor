@@ -58,6 +58,16 @@ interface StudentRow {
     deskripsi: string[];
 }
 
+// Warna batang per semester: hue berbeda (bukan gradasi), kontras >= 3:1 di latar putih.
+const COLORS = [
+    'hsl(215 90% 42%)',
+    'hsl(28 95% 45%)',
+    'hsl(145 75% 28%)',
+    'hsl(275 70% 45%)',
+    'hsl(0 78% 45%)',
+    'hsl(187 85% 30%)',
+];
+
 export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     const [selectedClassId, setSelectedClassId] = useState<string>('');
     const [slots, setSlots] = useState<SlotInfo[]>([]);
@@ -289,19 +299,20 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     {[1, 2, 3, 4, 5, 6].map((n) => (
                                         <TableHead key={n} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Smt {n}</TableHead>
                                     ))}
-                                    <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Rata-Rata</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Rata-Rata</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Grafik per Smt</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {modalLoading ? (
                                     Array.from({ length: 5 }).map((_, i) => (
                                         <TableRow key={i}>
-                                            <TableCell colSpan={9}><Skeleton className="h-6 w-full" /></TableCell>
+                                            <TableCell colSpan={10}><Skeleton className="h-6 w-full" /></TableCell>
                                         </TableRow>
                                     ))
                                 ) : modalRows.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={9} className="h-24 text-center text-muted-foreground font-medium">
+                                        <TableCell colSpan={10} className="h-24 text-center text-muted-foreground font-medium">
                                             Belum ada nilai
                                         </TableCell>
                                     </TableRow>
@@ -323,8 +334,27 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                                         </TableCell>
                                                     );
                                                 })}
-                                                <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">
+                                                <TableCell className="text-center font-semibold text-foreground bg-muted/50 border-r border-border py-1.5 text-[11px]">
                                                     {rata === null ? '-' : rata.toFixed(1)}
+                                                </TableCell>
+                                                <TableCell className="py-1.5">
+                                                    <div className="flex items-end justify-center gap-0.5 h-8">
+                                                        {[1, 2, 3, 4, 5, 6].map((n) => {
+                                                            const v = row[slots[n - 1]?.semester_id || ''];
+                                                            const tinggi = v === undefined || v === null ? 2 : Math.max(2, Math.round((Number(v) / 100) * 32));
+                                                            return (
+                                                                <div
+                                                                    key={n}
+                                                                    className="w-2 rounded-sm"
+                                                                    style={{
+                                                                        height: `${tinggi}px`,
+                                                                        backgroundColor: v === undefined || v === null ? 'hsl(var(--muted))' : COLORS[(n - 1) % COLORS.length],
+                                                                    }}
+                                                                    title={`Smt ${n}: ${v === undefined || v === null ? '-' : Number(v).toFixed(1)}`}
+                                                                />
+                                                            );
+                                                        })}
+                                                    </div>
                                                 </TableCell>
                                             </TableRow>
                                         );
