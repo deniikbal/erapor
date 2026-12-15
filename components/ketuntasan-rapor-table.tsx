@@ -30,6 +30,9 @@ import { Layers } from 'lucide-react';
 import {
     LineChart,
     Line,
+    BarChart,
+    Bar,
+    Legend,
     XAxis,
     YAxis,
     CartesianGrid,
@@ -161,6 +164,20 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
         })
         .filter(Boolean) as { name: string; rerata: number }[];
 
+    // Satu batang per semester untuk tiap mapel (sumbu X = mapel, Y = capaian nilai).
+    const semesterSeries = [1, 2, 3, 4, 5, 6]
+        .map((n) => ({ n, id: slots[n - 1]?.semester_id, label: slots[n - 1]?.label || `Smt ${n}` }))
+        .filter((s) => !!s.id && modalRows.some((row) => row[s.id!] !== undefined && row[s.id!] !== null));
+
+    const barData = modalRows.map((row) => {
+        const entry: Record<string, any> = { name: (row.subject || row.fullName || '').slice(0, 12) };
+        semesterSeries.forEach((s) => {
+            const v = row[s.id!];
+            entry[s.id!] = v === undefined || v === null ? null : Number(v);
+        });
+        return entry;
+    });
+
     const colCount = 7;
 
     return (
@@ -254,13 +271,58 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             </Card>
 
             <Dialog open={!!modalStudent} onOpenChange={(open) => !open && setModalStudent(null)}>
-                <DialogContent className="max-w-3xl">
+                <DialogContent className="max-w-5xl">
                     <DialogHeader>
                         <DialogTitle className="text-sm font-semibold">Nilai Rapor: {modalStudent?.nm_siswa}</DialogTitle>
                         <DialogDescription className="text-[11px]">
                             {modalStudent?.nm_kelas} • NIS {modalStudent?.nis || '-'} • NISN {modalStudent?.nisn || '-'}
                         </DialogDescription>
                     </DialogHeader>
+
+                    {!modalLoading && semesterSeries.length > 0 && (
+                        <div className="rounded-md border border-border bg-white p-2">
+                            <p className="text-[11px] font-semibold text-foreground px-1 pb-1">Grafik Capaian Nilai per Mata Pelajaran</p>
+                            <div className="h-[260px] w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart data={barData} margin={{ top: 10, right: 16, bottom: 40, left: -10 }}>
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                                        <XAxis
+                                            dataKey="name"
+                                            tick={{ fontSize: 9, fontWeight: 600 }}
+                                            interval={0}
+                                            angle={-25}
+                                            textAnchor="end"
+                                            height={60}
+                                            axisLine={{ stroke: 'hsl(var(--border))' }}
+                                        />
+                                        <YAxis
+                                            domain={[0, 100]}
+                                            ticks={[0, 20, 40, 60, 80, 100]}
+                                            tick={{ fontSize: 10 }}
+                                            axisLine={{ stroke: 'hsl(var(--border))' }}
+                                            label={{ value: 'Capaian Nilai', angle: -90, position: 'insideLeft', offset: 16, fontSize: 10, fontWeight: 600 }}
+                                        />
+                                        <Tooltip
+                                            formatter={(value: any) => [Number(value).toFixed(1), '']}
+                                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', fontSize: '12px' }}
+                                            cursor={{ fill: 'hsl(var(--muted))' }}
+                                        />
+                                        <Legend verticalAlign="top" height={24} iconType="circle" wrapperStyle={{ fontSize: '10px', fontWeight: 600 }} />
+                                        {semesterSeries.map((s, i) => (
+                                            <Bar
+                                                key={s.id}
+                                                dataKey={s.id!}
+                                                name={s.label}
+                                                fill={COLORS[i % COLORS.length]}
+                                                radius={[3, 3, 0, 0]}
+                                                barSize={14}
+                                            />
+                                        ))}
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
+                        </div>
+                    )}
 
                     {!modalLoading && rerataTrend.length > 0 && (
                         <div className="rounded-md border border-border bg-white p-2">
@@ -299,8 +361,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     {[1, 2, 3, 4, 5, 6].map((n) => (
                                         <TableHead key={n} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Smt {n}</TableHead>
                                     ))}
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Rata-Rata</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Grafik per Smt</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Rata-Rata</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -334,27 +395,8 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                                         </TableCell>
                                                     );
                                                 })}
-                                                <TableCell className="text-center font-semibold text-foreground bg-muted/50 border-r border-border py-1.5 text-[11px]">
+                                                <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">
                                                     {rata === null ? '-' : rata.toFixed(1)}
-                                                </TableCell>
-                                                <TableCell className="py-1.5">
-                                                    <div className="flex items-end justify-center gap-0.5 h-8">
-                                                        {[1, 2, 3, 4, 5, 6].map((n) => {
-                                                            const v = row[slots[n - 1]?.semester_id || ''];
-                                                            const tinggi = v === undefined || v === null ? 2 : Math.max(2, Math.round((Number(v) / 100) * 32));
-                                                            return (
-                                                                <div
-                                                                    key={n}
-                                                                    className="w-2 rounded-sm"
-                                                                    style={{
-                                                                        height: `${tinggi}px`,
-                                                                        backgroundColor: v === undefined || v === null ? 'hsl(var(--muted))' : COLORS[(n - 1) % COLORS.length],
-                                                                    }}
-                                                                    title={`Smt ${n}: ${v === undefined || v === null ? '-' : Number(v).toFixed(1)}`}
-                                                                />
-                                                            );
-                                                        })}
-                                                    </div>
                                                 </TableCell>
                                             </TableRow>
                                         );
