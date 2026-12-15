@@ -15,10 +15,12 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { Sekolah } from '@/lib/db';
-import { Building2, MapPin, Phone, Mail, Globe, User, Pencil, Loader2, AlertCircle } from 'lucide-react';
+import { useSemester } from '@/components/providers/semester-context';
+import { Building2, MapPin, Phone, Mail, Globe, User, Pencil, Loader2, AlertCircle, FileSignature } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function DataSekolahPage() {
+  const { activeSemester } = useSemester();
   const [sekolah, setSekolah] = useState<Sekolah | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -71,18 +73,27 @@ export default function DataSekolahPage() {
     finally { setIsSaving(false); }
   };
 
-  const InfoItem = ({ label, value }: { label: string; value: string | null }) => (
+  const InfoItem = ({ label, value, mono }: { label: string; value: string | null; mono?: boolean }) => (
     <div className="space-y-0.5">
-      <p className="text-[11px] text-muted-foreground">{label}</p>
-      <p className="text-xs font-medium text-foreground">{value || '-'}</p>
+      <p className="text-[11px] font-medium text-foreground/80">{label}</p>
+      <p className={`text-xs font-medium text-foreground ${mono ? 'font-mono tabular-nums' : ''}`}>{value || '-'}</p>
     </div>
   );
+
+  const formatTanggal = (nilai: string | null | undefined): string | null => {
+    if (!nilai) return null;
+    const tanggal = new Date(nilai);
+    if (Number.isNaN(tanggal.getTime())) return null;
+    return tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  };
+
+  const tanggalPelengkap = formatTanggal(sekolah?.tanggal_pelengkap);
 
   if (loading) {
     return (
       <div className="space-y-3 pb-4">
         <Skeleton className="h-4 w-40" />
-        <div className="rounded-md border bg-card p-4 space-y-3 animate-pulse">
+        <div className="rounded-md border border-foreground/30 bg-card p-4 space-y-3 animate-pulse">
           <Skeleton className="h-4 w-32 bg-muted" />
           <Skeleton className="h-10 w-full bg-muted" />
           <Skeleton className="h-10 w-full bg-muted" />
@@ -94,7 +105,7 @@ export default function DataSekolahPage() {
   if (error || !sekolah) {
     return (
       <div className="space-y-3 pb-4">
-        <h1 className="text-base font-semibold">Data Sekolah</h1>
+        <h1 className="text-xl font-semibold">Data Sekolah</h1>
         <div className="flex items-center gap-3 rounded-md border border-destructive/30 bg-destructive/10 p-3">
           <AlertCircle className="h-4 w-4 text-destructive shrink-0" />
           <p className="text-xs text-destructive">{error || 'Data sekolah tidak ditemukan'}</p>
@@ -108,28 +119,28 @@ export default function DataSekolahPage() {
 
       {/* ── Header ── */}
       <div>
-        <p className="text-[11px] tracking-wide text-muted-foreground">Referensi</p>
-        <h1 className="text-base font-semibold">Data Sekolah</h1>
+        <h1 className="text-xl font-semibold">Data Sekolah</h1>
       </div>
 
-      <div className="rounded-md border bg-card overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-b px-3 py-2 bg-muted/50">
-          <Building2 className="h-3.5 w-3.5 text-foreground" />
-          <h3 className="text-xs font-medium">Informasi Umum</h3>
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <h3 className="text-sm font-semibold">Informasi Umum</h3>
         </div>
         <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
           <InfoItem label="Nama Sekolah" value={sekolah.nama} />
-          <InfoItem label="NPSN" value={sekolah.npsn} />
-          <InfoItem label="NSS" value={sekolah.nss ? sekolah.nss.trim() : null} />
+          <InfoItem label="NPSN" value={sekolah.npsn} mono />
+          <InfoItem label="NSS" value={sekolah.nss ? sekolah.nss.trim() : null} mono />
           <InfoItem label="Jenjang" value={sekolah.jenjang} />
+          <InfoItem label="Semester Aktif" value={activeSemester?.nama_semester ?? null} />
         </div>
       </div>
 
       {/* ── Alamat & Kontak ── */}
-      <div className="rounded-md border bg-card overflow-hidden">
-        <div className="flex items-center gap-2 border-b border-b px-3 py-2 bg-muted/50">
-          <MapPin className="h-3.5 w-3.5 text-foreground" />
-          <h3 className="text-xs font-medium">Alamat &amp; Kontak</h3>
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          <h3 className="text-sm font-semibold">Alamat &amp; Kontak</h3>
         </div>
         <div className="p-4 space-y-4">
           {/* Alamat */}
@@ -146,21 +157,33 @@ export default function DataSekolahPage() {
 
           {/* divider */}
           <div className="flex items-center gap-2">
-            <div className="h-px flex-1 bg-muted" />
-            <span className="text-[11px] font-bold tracking-wide text-muted-foreground">Informasi Kontak</span>
-            <div className="h-px flex-1 bg-muted" />
+            <div className="h-px flex-1 bg-foreground/25" />
+            <span className="text-[11px] font-semibold text-foreground/80">Informasi Kontak</span>
+            <div className="h-px flex-1 bg-foreground/25" />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Phone, label: 'Telepon', value: sekolah.telepon },
-              { icon: Phone, label: 'Fax', value: sekolah.fax },
-              { icon: Mail, label: 'Email', value: sekolah.email },
-              { icon: Globe, label: 'Website', value: sekolah.website },
+              { icon: Phone, label: 'Telepon', value: sekolah.telepon, href: sekolah.telepon ? `tel:${sekolah.telepon.replace(/[^0-9+]/g, '')}` : null },
+              { icon: Phone, label: 'Fax', value: sekolah.fax, href: sekolah.fax ? `tel:${sekolah.fax.replace(/[^0-9+]/g, '')}` : null },
+              { icon: Mail, label: 'Email', value: sekolah.email, href: sekolah.email ? `mailto:${sekolah.email}` : null },
+              { icon: Globe, label: 'Website', value: sekolah.website, href: sekolah.website || null },
             ].map((item) => (
-              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3">
-                <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground" />
-                <InfoItem label={item.label} value={item.value} />
+              <div key={item.label} className="flex items-start gap-2 rounded-lg border border-foreground/20 bg-muted p-3">
+                <item.icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/80" aria-hidden="true" />
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="min-w-0 text-xs font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="block text-[11px] font-medium text-foreground/80">{item.label}</span>
+                    <span className="block break-words">{item.value}</span>
+                  </a>
+                ) : (
+                  <InfoItem label={item.label} value={item.value} />
+                )}
               </div>
             ))}
           </div>
@@ -168,26 +191,40 @@ export default function DataSekolahPage() {
       </div>
 
       {/* ── Kepala Sekolah ── */}
-      <div className="rounded-md border bg-card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-b px-3 py-2 bg-muted/50">
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
           <div className="flex items-center gap-2">
-            <User className="h-3.5 w-3.5 text-foreground" />
-            <h3 className="text-xs font-medium">Kepala Sekolah</h3>
+            <User className="h-3.5 w-3.5" aria-hidden="true" />
+            <h3 className="text-sm font-semibold">Kepala Sekolah</h3>
           </div>
           <Button
             onClick={handleEditClick}
             size="sm"
             variant="outline"
-            className="h-11 gap-1.5 border-input px-3 text-[11px] font-bold text-foreground hover:bg-accent "
+            aria-label="Edit data kepala sekolah"
+            title="Edit data"
+            className="h-8 w-8 border-foreground/40 bg-background p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
           >
-            <Pencil className="h-3 w-3" />
-            Edit Data
+            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
         </div>
         <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
           <InfoItem label="Nama Kepala Sekolah" value={sekolah.nm_kepsek} />
-          <InfoItem label="NIP" value={sekolah.nip_kepsek} />
-          {sekolah.niy_kepsek && <InfoItem label="NIY" value={sekolah.niy_kepsek} />}
+          <InfoItem label="NIP" value={sekolah.nip_kepsek} mono />
+          {sekolah.niy_kepsek && <InfoItem label="NIY" value={sekolah.niy_kepsek} mono />}
+        </div>
+      </div>
+
+      {/* ── Penandatangan Rapor ── */}
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex items-center gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <FileSignature className="h-3.5 w-3.5" aria-hidden="true" />
+          <h3 className="text-sm font-semibold">Penandatangan Rapor</h3>
+        </div>
+        <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
+          <InfoItem label="Tanggal Pelengkap Rapor" value={tanggalPelengkap} />
+          <InfoItem label="Tempat Tanda Tangan" value={sekolah.tempat_ttd ?? null} />
+          <InfoItem label="Semester" value={activeSemester?.nama_semester ?? null} />
         </div>
       </div>
 
@@ -196,10 +233,10 @@ export default function DataSekolahPage() {
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>Edit Data Kepala Sekolah</DialogTitle>
-            <DialogDescription>Update informasi kepala sekolah. Klik simpan untuk menyimpan perubahan.</DialogDescription>
+            <DialogDescription>Perbarui nama dan NIP kepala sekolah, lalu klik Simpan.</DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
+          <div className="space-y-3 px-4 py-3">
+            <div className="space-y-1.5">
               <Label htmlFor="nm_kepsek">Nama Kepala Sekolah</Label>
               <Input id="nm_kepsek" placeholder="Masukkan nama kepala sekolah" value={formData.nm_kepsek} onChange={(e) => setFormData({ ...formData, nm_kepsek: e.target.value })} disabled={isSaving} />
             </div>

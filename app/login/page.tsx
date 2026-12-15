@@ -5,10 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { saveCurrentUser } from '@/lib/auth-client';
-import { Loader2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Eye, EyeOff, AlertCircle, MapPin } from 'lucide-react';
 import type { Semester, Sekolah as SekolahType } from '@/lib/db';
 
 export default function LoginPage() {
@@ -20,7 +19,6 @@ export default function LoginPage() {
 
   const [sekolahs, setSekolahs] = useState<SekolahType[]>([]);
   const [semesters, setSemesters] = useState<Semester[]>([]);
-  const [selectedSekolah, setSelectedSekolah] = useState<string>('');
   const [selectedSemester, setSelectedSemester] = useState<string>('');
   const [fetchingData, setFetchingData] = useState(true);
   const [dataError, setDataError] = useState('');
@@ -48,7 +46,6 @@ export default function LoginPage() {
         // Wrap in array if it's a single object
         const schools = Array.isArray(dataSekolah.sekolah) ? dataSekolah.sekolah : [dataSekolah.sekolah];
         setSekolahs(schools);
-        if (schools.length > 0) setSelectedSekolah(schools[0].sekolah_id);
       }
 
       if (dataSemester.data) {
@@ -71,7 +68,7 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedSemester) {
-      setError('Silakan pilih semester terlebih dahulu');
+      setError('Pilih semester lebih dulu.');
       return;
     }
 
@@ -94,7 +91,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok || data.error) {
-        setError(data.error || 'Login gagal');
+        setError(data.error || 'Nama pengguna atau kata sandi tidak cocok.');
         setLoading(false);
         return;
       }
@@ -102,186 +99,168 @@ export default function LoginPage() {
       saveCurrentUser(data.user);
       router.push('/dashboard');
     } catch {
-      setError('Terjadi kesalahan yang tidak terduga');
+      setError('Server tidak merespons. Periksa koneksi lalu coba lagi.');
       setLoading(false);
     }
   };
 
   const noData = !fetchingData && !dataError && (sekolahs.length === 0 || semesters.length === 0);
+  const sekolah = sekolahs[0];
+  const formDisabled = loading || fetchingData || !!dataError;
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-white overflow-hidden relative font-sans">
-      {/* Kolom kiri: foto sekolah, hanya desktop */}
-      <div className="hidden lg:flex lg:flex-[2.5] relative bg-muted border-r border-border items-center justify-center p-8">
-        <div className="relative w-full h-full max-h-[85vh] rounded-md overflow-hidden border border-border">
-          <img
-            src="/img/login.jpeg"
-            alt="Gedung SMAN 1 Bantarujeg"
-            width={1280}
-            height={722}
-            fetchPriority="high"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-8">
+      <img
+        src="/img/login.jpeg"
+        alt=""
+        width={1280}
+        height={722}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+      />
+      <div className="absolute inset-0 bg-foreground/30" aria-hidden="true" />
+      <div className="absolute inset-0 bg-foreground/25 backdrop-blur-sm" aria-hidden="true" />
 
-      {/* Kolom kanan: form login */}
-      <main className="flex-1 lg:flex-[1] flex flex-col justify-center items-center p-6 sm:p-12 bg-white relative">
-        <div className="w-full max-w-[420px] space-y-6">
-          <div className="space-y-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-foreground">Masuk ke e-Rapor</h1>
-            <p className="text-sm text-muted-foreground">Gunakan akun sekolah Anda untuk melanjutkan.</p>
+      <div className="relative w-full max-w-[380px]">
+        <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+          <div className="flex items-start justify-between gap-3 border-b border-foreground/20 px-4 py-3">
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="flex items-center gap-2 text-[11px] font-semibold text-primary">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                e-Rapor
+              </p>
+              <p className="truncate text-sm font-semibold">{sekolah?.nama || 'Sekolah'}</p>
+              <p className="truncate text-[11px] text-foreground/80">
+                {[sekolah?.kab_kota, sekolah?.propinsi].filter(Boolean).join(', ') || 'Sistem penilaian sekolah'}
+              </p>
+            </div>
+            <p className="shrink-0 text-right text-[11px] text-foreground/80">
+              <span className="block font-semibold">NPSN</span>
+              <span className="font-mono tabular-nums">{sekolah?.npsn || '—'}</span>
+            </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Username */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-white">
-              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
-                <Label htmlFor="username" className="text-xs font-semibold text-foreground">Username</Label>
-              </div>
-              <Input
-                id="username"
-                type="text"
-                placeholder="username akun sekolah"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                disabled={loading}
-                className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-medium text-foreground placeholder:text-muted-foreground"
-              />
+          <div className="flex flex-col gap-3 px-4 py-4">
+            <div className="flex flex-col gap-1">
+              <h1 className="text-xl font-semibold">Masuk</h1>
+              <p className="text-xs text-foreground/80">Gunakan akun sekolah untuk melanjutkan.</p>
             </div>
 
-            {/* Password */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors bg-white">
-              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
-                <Label htmlFor="password" className="text-xs font-semibold text-foreground">Kata sandi</Label>
-              </div>
-              <div className="flex-1 flex items-center pr-1">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="username" className="text-xs font-semibold">Nama pengguna</Label>
                 <Input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder="kata sandi"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  id="username"
+                  type="text"
+                  autoComplete="username"
+                  placeholder="Nama pengguna"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
                   required
-                  disabled={loading}
-                  className="border-none bg-transparent focus-visible:ring-0 h-11 text-sm font-medium text-foreground placeholder:text-muted-foreground"
+                  disabled={formDisabled}
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-                  aria-pressed={showPassword}
-                  className="inline-flex items-center justify-center h-11 w-11 shrink-0 rounded text-muted-foreground hover:text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
-                  disabled={loading}
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Eye className="h-4 w-4" aria-hidden="true" />
-                  )}
-                </button>
               </div>
-            </div>
 
-            {/* Sekolah Select */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors">
-              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
-                <Label htmlFor="sekolah" className="text-xs font-semibold text-foreground">Sekolah</Label>
-              </div>
-              <Select
-                key={`sekolah-${sekolahs.length}`}
-                value={selectedSekolah}
-                onValueChange={setSelectedSekolah}
-                disabled={loading || fetchingData || !!dataError || sekolahs.length === 0}
-              >
-                <SelectTrigger
-                  id="sekolah"
-                  className="border-none bg-white focus:ring-0 h-11 text-sm font-medium text-foreground rounded-none"
-                >
-                  <SelectValue placeholder={fetchingData ? 'Memuat...' : 'Pilih sekolah'} />
-                </SelectTrigger>
-                <SelectContent className="font-sans text-sm">
-                  {sekolahs.map((s) => (
-                    <SelectItem key={s.sekolah_id} value={s.sekolah_id} className="text-xs">
-                      {s.nama}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {/* Semester Select */}
-            <div className="flex border border-border rounded-md overflow-hidden group focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-colors">
-              <div className="bg-muted px-4 flex items-center justify-center border-r border-border min-w-[110px]">
-                <Label htmlFor="semester" className="text-xs font-semibold text-foreground">Semester</Label>
-              </div>
-              <Select
-                key={`semester-${semesters.length}`}
-                value={selectedSemester}
-                onValueChange={setSelectedSemester}
-                disabled={loading || fetchingData || !!dataError || semesters.length === 0}
-              >
-                <SelectTrigger
-                  id="semester"
-                  className="border-none bg-white focus:ring-0 h-11 text-sm font-medium text-foreground rounded-none"
-                >
-                  <SelectValue placeholder={fetchingData ? 'Memuat...' : 'Pilih semester'} />
-                </SelectTrigger>
-                <SelectContent className="font-sans text-sm">
-                  {semesters.map((s) => (
-                    <SelectItem key={s.semester_id} value={s.semester_id} className="text-xs">
-                      {s.nama_semester}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            {dataError && (
-              <Alert variant="destructive" className="py-2 text-xs">
-                <AlertDescription className="flex flex-col items-start gap-2">
-                  <span>{dataError}</span>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="password" className="text-xs font-semibold">Kata sandi</Label>
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    placeholder="Kata sandi"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    disabled={formDisabled}
+                    className="pr-9"
+                  />
                   <button
                     type="button"
-                    onClick={fetchData}
-                    className="inline-flex items-center justify-center h-11 px-4 rounded-md bg-destructive text-destructive-foreground text-xs font-semibold"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    aria-pressed={showPassword}
+                    title={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+                    className="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-sm text-foreground/80 transition-colors hover:text-primary disabled:opacity-50"
+                    disabled={formDisabled}
                   >
-                    Coba lagi
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </button>
-                </AlertDescription>
-              </Alert>
-            )}
+                </div>
+              </div>
 
-            {noData && !error && (
-              <p className="text-xs text-muted-foreground">
-                Belum ada data sekolah atau semester yang bisa dipakai. Hubungi admin sekolah.
-              </p>
-            )}
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="semester" className="text-xs font-semibold">Semester</Label>
+                <Select
+                  key={`semester-${semesters.length}`}
+                  value={selectedSemester}
+                  onValueChange={setSelectedSemester}
+                  disabled={formDisabled || semesters.length === 0}
+                >
+                  <SelectTrigger id="semester" aria-label="Pilih semester">
+                    <SelectValue placeholder="Pilih semester" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {semesters.map((s) => (
+                      <SelectItem key={s.semester_id} value={s.semester_id}>{s.nama_semester}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-            {error && (
-              <Alert variant="destructive" className="py-2 text-xs">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
-
-            <Button
-              type="submit"
-              className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm rounded-md transition-colors flex items-center justify-center gap-2"
-              disabled={loading || fetchingData || !!dataError}
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  <span>Memproses...</span>
-                </>
-              ) : (
-                <span>Masuk</span>
+              {fetchingData && !dataError && (
+                <div className="flex items-center gap-2 rounded-md bg-muted/50 px-3 py-2" role="status">
+                  <Loader2 className="h-4 w-4 animate-spin text-foreground/80" aria-hidden="true" />
+                  <span className="text-xs text-foreground/80">Memuat data sekolah dan semester...</span>
+                </div>
               )}
-            </Button>
-          </form>
+
+              {dataError && (
+                <div role="alert" className="flex flex-col gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2">
+                  <p className="flex items-start gap-2 text-xs text-destructive">
+                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    {dataError}
+                  </p>
+                  <Button type="button" variant="outline" size="sm" onClick={fetchData}>Coba lagi</Button>
+                </div>
+              )}
+
+              {noData && !error && (
+                <p className="rounded-md border border-foreground/30 bg-muted/50 px-3 py-2 text-xs text-foreground/80">
+                  Belum ada sekolah atau semester yang bisa dipakai. Hubungi admin sekolah.
+                </p>
+              )}
+
+              {error && (
+                <div role="alert" className="flex items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2">
+                  <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" aria-hidden="true" />
+                  <p className="text-xs text-destructive">{error}</p>
+                </div>
+              )}
+
+              <Button type="submit" className="mt-1 w-full" disabled={formDisabled}>
+                {loading ? (
+                  <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Memeriksa akun...</>
+                ) : (
+                  'Masuk'
+                )}
+              </Button>
+            </form>
+
+            <div className="flex flex-col gap-1 border-t border-foreground/20 pt-3 text-[11px] text-foreground/80">
+              <p className="flex items-start gap-1.5">
+                <MapPin className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
+                {[sekolah?.alamat, sekolah?.kelurahan, sekolah?.kecamatan].filter(Boolean).join(', ') || 'Alamat sekolah belum diisi'}
+              </p>
+              <p>Lupa kata sandi atau akun belum aktif? Hubungi admin sekolah.</p>
+            </div>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

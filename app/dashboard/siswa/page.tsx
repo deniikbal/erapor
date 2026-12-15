@@ -1,10 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -14,13 +10,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
 import {
   Select,
   SelectContent,
@@ -31,6 +27,9 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import type { Siswa } from '@/lib/db';
 import {
   Users,
@@ -40,6 +39,9 @@ import {
   GraduationCap,
   UserCheck,
   Search,
+  ChevronLeft,
+  ChevronRight,
+  AlertCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import ExcelJS from 'exceljs/dist/exceljs.min.js';
@@ -317,48 +319,50 @@ export default function DataSiswaPage() {
       value: loading ? null : totalSiswa,
       description: 'Peserta didik terdaftar',
       icon: Users,
-      lightBg: '',
     },
     {
       title: 'Siswa Laki-laki',
       value: loading ? null : siswaLaki,
       description: `${totalSiswa > 0 ? ((siswaLaki / totalSiswa) * 100).toFixed(0) : 0}% dari total`,
       icon: UserCheck,
-      lightBg: '',
     },
     {
       title: 'Siswa Perempuan',
       value: loading ? null : siswaPerempuan,
       description: `${totalSiswa > 0 ? ((siswaPerempuan / totalSiswa) * 100).toFixed(0) : 0}% dari total`,
       icon: GraduationCap,
-      lightBg: '',
     },
   ];
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <Skeleton className="h-32 w-full rounded-xl" />
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-6 w-56" />
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map(i => (
-            <Skeleton key={i} className="h-32 rounded-xl" />
+            <Skeleton key={i} className="h-20 rounded-md" />
           ))}
         </div>
-        <Skeleton className="h-96 w-full rounded-xl" />
+        <Skeleton className="h-96 w-full rounded-md" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Siswa</h1>
-          <p className="text-muted-foreground">Kelola data peserta didik</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-xl font-semibold">Data Siswa</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+          <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span className="text-xs text-destructive">{error}</span>
+          <button
+            type="button"
+            onClick={() => { setError(''); setLoading(true); fetchSiswa(); }}
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+          >
+            Coba lagi
+          </button>
         </div>
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
       </div>
     );
   }
@@ -366,18 +370,9 @@ export default function DataSiswaPage() {
   return (
     <div className="space-y-3 pb-4">
 
-      {/* Hero Banner */}
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-[11px] tracking-wide text-muted-foreground">Manajemen Siswa</p>
-          <h1 className="text-base font-semibold">Data Siswa</h1>
-        </div>
-        <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
-          <Users className="h-3.5 w-3.5 text-muted-foreground" />
-          <p className="text-xs text-muted-foreground">Total Siswa</p>
-          <p className="text-xs font-semibold tabular-nums">{totalSiswa}</p>
-        </div>
+        <h1 className="text-xl font-semibold">Data Siswa</h1>
       </div>
 
       {/* Statistics Cards */}
@@ -385,11 +380,11 @@ export default function DataSiswaPage() {
         {statisticsCards.map((stat) => (
           <div
             key={stat.title}
-            className="rounded-md border bg-card px-3 py-2.5"
+            className="rounded-md border border-foreground/30 bg-card px-3 py-2.5"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] text-muted-foreground">{stat.title}</p>
-              <stat.icon className="h-3.5 w-3.5 text-muted-foreground" />
+              <p className="text-[11px] font-medium text-foreground/80">{stat.title}</p>
+              <stat.icon className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
             </div>
             {stat.value === null ? (
               <div className="mt-1 h-5 w-10 animate-pulse rounded-sm bg-muted" />
@@ -398,39 +393,38 @@ export default function DataSiswaPage() {
                 {stat.value.toLocaleString('id-ID')}
               </p>
             )}
-            <p className="text-[11px] text-muted-foreground">{stat.description}</p>
+            <p className="text-[11px] text-foreground/80">{stat.description}</p>
           </div>
         ))}
       </div>
 
       {/* Daftar Siswa Table */}
-      <Card className="overflow-hidden">
-        <CardHeader className="border-b bg-muted/50 px-3 py-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Users className="h-3.5 w-3.5 text-muted-foreground" />
-              <CardTitle className="text-xs font-medium">Daftar Siswa</CardTitle>
-            </div>
-            <CardDescription className="text-[11px]">
-              {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredSiswa.length)} dari {filteredSiswa.length}
-            </CardDescription>
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <div className="flex items-center gap-2">
+            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <h2 className="text-sm font-semibold">Daftar Siswa</h2>
           </div>
-        </CardHeader>
-        <CardContent className="p-3">
+          <p className="text-[11px] font-medium tabular-nums">
+            {filteredSiswa.length === 0 ? '0' : `${indexOfFirstItem + 1} - ${Math.min(indexOfLastItem, filteredSiswa.length)}`} dari {filteredSiswa.length}
+          </p>
+        </div>
+        <div className="p-3">
           {/* Filter & Search */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center mb-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center mb-3">
             <div className="relative flex-1 max-w-sm">
-              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/80" aria-hidden="true" />
               <Input
                 placeholder="Cari nama siswa..."
                 value={searchNama}
                 onChange={(e) => setSearchNama(e.target.value)}
-                className="pl-9 h-9 text-xs"
+                aria-label="Cari nama siswa"
+                className="pl-9 text-xs"
               />
             </div>
             <div className="w-full sm:w-56">
               <Select value={selectedKelas} onValueChange={setSelectedKelas}>
-                <SelectTrigger className="h-11 text-xs">
+                <SelectTrigger className="text-xs" aria-label="Filter kelas">
                   <SelectValue placeholder="Filter Kelas" />
                 </SelectTrigger>
                 <SelectContent>
@@ -446,16 +440,17 @@ export default function DataSiswaPage() {
             <Button
               onClick={handleExportExcel}
               variant="outline"
-              className="h-9 gap-1.5 border-border px-3 text-[11px] font-bold text-primary hover:bg-muted"
+              aria-label="Ekspor data siswa ke Excel"
+              title="Ekspor ke Excel"
+              className="w-11 p-0 border-foreground/40"
             >
-              <FileSpreadsheet className="h-3.5 w-3.5" />
-              Export Excel
+              <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
 
-          <div className="rounded-sm border overflow-hidden">
-            <Table>
-              <TableHeader className="bg-muted/50">
+          <div className="rounded-md border border-foreground/25 overflow-hidden">
+            <Table className="[&_tr]:border-foreground/25">
+              <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="w-[44px] text-center">No</TableHead>
                   <TableHead>Nama Siswa</TableHead>
@@ -472,32 +467,33 @@ export default function DataSiswaPage() {
               <TableBody>
                 {currentItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={10} className="h-32 text-center text-muted-foreground text-xs">
-                      {searchNama || selectedKelas !== 'all' ? 'Tidak ada siswa yang cocok dengan filter' : 'Tidak ada data siswa'}
+                    <TableCell colSpan={10} className="h-32 text-center text-xs font-medium text-foreground/80">
+                      {searchNama || selectedKelas !== 'all'
+                        ? 'Tidak ada siswa yang cocok dengan filter. Hapus kata kunci atau pilih Semua Kelas.'
+                        : 'Belum ada data siswa. Jalankan sinkronisasi dari e-Rapor lalu muat ulang.'}
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((siswa, index) => (
                     <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50">
-                      <TableCell className="text-center tabular-nums text-muted-foreground">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="text-xs font-medium">{siswa.nm_siswa}</TableCell>
-                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{siswa.nis}</TableCell>
-                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{siswa.nisn || '-'}</TableCell>
-                      <TableCell className="text-center">
-                        <span className="text-[11px] text-muted-foreground">{siswa.jenis_kelamin || '-'}</span>
-                      </TableCell>
-                      <TableCell className="text-[11px] leading-tight text-muted-foreground">{formatTTL(siswa.tempat_lahir, siswa.tanggal_lahir)}</TableCell>
-                      <TableCell className="text-[11px] text-muted-foreground">{siswa.agama || '-'}</TableCell>
-                      <TableCell className="text-center">{siswa.tingkat_pendidikan_id || '-'}</TableCell>
-                      <TableCell className="text-[11px] font-medium">{siswa.nm_kelas || '-'}</TableCell>
-                      <TableCell className="text-right pr-3">
+                      <TableCell className="py-1.5 text-center tabular-nums text-foreground/80">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="py-1.5 text-xs font-medium">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{siswa.nis}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{siswa.nisn || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-center text-[11px] text-foreground/80">{siswa.jenis_kelamin || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] leading-tight text-foreground/80">{formatTTL(siswa.tempat_lahir, siswa.tanggal_lahir)}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] text-foreground/80">{siswa.agama || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{siswa.tingkat_pendidikan_id || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] font-medium">{siswa.nm_kelas || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-right pr-3">
                         <Button
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
-                          className="h-11 px-2.5 text-[11px]"
+                          aria-label={`Edit data ${siswa.nm_siswa}`}
+                          title="Edit data"
+                          className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                         >
-                          <Pencil className="h-3 w-3 mr-1" />
-                          Edit
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -509,19 +505,21 @@ export default function DataSiswaPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-3">
-              <div className="text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+              <div className="text-xs font-medium text-foreground/80">
                 Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredSiswa.length)} dari {filteredSiswa.length} data
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-11 text-[11px]"
+                  aria-label="Halaman sebelumnya"
+                  title="Halaman sebelumnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                 >
-                  Previous
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
                 <div className="flex gap-1">
@@ -531,19 +529,22 @@ export default function DataSiswaPage() {
                       page === totalPages ||
                       (page >= currentPage - 1 && page <= currentPage + 1)
                     ) {
+                      const isCurrent = currentPage === page;
                       return (
                         <Button
                           key={page}
-                          variant={currentPage === page ? "default" : "outline"}
+                          variant={isCurrent ? 'default' : 'outline'}
                           size="sm"
                           onClick={() => paginate(page)}
-                          className="h-11 w-7 p-0 text-[11px]"
+                          aria-current={isCurrent ? 'page' : undefined}
+                          aria-label={`Halaman ${page}`}
+                          className="h-8 w-8 p-0 text-[11px] tabular-nums [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                         >
                           {page}
                         </Button>
                       );
                     } else if (page === currentPage - 2 || page === currentPage + 2) {
-                      return <span key={page} className="px-1 text-xs text-muted-foreground">...</span>;
+                      return <span key={page} className="px-1 text-xs text-foreground/80">...</span>;
                     }
                     return null;
                   })}
@@ -554,72 +555,74 @@ export default function DataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-11 text-[11px]"
+                  aria-label="Halaman berikutnya"
+                  title="Halaman berikutnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                 >
-                  Next
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Edit Modal */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Edit Data Siswa</DialogTitle>
-            <DialogDescription>
-              Update data siswa: {selectedSiswa?.nm_siswa}
-            </DialogDescription>
-          </DialogHeader>
+      <Sheet open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <SheetContent side="right" floating>
+          <SheetHeader>
+            <SheetTitle>Edit Data Siswa</SheetTitle>
+            <SheetDescription>
+              Perbarui data {selectedSiswa?.nm_siswa}, lalu klik Simpan.
+            </SheetDescription>
+          </SheetHeader>
 
-          <div className="space-y-4 py-2">
+          <div className="flex-1 space-y-2 overflow-y-auto px-4 py-4">
             {/* Data Siswa Section */}
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold">Data Siswa</h3>
-              <div className="grid grid-cols-3 gap-x-4 gap-y-2">
-                <div className="col-span-3 space-y-1">
+            <div className="space-y-1">
+              <h3 className="text-xs font-semibold text-foreground/80">Data Siswa</h3>
+              <div className="grid grid-cols-3 gap-x-3 gap-y-1">
+                <div className="col-span-3 space-y-0.5">
                   <Label htmlFor="nm_siswa" className="text-xs font-semibold text-foreground">Nama Siswa *</Label>
                   <Input
                     id="nm_siswa"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.nm_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_siswa: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="nis" className="text-xs font-semibold text-foreground">NIS *</Label>
                   <Input
                     id="nis"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.nis}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nis: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="nisn" className="text-xs font-semibold text-foreground">NISN</Label>
                   <Input
                     id="nisn"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.nisn}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nisn: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="jenis_kelamin" className="text-xs font-semibold text-foreground">Jenis Kelamin</Label>
                   <Select
                     value={formDataSiswa.jenis_kelamin}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, jenis_kelamin: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-11 text-sm">
+                    <SelectTrigger className="text-sm">
                       <SelectValue placeholder="Pilih" />
                     </SelectTrigger>
                     <SelectContent>
@@ -629,37 +632,37 @@ export default function DataSiswaPage() {
                   </Select>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="tempat_lahir" className="text-xs font-semibold text-foreground">Tempat Lahir</Label>
                   <Input
                     id="tempat_lahir"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.tempat_lahir}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, tempat_lahir: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="tanggal_lahir" className="text-xs font-semibold text-foreground">Tanggal Lahir</Label>
                   <Input
                     id="tanggal_lahir"
                     type="date"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.tanggal_lahir}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, tanggal_lahir: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="agama" className="text-xs font-semibold text-foreground">Agama</Label>
                   <Select
                     value={formDataSiswa.agama}
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, agama: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-11 text-sm">
+                    <SelectTrigger className="text-sm">
                       <SelectValue placeholder="Pilih" />
                     </SelectTrigger>
                     <SelectContent>
@@ -673,44 +676,44 @@ export default function DataSiswaPage() {
                   </Select>
                 </div>
 
-                <div className="col-span-3 space-y-1">
+                <div className="col-span-3 space-y-0.5">
                   <Label htmlFor="alamat_siswa" className="text-xs font-semibold text-foreground">Alamat Siswa</Label>
                   <Input
                     id="alamat_siswa"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.alamat_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, alamat_siswa: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="telepon_siswa" className="text-xs font-semibold text-foreground">No HP Siswa</Label>
                   <Input
                     id="telepon_siswa"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.telepon_siswa}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, telepon_siswa: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="nm_ayah" className="text-xs font-semibold text-foreground">Nama Ayah</Label>
                   <Input
                     id="nm_ayah"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.nm_ayah}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_ayah: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="nm_ibu" className="text-xs font-semibold text-foreground">Nama Ibu</Label>
                   <Input
                     id="nm_ibu"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.nm_ibu}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nm_ibu: e.target.value })}
                     disabled={isSaving}
@@ -718,23 +721,23 @@ export default function DataSiswaPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <div className="space-y-1">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="pekerjaan_ayah" className="text-xs font-semibold text-foreground">Pekerjaan Ayah</Label>
                   <Input
                     id="pekerjaan_ayah"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.pekerjaan_ayah}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, pekerjaan_ayah: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="pekerjaan_ibu" className="text-xs font-semibold text-foreground">Pekerjaan Ibu</Label>
                   <Input
                     id="pekerjaan_ibu"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataSiswa.pekerjaan_ibu}
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, pekerjaan_ibu: e.target.value })}
                     disabled={isSaving}
@@ -743,20 +746,20 @@ export default function DataSiswaPage() {
               </div>
             </div>
 
-            <Separator className="my-1" />
+            <Separator className="my-0.5" />
 
             {/* Data Pelengkap Section */}
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold">Data Pelengkap</h3>
-              <div className="grid grid-cols-3 gap-x-4 gap-y-2">
-                <div className="space-y-1">
+            <div className="space-y-1">
+              <h3 className="text-xs font-semibold text-foreground/80">Data Pelengkap</h3>
+              <div className="grid grid-cols-3 gap-x-3 gap-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="status_dalam_kel" className="text-xs font-semibold text-foreground">Status Dalam Keluarga</Label>
                   <Select
                     value={formDataPelengkap.status_dalam_kel}
                     onValueChange={(value) => setFormDataPelengkap({ ...formDataPelengkap, status_dalam_kel: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger className="h-11 text-sm">
+                    <SelectTrigger className="text-sm">
                       <SelectValue placeholder="Pilih status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -767,35 +770,35 @@ export default function DataSiswaPage() {
                   </Select>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="anak_ke" className="text-xs font-semibold text-foreground">Anak Ke</Label>
                   <Input
                     id="anak_ke"
                     type="number"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataPelengkap.anak_ke}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, anak_ke: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="diterima_kelas" className="text-xs font-semibold text-foreground">Diterima Di Kelas</Label>
                   <Input
                     id="diterima_kelas"
                     placeholder="X"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataPelengkap.diterima_kelas}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, diterima_kelas: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="col-span-3 space-y-1">
+                <div className="col-span-3 space-y-0.5">
                   <Label htmlFor="alamat_ortu" className="text-xs font-semibold text-foreground">Alamat Orang Tua</Label>
                   <Input
                     id="alamat_ortu"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataPelengkap.alamat_ortu}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, alamat_ortu: e.target.value })}
                     disabled={isSaving}
@@ -803,23 +806,23 @@ export default function DataSiswaPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-                <div className="space-y-1">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="sekolah_asal" className="text-xs font-semibold text-foreground">Sekolah Asal</Label>
                   <Input
                     id="sekolah_asal"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataPelengkap.sekolah_asal}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, sekolah_asal: e.target.value })}
                     disabled={isSaving}
                   />
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <Label htmlFor="telepon_ortu" className="text-xs font-semibold text-foreground">Telepon Orang Tua</Label>
                   <Input
                     id="telepon_ortu"
-                    className="h-8 text-sm"
+                    className="text-sm"
                     value={formDataPelengkap.telepon_ortu}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, telepon_ortu: e.target.value })}
                     disabled={isSaving}
@@ -835,7 +838,7 @@ export default function DataSiswaPage() {
             </Alert>
           )}
 
-          <DialogFooter>
+          <SheetFooter>
             <Button
               type="button"
               variant="outline"
@@ -859,9 +862,9 @@ export default function DataSiswaPage() {
                 'Simpan'
               )}
             </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

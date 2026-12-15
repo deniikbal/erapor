@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -38,10 +37,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { TanggalRapor, Semester } from '@/lib/db';
-import { Calendar, Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { Calendar, Plus, Pencil, Trash2, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function DataTanggalRaporPage() {
@@ -250,111 +248,103 @@ export default function DataTanggalRaporPage() {
 
   if (loading) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
-          <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
-        </div>
-        <Card className="rounded-md">
-          <CardHeader>
-            <Skeleton className="h-6 w-48" />
-            <Skeleton className="h-4 w-96" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="h-64 w-full" />
-          </CardContent>
-        </Card>
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-6 w-56" />
+        <Skeleton className="h-64 w-full rounded-md" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
-          <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-xl font-semibold">Data Tanggal Rapor</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+          <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span className="text-xs text-destructive">{error}</span>
+          <button
+            type="button"
+            onClick={() => { setError(''); setLoading(true); fetchTanggalRapor(); }}
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+          >
+            Coba lagi
+          </button>
         </div>
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
       </div>
     );
   }
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Tanggal Rapor</h1>
-          <p className="text-muted-foreground">Kelola data tanggal pembagian rapor</p>
-        </div>
-        <Button onClick={handleCreateClick} className="bg-primary hover:bg-primary">
-          <Plus className="h-4 w-4 mr-2" />
-          Tambah Data
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-xl font-semibold">Data Tanggal Rapor</h1>
+        <Button onClick={handleCreateClick} aria-label="Tambah data tanggal rapor" title="Tambah data">
+          <Plus className="h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
 
-      <Card className="rounded-md">
-        <CardHeader>
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
           <div className="flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-foreground" />
-            <CardTitle>Daftar Tanggal Rapor</CardTitle>
+            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+            <h2 className="text-sm font-semibold">Daftar Tanggal Rapor</h2>
           </div>
-          <CardDescription>Data tanggal pembagian rapor per semester</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[60px]">No</TableHead>
+          <p className="text-[11px] font-medium tabular-nums">{tanggalRaporList.length} semester</p>
+        </div>
+        <div className="p-3">
+          <div className="rounded-md border border-foreground/25 overflow-hidden">
+            <Table className="[&_tr]:border-foreground/25">
+              <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-[60px] text-center">No</TableHead>
                   <TableHead>Semester</TableHead>
                   <TableHead>Tanggal Rapor</TableHead>
                   <TableHead>Tanggal Pelengkap</TableHead>
                   <TableHead>Tempat</TableHead>
-                  <TableHead className="text-right w-[150px]">Aksi</TableHead>
+                  <TableHead className="text-right w-[150px] pr-3">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {tanggalRaporList.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground">
-                      Belum ada data tanggal rapor
+                    <TableCell colSpan={6} className="h-32 text-center text-xs font-medium text-foreground/80">
+                      Belum ada data tanggal rapor. Klik tombol tambah untuk membuat data baru.
                     </TableCell>
                   </TableRow>
                 ) : (
                   tanggalRaporList.map((item, index) => (
-                    <TableRow key={item.tanggal_id}>
-                      <TableCell className="font-medium">{index + 1}</TableCell>
-                      <TableCell>{getSemesterLabel(item.semester_id)}</TableCell>
-                      <TableCell>{item.tanggal ? formatDate(item.tanggal) : '-'}</TableCell>
-                      <TableCell>{item.tanggal_pelengkap ? formatDate(item.tanggal_pelengkap) : '-'}</TableCell>
-                      <TableCell>{item.tempat_ttd || '-'}</TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
+                    <TableRow key={item.tanggal_id} className="hover:bg-muted/50">
+                      <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
+                      <TableCell className="py-1.5 text-xs font-medium">{getSemesterLabel(item.semester_id)}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] tabular-nums text-foreground/80">{item.tanggal ? formatDate(item.tanggal) : '-'}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] tabular-nums text-foreground/80">{item.tanggal_pelengkap ? formatDate(item.tanggal_pelengkap) : '-'}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] text-foreground/80">{item.tempat_ttd || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-right pr-3">
+                        <div className="flex justify-end gap-1">
                           <Button
                             onClick={() => handleEditClick(item)}
                             size="sm"
                             variant="outline"
-                            className="h-8"
+                            aria-label={`Edit tanggal rapor ${getSemesterLabel(item.semester_id)}`}
+                            title="Edit"
+                            className="h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                           >
-                            <Pencil className="h-3 w-3 mr-1" />
-                            Edit
+                            <Pencil className="h-4 w-4" aria-hidden="true" />
                           </Button>
                           <Button
                             onClick={() => handleDeleteClick(item)}
                             size="sm"
-                            variant="destructive"
-                            className="h-8"
+                            variant="ghost"
+                            aria-label={`Hapus tanggal rapor ${getSemesterLabel(item.semester_id)}`}
+                            title="Hapus"
+                            className="h-8 w-8 p-0 text-destructive hover:bg-destructive/10 hover:text-destructive [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                             disabled={deletingId === item.tanggal_id}
                           >
                             {deletingId === item.tanggal_id ? (
-                              <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                             ) : (
-                              <Trash2 className="h-3 w-3 mr-1" />
+                              <Trash2 className="h-4 w-4" aria-hidden="true" />
                             )}
-                            Hapus
                           </Button>
                         </div>
                       </TableCell>
@@ -364,8 +354,8 @@ export default function DataTanggalRaporPage() {
               </TableBody>
             </Table>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Create/Edit Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -376,14 +366,14 @@ export default function DataTanggalRaporPage() {
             </DialogTitle>
             <DialogDescription>
               {modalMode === 'create'
-                ? 'Isi form di bawah untuk menambahkan data tanggal rapor baru'
-                : 'Update informasi tanggal rapor'
+                ? 'Isi form di bawah untuk menambahkan data tanggal rapor baru.'
+                : 'Perbarui informasi tanggal rapor, lalu klik Simpan.'
               }
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
+          <div className="space-y-3 px-4 py-3">
+            <div className="space-y-1.5">
               <Label htmlFor="semester_id">Semester</Label>
               <Select
                 value={formData.semester_id}
@@ -410,8 +400,8 @@ export default function DataTanggalRaporPage() {
               </Select>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="tanggal">Tanggal Rapor</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="tanggal" className="text-xs font-semibold">Tanggal Rapor</Label>
               <Input
                 id="tanggal"
                 type="date"
@@ -421,8 +411,8 @@ export default function DataTanggalRaporPage() {
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="tanggal_pelengkap">Tanggal Cetak Pelengkap Rapor</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="tanggal_pelengkap" className="text-xs font-semibold">Tanggal Cetak Pelengkap Rapor</Label>
               <Input
                 id="tanggal_pelengkap"
                 type="date"
@@ -430,13 +420,13 @@ export default function DataTanggalRaporPage() {
                 onChange={(e) => setFormData({ ...formData, tanggal_pelengkap: e.target.value })}
                 disabled={isSaving}
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-[11px] text-foreground/80">
                 Dipakai pada baris &quot;Pada tanggal&quot; dan tanggal tanda tangan di PDF Pelengkap Rapor.
               </p>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="tempat_ttd">Tempat</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="tempat_ttd" className="text-xs font-semibold">Tempat</Label>
               <Input
                 id="tempat_ttd"
                 placeholder="Masukkan tempat pembagian rapor"
@@ -447,9 +437,10 @@ export default function DataTanggalRaporPage() {
             </div>
 
             {modalError && (
-              <Alert variant="destructive">
-                <AlertDescription>{modalError}</AlertDescription>
-              </Alert>
+              <div className="flex items-center gap-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2">
+                <AlertCircle className="h-3.5 w-3.5 shrink-0 text-destructive" aria-hidden="true" />
+                <p className="text-xs text-destructive">{modalError}</p>
+              </div>
             )}
           </div>
 
@@ -484,18 +475,18 @@ export default function DataTanggalRaporPage() {
       <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Konfirmasi Hapus</AlertDialogTitle>
-            <AlertDialogDescription>
-              Apakah Anda yakin ingin menghapus data tanggal rapor untuk semester{' '}
-              <span className="font-semibold text-foreground">
+            <AlertDialogTitle>Hapus data tanggal rapor?</AlertDialogTitle>
+            <AlertDialogDescription className="text-xs">
+              Data untuk semester{' '}
+              <span className="font-semibold">
                 {itemToDelete ? getSemesterLabel(itemToDelete.semester_id) : ''}
-              </span>
-              ?
-              <br />
-              <br />
-              Tindakan ini tidak dapat dibatalkan.
+              </span>{' '}
+              akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <div className="px-4 py-3 text-xs text-foreground/80">
+            Pastikan tanggal rapor semester tersebut sudah tidak dipakai sebelum melanjutkan.
+          </div>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deletingId !== null}>
               Batal

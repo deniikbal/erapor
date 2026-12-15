@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
     Popover,
@@ -18,33 +17,24 @@ import {
 } from '@/components/ui/command';
 import { toast } from 'sonner';
 import { 
-    FileSpreadsheet, 
     Download, 
     Check, 
     ChevronsUpDown, 
     Info, 
-    BookOpen, 
-    Users, 
-    Rocket,
-    LayoutDashboard,
-    FileOutput,
-    Loader2
+    Loader2,
+    AlertCircle,
 } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth-client';
 import { useSemester } from '@/components/providers/semester-context';
 import type { User, Kelas } from '@/lib/db';
-import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
     Tabs,
     TabsContent,
     TabsList,
     TabsTrigger,
 } from "@/components/ui/tabs";
-import {
-    Alert,
-    AlertDescription,
-} from "@/components/ui/alert";
 import ExcelJS from 'exceljs';
 import {
     fetchAllSemesters,
@@ -66,13 +56,85 @@ function getExcelCol(index: number): string {
     return col;
 }
 
+function KelasPicker({
+    id,
+    kelas,
+    value,
+    disabled,
+    onChange,
+}: {
+    id: string;
+    kelas: Kelas[];
+    value: string;
+    disabled?: boolean;
+    onChange: (nmKelas: string) => void;
+}) {
+    const [open, setOpen] = useState(false);
+    const selected = kelas.find(k => k.nm_kelas === value);
+
+    return (
+        <div className="flex flex-col gap-1">
+            <label htmlFor={id} className="text-xs font-semibold text-foreground">Unit kelas</label>
+            <Popover open={open} onOpenChange={setOpen}>
+                <PopoverTrigger asChild>
+                    <Button
+                        id={id}
+                        variant="outline"
+                        role="combobox"
+                        aria-expanded={open}
+                        aria-label="Pilih kelas"
+                        disabled={disabled}
+                        className="w-full justify-between font-normal"
+                    >
+                        <span className="truncate">
+                            {selected ? `${selected.nm_kelas} (${selected.jumlah_siswa || 0} siswa)` : 'Pilih kelas'}
+                        </span>
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" aria-hidden="true" />
+                    </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[--radix-popover-trigger-width] p-0" side="bottom" align="start" sideOffset={4}>
+                    <Command>
+                        <CommandInput placeholder="Cari kelas..." />
+                        <CommandList className="max-h-[300px] overflow-y-auto">
+                            <CommandEmpty>Kelas tidak ditemukan.</CommandEmpty>
+                            <CommandGroup>
+                                {kelas.map((k) => (
+                                    <CommandItem
+                                        key={k.rombongan_belajar_id}
+                                        value={k.nm_kelas}
+                                        onSelect={() => {
+                                            onChange(k.nm_kelas);
+                                            setOpen(false);
+                                        }}
+                                        className="flex cursor-pointer items-center justify-between"
+                                    >
+                                        <span className="flex items-center">
+                                            <Check
+                                                className={`mr-2 h-3 w-3 ${value === k.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
+                                                aria-hidden="true"
+                                            />
+                                            <span className="text-xs font-medium">{k.nm_kelas}</span>
+                                        </span>
+                                        <span className="text-[11px] tabular-nums text-foreground/80">{k.jumlah_siswa || 0}</span>
+                                    </CommandItem>
+                                ))}
+                            </CommandGroup>
+                        </CommandList>
+                    </Command>
+                </PopoverContent>
+            </Popover>
+        </div>
+    );
+}
+
 export default function LegerRaporPage() {
     const { activeSemester } = useSemester();
     const [user, setUser] = useState<User | null>(null);
     const [kelasData, setKelasData] = useState<{ kelas: Kelas[] }>({ kelas: [] });
     const [selectedKelas, setSelectedKelas] = useState<string>('');
     const [isGenerating, setIsGenerating] = useState(false);
-    const [openCombobox, setOpenCombobox] = useState(false);
+    const [isLoadingKelas, setIsLoadingKelas] = useState(true);
+    const [errorKelas, setErrorKelas] = useState('');
     const [isGeneratingAll, setIsGeneratingAll] = useState(false);
     const [bulkProgress, setBulkProgress] = useState({ current: 0, total: 0, currentClass: '' });
     const [isGeneratingAllSemester, setIsGeneratingAllSemester] = useState(false);
@@ -86,21 +148,23 @@ export default function LegerRaporPage() {
         loadUser();
     }, []);
 
-    useEffect(() => {
-        const fetchKelas = async () => {
-            try {
-                const res = await fetch('/api/kelas');
-                const data = await res.json();
-                setKelasData(data);
-            } catch (error) {
-                console.error('Error fetching kelas:', error);
-                toast.error('Gagal mengambil data kelas');
-            }
-        };
-
-        if (user) {
-            fetchKelas();
+    const fetchKelas = async () => {
+        setIsLoadingKelas(true);
+        setErrorKelas('');
+        try {
+            const res = await fetch('/api/kelas');
+            if (!res.ok) throw new Error('Data kelas gagal dimuat. Periksa koneksi lalu coba lagi.');
+            const data = await res.json();
+            setKelasData(data);
+        } catch (error) {
+            setErrorKelas(error instanceof Error ? error.message : 'Data kelas gagal dimuat. Periksa koneksi lalu coba lagi.');
+        } finally {
+            setIsLoadingKelas(false);
         }
+    };
+
+    useEffect(() => {
+        if (user) fetchKelas();
     }, [user]);
 
     const handleGenerateExcel = async () => {
@@ -1004,341 +1068,198 @@ export default function LegerRaporPage() {
         : 0;
 
     return (
-        <div className="container mx-auto p-4 space-y-4 max-w-5xl">
-            {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
-                <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                        <div className="h-6 w-1 bg-primary rounded-full" />
-                        <h1 className="text-base font-semibold">
-                            Leger Rapor
-                        </h1>
-                        <Badge variant="outline" className="border-input bg-card font-medium text-[11px] py-0 h-5">
-                             {activeSemester?.nama_semester || '...'}
-                        </Badge>
-                    </div>
-                    <p className="text-muted-foreground text-[11px]">
-                        Generate data kolektif nilai rapor siswa per kelas.
-                    </p>
-                </div>
-                
-                <div className="flex gap-4 bg-background p-2 rounded-lg border border-border">
-                    <div className="flex flex-col items-center px-2">
-                        <span className="text-[11px] text-muted-foreground">Kelas</span>
-                        <span className="text-sm font-semibold">{filteredKelas.length}</span>
-                    </div>
-                    <div className="w-[1px] h-6 bg-border self-center" />
-                    <div className="flex flex-col items-center px-2">
-                        <span className="text-[11px] text-muted-foreground">Siswa</span>
-                        <span className="text-sm font-semibold">{totalStudents}</span>
-                    </div>
-                </div>
+        <div className="space-y-3 pb-4">
+            <div className="flex flex-col gap-1">
+                <h1 className="text-2xl font-semibold">Leger Rapor</h1>
+                <p className="text-xs text-foreground/80">Unduh nilai kolektif satu kelas, semua kelas, atau semua semester dalam satu file Excel.</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-3">
-                    <Tabs defaultValue="single" className="w-full">
-                        <TabsList className="grid w-full grid-cols-3 p-1 rounded-md h-8">
-                            <TabsTrigger value="single" className="text-[11px] h-6">
-                                <LayoutDashboard className="w-3.5 h-3.5 mr-1" />
-                                Per Kelas
-                            </TabsTrigger>
-                            <TabsTrigger value="bulk" className="text-[11px] h-6">
-                                <Rocket className="w-3.5 h-3.5 mr-1" />
-                                Massal
-                            </TabsTrigger>
-                            <TabsTrigger value="all-semester" className="text-[11px] h-6">
-                                <FileOutput className="w-3.5 h-3.5 mr-1" />
-                                Semua Semester
-                            </TabsTrigger>
-                        </TabsList>
-
-                        <TabsContent value="single" className="mt-4">
-                            <Card className="rounded-md border bg-card overflow-hidden">
-                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
-                                    <div className="flex items-center gap-2">
-                                        <BookOpen className="w-4 h-4 text-foreground" />
-                                        <CardTitle className="text-sm font-bold text-foreground">Ekspor Leger Tunggal</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="space-y-4 py-4 px-4">
-                                    <div className="space-y-2">
-                                        <label className="text-[11px] font-bold text-muted-foreground ml-1">Pilih Unit Kelas</label>
-                                        <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
-                                            <PopoverTrigger asChild>
-                                                <Button
-                                                    variant="outline"
-                                                    role="combobox"
-                                                    aria-expanded={openCombobox}
-                                                    className="w-full justify-between h-8 border-input bg-background text-xs font-bold text-foreground transition-all"
-                                                >
-                                                    <span className="truncate">
-                                                        {selectedKelas
-                                                            ? `${selectedKelas} (${filteredKelas.find(k => k.nm_kelas === selectedKelas)?.jumlah_siswa || 0} Siswa)`
-                                                            : 'Cari dan pilih kelas...'}
-                                                    </span>
-                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-foreground" />
-                                                </Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-md border-input" side="bottom" align="start" sideOffset={4}>
-                                                <Command className="rounded-lg">
-                                                    <CommandInput placeholder="Ketik nama kelas..." className="h-11" />
-                                                    <CommandList className="max-h-[300px] overflow-y-auto">
-                                                        <CommandEmpty>Kelas tidak ditemukan.</CommandEmpty>
-                                                        <CommandGroup>
-                                                            {filteredKelas
-                                                                .sort((a, b) => a.nm_kelas.localeCompare(b.nm_kelas, 'id', { numeric: true, sensitivity: 'base' }))
-                                                                .map((kelas) => (
-                                                                    <CommandItem
-                                                                        key={kelas.rombongan_belajar_id}
-                                                                        value={kelas.nm_kelas}
-                                                                        onSelect={() => {
-                                                                            setSelectedKelas(kelas.nm_kelas);
-                                                                            setOpenCombobox(false);
-                                                                        }}
-                                                                        className="py-3 px-4 flex items-center justify-between cursor-pointer"
-                                                                    >
-                                                                        <div className="flex items-center">
-                                                                            <Check
-                                                                                className={`mr-3 h-3 w-3 text-foreground ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
-                                                                            />
-                                                                            <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
-                                                                        </div>
-                                                                        <Badge variant="secondary" className="bg-muted text-[11px] text-muted-foreground font-normal py-0">
-                                                                            {kelas.jumlah_siswa || 0}
-                                                                        </Badge>
-                                                                    </CommandItem>
-                                                                ))}
-                                                        </CommandGroup>
-                                                    </CommandList>
-                                                </Command>
-                                            </PopoverContent>
-                                        </Popover>
-                                    </div>
-
-                                    <Button
-                                        onClick={handleGenerateExcel}
-                                        disabled={!selectedKelas || isGenerating || isGeneratingAll}
-                                        className="w-full h-8 text-xs"
-                                    >
-                                        {isGenerating ? (
-                                            <>
-                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                Memproses...
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Download className="mr-2 h-4 w-4" />
-                                                Generate & Unduh Leger
-                                            </>
-                                        )}
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </TabsContent>
-
-                        <TabsContent value="bulk" className="mt-4">
-                            <Card className="rounded-md border bg-card overflow-hidden">
-                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
-                                    <div className="flex items-center gap-2">
-                                        <Rocket className="w-4 h-4 text-foreground" />
-                                        <CardTitle className="text-sm font-bold text-foreground">Generate Massal</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="space-y-4 py-4 px-4">
-                                    <div className="bg-card border border-input p-3 rounded-lg flex items-start gap-2">
-                                        <Info className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
-                                        <div className="text-[11px] text-foreground leading-relaxed font-medium">
-                                            Proses ini akan mengunduh banyak file Excel secara berurutan. Pastikan koneksi internet stabil.
-                                        </div>
-                                    </div>
-
-                                    {isGeneratingAll && (
-                                        <div className="space-y-4 p-6 bg-background rounded-md border border-border">
-                                            <div className="flex justify-between items-center mb-1">
-                                                <span className="text-sm font-bold text-foreground">Progres Keseluruhan</span>
-                                                <span className="text-sm font-semibold bg-muted px-1.5 py-0.5 rounded-full">{progressPercentage}%</span>
-                                            </div>
-                                            <Progress value={progressPercentage} className="h-3 bg-muted text-foreground" />
-                                            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
-                                                <div className="h-2 w-2 rounded-full bg-muted-foreground" />
-                                                Memproses: <span className="text-foreground">{bulkProgress.currentClass}</span> ({bulkProgress.current}/{bulkProgress.total})
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    <Button
-                                        onClick={handleGenerateAllExcel}
-                                        disabled={isGeneratingAll || isGenerating || filteredKelas.length === 0}
-                                        className="w-full h-8 text-xs"
-                                    >
-                                        {isGeneratingAll ? (
-                                            <>
-                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                STOP PROCESS
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Download className="mr-2 h-4 w-4" />
-                                                GENERATE ALL ({filteredKelas.length} KELAS)
-                                            </>
-                                        )}
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </TabsContent>
-
-                        <TabsContent value="all-semester" className="mt-4">
-                            <Card className="rounded-md border bg-card overflow-hidden">
-                                <CardHeader className="py-3 px-4 bg-background/50 border-b">
-                                    <div className="flex items-center gap-2">
-                                        <FileOutput className="w-4 h-4 text-foreground" />
-                                        <CardTitle className="text-sm font-bold text-foreground">Leger Semua Semester</CardTitle>
-                                    </div>
-                                </CardHeader>
-                                <CardContent className="space-y-4 py-4 px-4">
-                                    <div className="bg-card border border-input p-3 rounded-lg flex items-start gap-2">
-                                        <Info className="w-4 h-4 text-foreground mt-0.5 shrink-0" />
-                                        <div className="text-[11px] text-foreground leading-relaxed font-medium">
-                                            Menggabungkan nilai siswa dari <b>semua semester</b> ke dalam satu file Excel.
-                                            Header dikelompokkan per <b>mata pelajaran</b> (nama lengkap, 1 baris) dengan sub-kolom <b>SMT 1 &ndash; SMT 6</b> (template konsisten walau semester belum ada datanya) dan kolom <b>RATA-RATA</b> di tiap mapel.
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <label className="text-[11px] font-bold text-muted-foreground ml-1">Pilih Unit Kelas</label>
-                                        <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
-                                            <PopoverTrigger asChild>
-                                                <Button
-                                                    variant="outline"
-                                                    role="combobox"
-                                                    aria-expanded={openCombobox}
-                                                    className="w-full justify-between h-8 border-input bg-background text-xs font-bold text-foreground transition-all"
-                                                >
-                                                    <span className="truncate">
-                                                        {selectedKelas
-                                                            ? `${selectedKelas} (${filteredKelas.find(k => k.nm_kelas === selectedKelas)?.jumlah_siswa || 0} Siswa)`
-                                                            : 'Cari dan pilih kelas...'}
-                                                    </span>
-                                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 text-foreground" />
-                                                </Button>
-                                            </PopoverTrigger>
-                                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0 shadow-md border-input" side="bottom" align="start" sideOffset={4}>
-                                                <Command className="rounded-lg">
-                                                    <CommandInput placeholder="Ketik nama kelas..." className="h-11" />
-                                                    <CommandList className="max-h-[300px] overflow-y-auto">
-                                                        <CommandEmpty>Kelas tidak ditemukan.</CommandEmpty>
-                                                        <CommandGroup>
-                                                            {filteredKelas
-                                                                .sort((a, b) => a.nm_kelas.localeCompare(b.nm_kelas, 'id', { numeric: true, sensitivity: 'base' }))
-                                                                .map((kelas) => (
-                                                                    <CommandItem
-                                                                        key={kelas.rombongan_belajar_id}
-                                                                        value={kelas.nm_kelas}
-                                                                        onSelect={() => {
-                                                                            setSelectedKelas(kelas.nm_kelas);
-                                                                            setOpenCombobox(false);
-                                                                        }}
-                                                                        className="py-3 px-4 flex items-center justify-between cursor-pointer"
-                                                                    >
-                                                                        <div className="flex items-center">
-                                                                            <Check
-                                                                                className={`mr-3 h-3 w-3 text-foreground ${selectedKelas === kelas.nm_kelas ? 'opacity-100' : 'opacity-0'}`}
-                                                                            />
-                                                                            <span className="font-bold text-xs text-foreground">{kelas.nm_kelas}</span>
-                                                                        </div>
-                                                                        <Badge variant="secondary" className="bg-muted text-[11px] text-muted-foreground font-normal py-0">
-                                                                            {kelas.jumlah_siswa || 0}
-                                                                        </Badge>
-                                                                    </CommandItem>
-                                                                ))}
-                                                        </CommandGroup>
-                                                    </CommandList>
-                                                </Command>
-                                            </PopoverContent>
-                                        </Popover>
-                                    </div>
-
-                                    {isGeneratingAllSemester && (
-                                        <div className="space-y-3 p-4 bg-background rounded-md border border-border">
-                                            <div className="flex justify-between items-center mb-1">
-                                                <span className="text-sm font-bold text-foreground">Mengambil Data per Semester</span>
-                                                <span className="text-sm font-semibold bg-muted px-1.5 py-0.5 rounded-full">
-                                                    {allSemesterProgress.total > 0
-                                                        ? Math.round((allSemesterProgress.current / allSemesterProgress.total) * 100)
-                                                        : 0}%
-                                                </span>
-                                            </div>
-                                            <Progress
-                                                value={allSemesterProgress.total > 0
-                                                    ? (allSemesterProgress.current / allSemesterProgress.total) * 100
-                                                    : 0}
-                                                className="h-3 bg-muted text-foreground"
-                                            />
-                                            <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground bg-background p-3 rounded-md border">
-                                                <div className="h-2 w-2 rounded-full bg-muted-foreground" />
-                                                Memproses: <span className="text-foreground">{allSemesterProgress.currentSemester || '...'}</span> ({allSemesterProgress.current}/{allSemesterProgress.total})
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    <Button
-                                        onClick={handleGenerateAllSemesterExcel}
-                                        disabled={!selectedKelas || isGeneratingAllSemester || isGenerating || isGeneratingAll}
-                                        className="w-full h-8 text-xs"
-                                    >
-                                        {isGeneratingAllSemester ? (
-                                            <>
-                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                Memproses...
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Download className="mr-2 h-4 w-4" />
-                                                GENERATE LEGER SEMUA SEMESTER
-                                            </>
-                                        )}
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        </TabsContent>
-                    </Tabs>
-                </div>
-
-                <div className="space-y-4">
-                    <Card className="rounded-md border bg-card overflow-hidden">
-                        <div className="absolute top-0 right-0 p-3 opacity-5">
-                            <FileSpreadsheet className="w-16 h-16" />
+            <section aria-label="Semester aktif" className="rounded-md bg-primary px-4 py-4 text-primary-foreground">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="flex flex-col gap-1">
+                        <p className="flex items-center gap-1.5 text-[11px] font-semibold">
+                            <span className="h-2 w-2 rounded-full bg-accent-bright" aria-hidden="true" />
+                            Semester aktif
+                        </p>
+                        <p className="text-xl font-semibold">{activeSemester?.nama_semester || 'Belum ditentukan'}</p>
+                        <p className="text-xs">Tahun ajaran {activeSemester?.tahun_ajaran_id || '—'}</p>
+                    </div>
+                    <dl className="flex gap-4">
+                        <div className="text-right">
+                            <dt className="text-[11px] font-semibold">Kelas reguler</dt>
+                            <dd className="font-mono text-xs tabular-nums">{filteredKelas.length}</dd>
                         </div>
-                        <CardHeader className="py-2 px-3 border-b bg-muted/50">
-                            <CardTitle className="text-xs font-medium">Informasi Leger</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-3 py-4 px-4 relative z-10">
-                            <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
-                                <p className="text-[11px] text-muted-foreground">Semester</p>
-                                <p className="text-[11px] font-semibold">{activeSemester?.nama_semester || '-'}</p>
-                            </div>
-                            <div className="flex justify-between items-center bg-muted/40 p-2 rounded-sm">
-                                <p className="text-[11px] text-muted-foreground">Th Ajaran</p>
-                                <p className="text-[11px] font-semibold">{activeSemester?.tahun_ajaran_id || '-'}</p>
-                            </div>
-                            <div className="flex items-start gap-2 mt-2 bg-muted/50 p-2 rounded-sm">
-                                <Info className="h-3 w-3 text-muted-foreground mt-0.5" />
-                                <p className="text-[11px] text-muted-foreground leading-tight">
-                                    Mencakup Nilai Akhir, Absensi, dan Ekstrakurikuler.
-                                </p>
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <Alert className="bg-card border-input rounded-md py-2">
-                        <Info className="h-3.5 w-3.5 text-muted-foreground" />
-                        <AlertDescription className="text-[11px] text-muted-foreground leading-tight">
-                            Pastikan nilai sudah diposting oleh guru agar data muncul lengkap.
-                        </AlertDescription>
-                    </Alert>
+                        <div className="text-right">
+                            <dt className="text-[11px] font-semibold">Siswa</dt>
+                            <dd className="font-mono text-xs tabular-nums">{totalStudents}</dd>
+                        </div>
+                    </dl>
                 </div>
-            </div>
+            </section>
+
+            {errorKelas ? (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <p className="text-xs text-destructive">{errorKelas}</p>
+                    <Button variant="outline" size="sm" onClick={fetchKelas} className="ml-auto">Coba lagi</Button>
+                </div>
+            ) : isLoadingKelas ? (
+                <div className="space-y-2 rounded-md border border-foreground/30 bg-card p-3" role="status">
+                    <p className="text-xs text-foreground/80">Memuat data kelas...</p>
+                    <Skeleton className="h-8 w-full" />
+                    <Skeleton className="h-8 w-full" />
+                </div>
+            ) : (
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+                    <div className="space-y-3 lg:col-span-2">
+                        <Tabs defaultValue="single" className="w-full">
+                            <TabsList className="grid h-8 w-full grid-cols-3 rounded-md p-1">
+                                <TabsTrigger value="single" className="text-xs">Per kelas</TabsTrigger>
+                                <TabsTrigger value="bulk" className="text-xs">Semua kelas</TabsTrigger>
+                                <TabsTrigger value="all-semester" className="text-xs">Semua semester</TabsTrigger>
+                            </TabsList>
+
+                            <TabsContent value="single" className="mt-3">
+                                <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                                    <div className="border-b border-foreground/30 bg-table-header px-4 py-2.5 text-table-header-foreground">
+                                        <h2 className="text-base font-semibold">Satu kelas</h2>
+                                        <p className="text-xs text-table-header-foreground">Nilai akhir, absensi, dan ekstrakurikuler kelas terpilih.</p>
+                                    </div>
+                                    <div className="space-y-3 p-3">
+                                        <KelasPicker
+                                            id="kelas-single"
+                                            kelas={filteredKelas}
+                                            value={selectedKelas}
+                                            disabled={isGenerating || isGeneratingAll}
+                                            onChange={setSelectedKelas}
+                                        />
+                                        <Button
+                                            onClick={handleGenerateExcel}
+                                            disabled={!selectedKelas || isGenerating || isGeneratingAll}
+                                            className="w-full"
+                                        >
+                                            {isGenerating ? (
+                                                <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Membuat file...</>
+                                            ) : (
+                                                <><Download className="h-4 w-4" aria-hidden="true" /> Unduh leger kelas</>
+                                            )}
+                                        </Button>
+                                    </div>
+                                </div>
+                            </TabsContent>
+
+                            <TabsContent value="bulk" className="mt-3">
+                                <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                                    <div className="border-b border-foreground/30 bg-table-header px-4 py-2.5 text-table-header-foreground">
+                                        <h2 className="text-base font-semibold">Semua kelas</h2>
+                                        <p className="text-xs text-table-header-foreground">Satu file Excel per kelas, diunduh berurutan.</p>
+                                    </div>
+                                    <div className="space-y-3 p-3">
+                                        {isGeneratingAll && (
+                                            <div className="space-y-2 rounded-md border border-foreground/25 bg-muted/50 p-3">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-xs font-semibold">Progres keseluruhan</span>
+                                                    <span className="font-mono text-xs tabular-nums">{progressPercentage}%</span>
+                                                </div>
+                                                <Progress value={progressPercentage} className="h-2" />
+                                                <p className="text-xs text-foreground/80">
+                                                    Memproses <span className="font-medium text-foreground">{bulkProgress.currentClass || '...'}</span> ({bulkProgress.current} dari {bulkProgress.total})
+                                                </p>
+                                            </div>
+                                        )}
+                                        <Button
+                                            onClick={handleGenerateAllExcel}
+                                            disabled={isGeneratingAll || isGenerating || filteredKelas.length === 0}
+                                            className="w-full"
+                                        >
+                                            {isGeneratingAll ? (
+                                                <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Menghentikan...</>
+                                            ) : (
+                                                <><Download className="h-4 w-4" aria-hidden="true" /> Unduh {filteredKelas.length} file kelas</>
+                                            )}
+                                        </Button>
+                                        <p className="text-xs text-foreground/80">
+                                            {filteredKelas.length === 0
+                                                ? 'Belum ada kelas reguler pada semester aktif. Jalankan sinkronisasi data lebih dulu.'
+                                                : 'Jangan tutup tab selama proses berjalan agar semua file terunduh.'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </TabsContent>
+
+                            <TabsContent value="all-semester" className="mt-3">
+                                <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                                    <div className="border-b border-foreground/30 bg-table-header px-4 py-2.5 text-table-header-foreground">
+                                        <h2 className="text-base font-semibold">Semua semester</h2>
+                                        <p className="text-xs text-table-header-foreground">Satu file dengan kolom SMT 1 sampai SMT 6 dan rata-rata tiap mapel.</p>
+                                    </div>
+                                    <div className="space-y-3 p-3">
+                                        <KelasPicker
+                                            id="kelas-semester"
+                                            kelas={filteredKelas}
+                                            value={selectedKelas}
+                                            disabled={isGeneratingAllSemester || isGenerating || isGeneratingAll}
+                                            onChange={setSelectedKelas}
+                                        />
+
+                                        {isGeneratingAllSemester && (
+                                            <div className="space-y-2 rounded-md border border-foreground/25 bg-muted/50 p-3">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-xs font-semibold">Mengambil data per semester</span>
+                                                    <span className="font-mono text-xs tabular-nums">
+                                                        {allSemesterProgress.total > 0
+                                                            ? Math.round((allSemesterProgress.current / allSemesterProgress.total) * 100)
+                                                            : 0}%
+                                                    </span>
+                                                </div>
+                                                <Progress
+                                                    value={allSemesterProgress.total > 0
+                                                        ? (allSemesterProgress.current / allSemesterProgress.total) * 100
+                                                        : 0}
+                                                    className="h-2"
+                                                />
+                                                <p className="text-xs text-foreground/80">
+                                                    Memproses <span className="font-medium text-foreground">{allSemesterProgress.currentSemester || '...'}</span> ({allSemesterProgress.current} dari {allSemesterProgress.total})
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        <Button
+                                            onClick={handleGenerateAllSemesterExcel}
+                                            disabled={!selectedKelas || isGeneratingAllSemester || isGenerating || isGeneratingAll}
+                                            className="w-full"
+                                        >
+                                            {isGeneratingAllSemester ? (
+                                                <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Membuat file...</>
+                                            ) : (
+                                                <><Download className="h-4 w-4" aria-hidden="true" /> Unduh leger semua semester</>
+                                            )}
+                                        </Button>
+                                        {!selectedKelas && (
+                                            <p className="text-xs text-foreground/80">Pilih kelas lebih dulu untuk mengaktifkan tombol unduh.</p>
+                                        )}
+                                    </div>
+                                </div>
+                            </TabsContent>
+                        </Tabs>
+                    </div>
+
+                    <div className="space-y-3">
+                        <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                            <div className="border-b border-foreground/30 bg-table-header px-4 py-2.5 text-table-header-foreground">
+                                <h2 className="text-base font-semibold">Isi file</h2>
+                            </div>
+                            <div className="space-y-2 p-3">
+                                <p className="text-xs text-foreground/80">Leger memuat nilai akhir tiap mata pelajaran, absensi, dan ekstrakurikuler siswa.</p>
+                                <div className="flex items-start gap-2 rounded-sm bg-muted/50 px-2 py-1.5">
+                                    <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/80" aria-hidden="true" />
+                                    <p className="text-xs text-foreground/80">Nilai yang belum diposting guru tidak akan muncul di file.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

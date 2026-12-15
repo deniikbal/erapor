@@ -313,7 +313,7 @@ export default function GuruUpdateDataSiswaPage() {
                 placeholder="Cari nama siswa..."
                 value={searchNama}
                 onChange={(e) => setSearchNama(e.target.value)}
-                className="pl-8 h-8 text-xs border-border"
+                className="pl-8 text-xs border-border"
               />
             </div>
           </div>
@@ -352,7 +352,7 @@ export default function GuruUpdateDataSiswaPage() {
                           onClick={() => handleEditClick(siswa)}
                           size="sm"
                           variant="ghost"
-                          className="h-11 w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
+                          className="w-7 p-0 text-foreground hover:bg-accent hover:text-foreground"
                         >
                           <Pencil className="h-3 w-3" />
                         </Button>
@@ -387,7 +387,7 @@ export default function GuruUpdateDataSiswaPage() {
                       onClick={() => handleEditClick(siswa)}
                       size="sm"
                       variant="outline"
-                      className="h-11 text-[11px] font-bold border-border"
+                      className="text-[11px] font-bold border-border"
                     >
                       EDIT
                     </Button>
@@ -420,7 +420,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-11 text-[11px] font-bold border-border"
+                  className="text-[11px] font-bold border-border"
                 >
                   <ChevronLeft className="h-3 w-3 mr-1" />
                   PREV
@@ -458,7 +458,7 @@ export default function GuruUpdateDataSiswaPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-11 text-[11px] font-bold border-border"
+                  className="text-[11px] font-bold border-border"
                 >
                   NEXT
                   <ChevronRight className="h-3 w-3 ml-1" />
@@ -498,7 +498,7 @@ export default function GuruUpdateDataSiswaPage() {
                     value={selectedSiswa?.peserta_didik_id || ''}
                     readOnly
                     disabled
-                    className="h-8 bg-background font-mono text-[11px] border-border text-muted-foreground"
+                    className="bg-background font-mono text-[11px] border-border text-muted-foreground"
                   />
                 </div>
 
@@ -522,7 +522,7 @@ export default function GuruUpdateDataSiswaPage() {
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nis: e.target.value })}
                     disabled={isSaving}
                     placeholder="NIS"
-                    className="h-8 text-xs border-border"
+                    className="text-xs border-border"
                   />
                 </div>
 
@@ -534,7 +534,7 @@ export default function GuruUpdateDataSiswaPage() {
                     onChange={(e) => setFormDataSiswa({ ...formDataSiswa, nisn: e.target.value })}
                     disabled={isSaving}
                     placeholder="NISN"
-                    className="h-8 text-xs border-border"
+                    className="text-xs border-border"
                   />
                 </div>
 
@@ -569,7 +569,7 @@ export default function GuruUpdateDataSiswaPage() {
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, jenis_kelamin: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="jenis_kelamin" className="h-11 text-xs border-border">
+                    <SelectTrigger id="jenis_kelamin" className="text-xs border-border">
                       <SelectValue placeholder="Pilih JK" />
                     </SelectTrigger>
                     <SelectContent>
@@ -586,7 +586,7 @@ export default function GuruUpdateDataSiswaPage() {
                     onValueChange={(value) => setFormDataSiswa({ ...formDataSiswa, agama: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="agama" className="h-11 text-xs border-border">
+                    <SelectTrigger id="agama" className="text-xs border-border">
                       <SelectValue placeholder="Pilih Agama" />
                     </SelectTrigger>
                     <SelectContent>
@@ -701,7 +701,7 @@ export default function GuruUpdateDataSiswaPage() {
                     onValueChange={(value) => setFormDataPelengkap({ ...formDataPelengkap, status_dalam_kel: value })}
                     disabled={isSaving}
                   >
-                    <SelectTrigger id="status_dalam_kel" className="h-11 text-xs border-border">
+                    <SelectTrigger id="status_dalam_kel" className="text-xs border-border">
                       <SelectValue placeholder="Pilih status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -720,7 +720,7 @@ export default function GuruUpdateDataSiswaPage() {
                     value={formDataPelengkap.anak_ke}
                     onChange={(e) => setFormDataPelengkap({ ...formDataPelengkap, anak_ke: e.target.value })}
                     disabled={isSaving}
-                    className="h-8 text-xs border-border"
+                    className="text-xs border-border"
                   />
                 </div>
 

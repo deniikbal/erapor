@@ -23,7 +23,7 @@ export function MobileSidebar() {
                     <Menu className="h-6 w-6" />
                 </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-64">
+            <SheetContent side="left" className="w-64">
                 <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                 <Sidebar onNavigate={() => setOpen(false)} />
             </SheetContent>

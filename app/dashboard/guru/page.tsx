@@ -1,10 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -13,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -23,6 +20,9 @@ import {
 } from '@/components/ui/dialog';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import type { PTK } from '@/lib/db';
 import {
   Users,
@@ -31,6 +31,9 @@ import {
   UserCheck,
   GraduationCap,
   Search,
+  ChevronLeft,
+  ChevronRight,
+  AlertCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -192,52 +195,54 @@ export default function DataGuruPage() {
 
   const statisticsCards = [
     {
-      title: 'Total Guru',
+      title: 'Total PTK',
       value: loading ? null : totalGuru,
-      description: 'Pendidik & tenaga kependidikan',
+      description: 'Pendidik dan tenaga kependidikan',
       icon: Users,
-      lightBg: 'text-foreground',
     },
     {
       title: 'Guru Laki-laki',
       value: loading ? null : guruPria,
       description: `${totalGuru > 0 ? ((guruPria / totalGuru) * 100).toFixed(0) : 0}% dari total`,
       icon: UserCheck,
-      lightBg: 'text-foreground',
     },
     {
       title: 'Guru Perempuan',
       value: loading ? null : guruWanita,
       description: `${totalGuru > 0 ? ((guruWanita / totalGuru) * 100).toFixed(0) : 0}% dari total`,
       icon: GraduationCap,
-      lightBg: 'text-foreground',
     },
   ];
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <Skeleton className="h-32 w-full rounded-xl" />
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-6 w-56" />
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map(i => (
-            <Skeleton key={i} className="h-32 rounded-xl" />
+            <Skeleton key={i} className="h-20 rounded-md" />
           ))}
         </div>
-        <Skeleton className="h-96 w-full rounded-xl" />
+        <Skeleton className="h-96 w-full rounded-md" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Guru</h1>
-          <p className="text-muted-foreground">Kelola data pendidik dan tenaga kependidikan</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-xl font-semibold">Data Pendidik dan Tenaga Kependidikan</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+          <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span className="text-xs text-destructive">{error}</span>
+          <button
+            type="button"
+            onClick={() => { setError(''); setLoading(true); fetchGuru(); }}
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+          >
+            Coba lagi
+          </button>
         </div>
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
       </div>
     );
   }
@@ -247,15 +252,7 @@ export default function DataGuruPage() {
 
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-[11px] tracking-wide text-muted-foreground">Manajemen Guru</p>
-          <h1 className="text-base font-semibold">Data Pendidik &amp; Tenaga Kependidikan</h1>
-        </div>
-        <div className="flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5">
-          <Users className="h-3.5 w-3.5 text-muted-foreground" />
-          <p className="text-xs text-muted-foreground">Total PTK</p>
-          <p className="text-xs font-semibold tabular-nums">{totalGuru}</p>
-        </div>
+        <h1 className="text-xl font-semibold">Data Pendidik dan Tenaga Kependidikan</h1>
       </div>
 
       {/* Statistics Cards */}
@@ -263,11 +260,11 @@ export default function DataGuruPage() {
         {statisticsCards.map((stat) => (
           <div
             key={stat.title}
-            className="rounded-md border bg-card px-3 py-2.5"
+            className="rounded-md border border-foreground/30 bg-card px-3 py-2.5"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] text-muted-foreground">{stat.title}</p>
-              <stat.icon className="h-3.5 w-3.5 text-muted-foreground" />
+              <p className="text-[11px] font-medium text-foreground/80">{stat.title}</p>
+              <stat.icon className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
             </div>
             {stat.value === null ? (
               <div className="mt-1 h-5 w-10 animate-pulse rounded-sm bg-muted" />
@@ -276,40 +273,37 @@ export default function DataGuruPage() {
                 {stat.value.toLocaleString('id-ID')}
               </p>
             )}
-            <p className="text-[11px] text-muted-foreground">{stat.description}</p>
+            <p className="text-[11px] text-foreground/80">{stat.description}</p>
           </div>
         ))}
       </div>
 
       {/* Daftar Guru Table */}
-      <Card className="overflow-hidden">
-        <CardHeader className="border-b bg-muted/50 px-3 py-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Users className="h-3.5 w-3.5 text-muted-foreground" />
-              <CardTitle className="text-xs font-medium">
-                Daftar Guru &amp; Tenaga Kependidikan
-              </CardTitle>
-            </div>
-            <CardDescription className="text-[11px]">
-              {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredGuru.length)} dari {filteredGuru.length}
-            </CardDescription>
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <div className="flex items-center gap-2">
+            <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <h2 className="text-sm font-semibold">Daftar Guru dan Tenaga Kependidikan</h2>
           </div>
-        </CardHeader>
-        <CardContent className="p-3">
-          <div className="relative mb-4">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <p className="text-[11px] font-medium tabular-nums">
+            {filteredGuru.length === 0 ? '0' : `${indexOfFirstItem + 1} - ${Math.min(indexOfLastItem, filteredGuru.length)}`} dari {filteredGuru.length}
+          </p>
+        </div>
+        <div className="p-3">
+          <div className="relative mb-3 max-w-xs">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/80" aria-hidden="true" />
             <Input
               placeholder="Cari nama guru..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="max-w-xs pl-8 h-8 text-xs"
+              aria-label="Cari nama guru"
+              className="pl-8 text-xs"
             />
           </div>
 
-          <div className="rounded-sm border overflow-hidden">
-            <Table>
-              <TableHeader className="bg-muted/50">
+          <div className="rounded-md border border-foreground/25 overflow-hidden">
+            <Table className="[&_tr]:border-foreground/25">
+              <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                 <TableRow className="hover:bg-transparent">
                   <TableHead className="w-[44px] text-center">No</TableHead>
                   <TableHead>Nama PTK</TableHead>
@@ -323,35 +317,36 @@ export default function DataGuruPage() {
               <TableBody>
                 {currentItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-32 text-center text-muted-foreground text-xs">
-                      {searchQuery ? 'Tidak ada guru yang cocok dengan pencarian' : 'Tidak ada data guru'}
+                    <TableCell colSpan={7} className="h-32 text-center text-xs font-medium text-foreground/80">
+                      {searchQuery
+                        ? `Tidak ada guru yang cocok dengan pencarian "${searchQuery}". Hapus kata kunci untuk melihat semua.`
+                        : 'Belum ada data guru. Jalankan sinkronisasi dari e-Rapor lalu muat ulang.'}
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((guru, index) => (
                     <TableRow key={guru.ptk_id} className="hover:bg-muted/50">
-                      <TableCell className="text-center tabular-nums text-muted-foreground">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell>
+                      <TableCell className="py-1.5 text-center tabular-nums text-foreground/80">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="py-1.5">
                         <div className="text-xs font-medium">
-                          {guru.gelar_depan && <span className="font-normal text-muted-foreground mr-1">{guru.gelar_depan}</span>}
+                          {guru.gelar_depan && <span className="font-normal text-foreground/80 mr-1">{guru.gelar_depan}</span>}
                           {guru.nama}
-                          {guru.gelar_belakang && <span className="font-normal text-muted-foreground ml-1">, {guru.gelar_belakang}</span>}
+                          {guru.gelar_belakang && <span className="font-normal text-foreground/80 ml-1">, {guru.gelar_belakang}</span>}
                         </div>
                       </TableCell>
-                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{guru.nip || '-'}</TableCell>
-                      <TableCell className="text-[11px] tabular-nums text-muted-foreground">{guru.nuptk || '-'}</TableCell>
-                      <TableCell className="text-center">
-                        <span className="text-[11px] text-muted-foreground">{guru.jenis_kelamin}</span>
-                      </TableCell>
-                      <TableCell className="text-[11px] text-muted-foreground">{getJenisPTKLabel(guru.jenis_ptk_id)}</TableCell>
-                      <TableCell className="text-right pr-3">
+                      <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{guru.nip || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{guru.nuptk || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-center text-[11px] text-foreground/80">{guru.jenis_kelamin}</TableCell>
+                      <TableCell className="py-1.5 text-[11px] text-foreground/80">{getJenisPTKLabel(guru.jenis_ptk_id)}</TableCell>
+                      <TableCell className="py-1.5 text-right pr-3">
                         <Button
                           onClick={() => handleEditClick(guru)}
                           size="sm"
-                          className="h-11 px-2.5 text-[11px]"
+                          aria-label={`Edit data ${guru.nama}`}
+                          title="Edit data"
+                          className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                         >
-                          <Pencil className="h-3 w-3 mr-1" />
-                          Edit
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -363,19 +358,21 @@ export default function DataGuruPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-3">
-              <div className="text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+              <div className="text-xs font-medium text-foreground/80">
                 Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, filteredGuru.length)} dari {filteredGuru.length} data
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="h-11 text-[11px]"
+                  aria-label="Halaman sebelumnya"
+                  title="Halaman sebelumnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                 >
-                  Previous
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
                 <div className="flex gap-1">
@@ -385,19 +382,22 @@ export default function DataGuruPage() {
                       page === totalPages ||
                       (page >= currentPage - 1 && page <= currentPage + 1)
                     ) {
+                      const isCurrent = currentPage === page;
                       return (
                         <Button
                           key={page}
-                          variant={currentPage === page ? "default" : "outline"}
+                          variant={isCurrent ? 'default' : 'outline'}
                           size="sm"
                           onClick={() => paginate(page)}
-                          className="h-11 w-7 p-0 text-[11px]"
+                          aria-current={isCurrent ? 'page' : undefined}
+                          aria-label={`Halaman ${page}`}
+                          className="h-8 w-8 p-0 text-[11px] tabular-nums [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                         >
                           {page}
                         </Button>
                       );
                     } else if (page === currentPage - 2 || page === currentPage + 2) {
-                      return <span key={page} className="px-1 text-xs text-muted-foreground">...</span>;
+                      return <span key={page} className="px-1 text-xs text-foreground/80">...</span>;
                     }
                     return null;
                   })}
@@ -408,15 +408,17 @@ export default function DataGuruPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="h-11 text-[11px]"
+                  aria-label="Halaman berikutnya"
+                  title="Halaman berikutnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:[@media(pointer:coarse)]:w-11"
                 >
-                  Next
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Edit Guru Modal (nama + gelar) */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -424,12 +426,12 @@ export default function DataGuruPage() {
           <DialogHeader>
             <DialogTitle>Edit Data Guru</DialogTitle>
             <DialogDescription>
-              Update nama dan gelar untuk guru ini
+              Perbarui nama dan gelar guru, lalu klik Simpan.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
+          <div className="space-y-3 px-4 py-3">
+            <div className="space-y-1.5">
               <Label htmlFor="nama">Nama Guru<span className="text-destructive"> *</span></Label>
               <Input
                 id="nama"
@@ -439,7 +441,7 @@ export default function DataGuruPage() {
                 disabled={isSaving}
                 required
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-foreground/80">
                 Nama lengkap tanpa gelar
               </p>
             </div>
@@ -453,7 +455,7 @@ export default function DataGuruPage() {
                 onChange={(e) => setFormData({ ...formData, gelar_depan: e.target.value })}
                 disabled={isSaving}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-foreground/80">
                 Gelar akademik yang ditempatkan di depan nama
               </p>
             </div>
@@ -467,7 +469,7 @@ export default function DataGuruPage() {
                 onChange={(e) => setFormData({ ...formData, gelar_belakang: e.target.value })}
                 disabled={isSaving}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-foreground/80">
                 Gelar akademik yang ditempatkan di belakang nama
               </p>
             </div>

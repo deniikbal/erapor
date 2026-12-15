@@ -324,7 +324,7 @@ export default function KegiatanKokurikulerPage() {
             <div className="space-y-1.5">
               <Label className="text-[11px] font-bold text-muted-foreground">Pilih Tema Kokurikuler</Label>
               <Select value={selectedTema} onValueChange={setSelectedTema}>
-                <SelectTrigger className="h-11 text-xs border-border bg-white">
+                <SelectTrigger className="text-xs border-border bg-white">
                   <SelectValue placeholder="Pilih Tema" />
                 </SelectTrigger>
                 <SelectContent>
@@ -339,7 +339,7 @@ export default function KegiatanKokurikulerPage() {
             <div className="space-y-1.5">
               <Label className="text-[11px] font-bold text-muted-foreground">Pilih Fase</Label>
               <Select value={selectedFase} onValueChange={setSelectedFase}>
-                <SelectTrigger className="h-11 text-xs border-border bg-white w-full">
+                <SelectTrigger className="text-xs border-border bg-white w-full">
                   <SelectValue placeholder="Pilih Fase" />
                 </SelectTrigger>
                 <SelectContent>
@@ -382,7 +382,7 @@ export default function KegiatanKokurikulerPage() {
                 placeholder="Search..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-8 text-[11px] border-border focus-visible:ring-ring bg-white shadow-none"
+                className="pl-9 text-[11px] border-border focus-visible:ring-ring bg-white shadow-none"
               />
             </div>
           </div>
@@ -465,7 +465,7 @@ export default function KegiatanKokurikulerPage() {
                             <Button 
                               variant="outline" 
                               size="sm" 
-                              className="h-11 px-2 text-[11px] font-bold bg-muted text-primary border-border hover:bg-primary hover:text-white transition-all gap-1"
+                              className="px-2 text-[11px] font-bold bg-muted text-primary border-border hover:bg-primary hover:text-white transition-all gap-1"
                             >
                               <Settings2 className="h-3 w-3" />
                               Opsi
@@ -495,9 +495,9 @@ export default function KegiatanKokurikulerPage() {
           <div className="p-4 border-t bg-muted/30 flex items-center justify-between">
             <p className="text-[11px] font-medium text-muted-foreground">Showing {filteredKegiatan.length} items</p>
             <div className="flex items-center gap-1">
-              <Button variant="outline" size="sm" className="h-11 w-7 p-0 border-border" disabled><ChevronLeft className="h-4 w-4" /></Button>
-              <Button variant="default" size="sm" className="h-11 w-7 p-0 bg-primary text-white text-[11px] font-bold rounded-sm shadow-sm">1</Button>
-              <Button variant="outline" size="sm" className="h-11 w-7 p-0 border-border" disabled><ChevronRight className="h-4 w-4" /></Button>
+              <Button variant="outline" size="sm" className="w-7 p-0 border-border" disabled><ChevronLeft className="h-4 w-4" /></Button>
+              <Button variant="default" size="sm" className="w-7 p-0 bg-primary text-white text-[11px] font-bold rounded-sm shadow-sm">1</Button>
+              <Button variant="outline" size="sm" className="w-7 p-0 border-border" disabled><ChevronRight className="h-4 w-4" /></Button>
             </div>
           </div>
         </CardContent>
@@ -520,7 +520,7 @@ export default function KegiatanKokurikulerPage() {
               <div className="space-y-1.5 col-span-2 md:col-span-1">
                  <Label className="text-[11px] font-bold text-muted-foreground">Fase</Label>
                  <Select value={formData.fase} onValueChange={(val) => setFormData({...formData, fase: val})}>
-                    <SelectTrigger className="h-11 text-xs border-border">
+                    <SelectTrigger className="text-xs border-border">
                        <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -537,7 +537,7 @@ export default function KegiatanKokurikulerPage() {
                 value={formData.nama_kegiatan}
                 onChange={(e) => setFormData({ ...formData, nama_kegiatan: e.target.value })}
                 placeholder="Masukkan judul kegiatan..."
-                className="h-9 text-xs border-border focus-visible:ring-ring"
+                className="text-xs border-border focus-visible:ring-ring"
               />
             </div>
 
@@ -568,14 +568,14 @@ export default function KegiatanKokurikulerPage() {
               variant="outline" 
               onClick={() => setDialogOpen(false)}
               disabled={saving}
-              className="h-9 text-[11px] font-bold gap-2 border-border bg-white"
+              className="text-[11px] font-bold gap-2 border-border bg-white"
             >
               <X className="h-4 w-4" /> Batal
             </Button>
             <Button 
               onClick={handleSave}
               disabled={saving}
-              className="h-9 bg-primary hover:bg-black text-white text-[11px] font-bold gap-2"
+              className="bg-primary hover:bg-black text-white text-[11px] font-bold gap-2"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               {editingKegiatan ? 'Simpan Perubahan' : 'Simpan Kegiatan'}
@@ -602,7 +602,7 @@ export default function KegiatanKokurikulerPage() {
                 variant="outline"
                 onClick={() => setDeleteDialogOpen(false)}
                 disabled={deleting}
-                className="h-9 text-[11px] font-bold flex-1 border-border bg-white"
+                className="text-[11px] font-bold flex-1 border-border bg-white"
               >
                 Batal
               </Button>
@@ -610,7 +610,7 @@ export default function KegiatanKokurikulerPage() {
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={deleting}
-                className="h-9 text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive shadow-md"
+                className="text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive shadow-md"
               >
                 {deleting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Hapus Sekarang'}
               </Button>
@@ -709,7 +709,7 @@ export default function KegiatanKokurikulerPage() {
                               size="sm"
                               disabled={loadingAction}
                               onClick={() => handleRemoveTarget(item.id_target)}
-                              className="h-11 w-7 p-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              className="w-7 p-0 text-destructive hover:bg-destructive/10 hover:text-destructive"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
@@ -741,7 +741,7 @@ export default function KegiatanKokurikulerPage() {
                     placeholder="Cari dimensi atau subdimensi..."
                     value={searchSubdimensiQuery}
                     onChange={(e) => setSearchSubdimensiQuery(e.target.value)}
-                    className="pl-9 h-8 text-[11px] border-border bg-white focus-visible:ring-ring"
+                    className="pl-9 text-[11px] border-border bg-white focus-visible:ring-ring"
                   />
                 </div>
                 <p className="text-[11px] text-muted-foreground italic">

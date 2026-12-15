@@ -184,6 +184,39 @@ export async function GET(request: NextRequest) {
       const subjectsMap: Record<string, any> = {};
       const semestersSet = new Set<string>();
 
+      // Seed semua mapel kurikulum tingkat siswa ini dulu, supaya mapel yang
+      // belum punya nilai tetap tampil (kosong) di tabel/grafik, bukan hilang.
+      const kelasRows = await sql`
+        SELECT k.nm_kelas, k.tingkat_pendidikan_id
+        FROM tabel_anggotakelas ak
+        JOIN tabel_kelas k ON k.rombongan_belajar_id = ak.rombongan_belajar_id
+        WHERE ak.peserta_didik_id = ${peserta_didik_id}
+        ORDER BY k.semester_id DESC
+        LIMIT 1
+      `;
+      const tingkatSiswa = kelasRows.length > 0 ? kelasRows[0].tingkat_pendidikan_id : 10;
+      const peminatanSiswa = kelasRows.length > 0 ? detectPeminatan(kelasRows[0].nm_kelas) : null;
+      const kurikulum = await retryQuery(async () => {
+        return await sql`
+          SELECT m.mata_pelajaran_id, m.nm_lokal as nm_mapel,
+                 tm.nm_ringkas as nm_mapel_pendek, m.klp_mpl
+          FROM tabel_map_mapelk2013 m
+          LEFT JOIN tabel_mapel tm ON tm.mata_pelajaran_id = m.mata_pelajaran_id
+          WHERE m.tingkat_pendidikan_id = ${tingkatSiswa}
+          ORDER BY m.urut_rapor
+        `;
+      });
+      kurikulum
+        .filter((s: any) => Number(s.mata_pelajaran_id) !== 500050000)
+        .filter((s: any) => s.klp_mpl !== 2 || filterMapelPilihan([s], peminatanSiswa).length > 0)
+        .forEach((s: any) => {
+          subjectsMap[s.mata_pelajaran_id] = {
+            subject: s.nm_mapel_pendek || s.nm_mapel,
+            fullName: s.nm_mapel,
+            nm_kelas: kelasRows[0]?.nm_kelas,
+          };
+        });
+
       // ponytail: group by mata_pelajaran_id, not nm_ringkas.
       // nm_ringkas isn't unique (e.g. both Bahasa Indonesia & Inggris = "BI"),
       // so old code collapsed different subjects into one chart bar.

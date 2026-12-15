@@ -472,7 +472,7 @@ export default function KelompokKokurikulerPage() {
                 <Filter className="h-3 w-3" /> Filter Tingkat
               </Label>
               <Select value={selectedTingkatFilter} onValueChange={setSelectedTingkatFilter}>
-                <SelectTrigger className="h-11 text-xs border-border bg-white">
+                <SelectTrigger className="text-xs border-border bg-white">
                   <SelectValue placeholder="Pilih Tingkat" />
                 </SelectTrigger>
                 <SelectContent>
@@ -494,7 +494,7 @@ export default function KelompokKokurikulerPage() {
                   placeholder="Cari nama kelompok atau koordinator..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 h-9 text-[11px] border-border focus-visible:ring-ring bg-white shadow-none"
+                  className="pl-9 text-[11px] border-border focus-visible:ring-ring bg-white shadow-none"
                 />
               </div>
             </div>
@@ -650,7 +650,7 @@ export default function KelompokKokurikulerPage() {
                   value={formData.nm_kelompok}
                   onChange={(e) => setFormData({ ...formData, nm_kelompok: e.target.value })}
                   placeholder=""
-                  className="h-10 text-sm border-border focus-visible:ring-ring rounded-md"
+                  className="text-sm border-border focus-visible:ring-ring rounded-md"
                 />
               </div>
             </div>
@@ -661,7 +661,7 @@ export default function KelompokKokurikulerPage() {
               <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.tingkat_pendidikan_id} onValueChange={(val) => setFormData({...formData, tingkat_pendidikan_id: val})}>
-                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
+                    <SelectTrigger className="text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Tingkat" />
                     </SelectTrigger>
                     <SelectContent>
@@ -679,7 +679,7 @@ export default function KelompokKokurikulerPage() {
               <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.fase} onValueChange={(val) => setFormData({...formData, fase: val})}>
-                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
+                    <SelectTrigger className="text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Fase" />
                     </SelectTrigger>
                     <SelectContent>
@@ -696,7 +696,7 @@ export default function KelompokKokurikulerPage() {
               <div className="col-span-1 text-center font-bold text-foreground">:</div>
               <div className="col-span-4">
                  <Select value={formData.ptk_id} onValueChange={(val) => setFormData({...formData, ptk_id: val})}>
-                    <SelectTrigger className="h-10 text-sm border-border rounded-md">
+                    <SelectTrigger className="text-sm border-border rounded-md">
                        <SelectValue placeholder="Pilih Koordinator" />
                     </SelectTrigger>
                     <SelectContent className="max-h-[250px]">
@@ -716,14 +716,14 @@ export default function KelompokKokurikulerPage() {
               variant="outline" 
               onClick={() => setDialogOpen(false)}
               disabled={loadingAction}
-              className="h-10 text-white bg-muted hover:bg-muted0 border-none px-6"
+              className="text-white bg-muted hover:bg-muted0 border-none px-6"
             >
               Close
             </Button>
             <Button 
               onClick={handleSave}
               disabled={loadingAction}
-              className="h-10 bg-muted0 hover:bg-muted text-white px-6 gap-2"
+              className="bg-muted0 hover:bg-muted text-white px-6 gap-2"
             >
               {loadingAction ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               Simpan
@@ -761,7 +761,7 @@ export default function KelompokKokurikulerPage() {
                   </p>
                   <Button 
                     onClick={handleSwitchToAdd}
-                    className="h-11 bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3  shadow-sm"
+                    className="bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3  shadow-sm"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Tambah Kokurikuler
@@ -869,13 +869,13 @@ export default function KelompokKokurikulerPage() {
                       placeholder="Cari kegiatan..."
                       value={searchKegiatanQuery}
                       onChange={(e) => setSearchKegiatanQuery(e.target.value)}
-                      className="pl-7 h-7 text-[11px] border-border bg-white"
+                      className="pl-7 text-[11px] border-border bg-white"
                     />
                   </div>
                   <Button 
                     onClick={() => setIsAddingKegiatan(false)}
                     variant="ghost"
-                    className="h-11 text-muted-foreground text-[11px] font-bold gap-1.5 px-3 hover:bg-muted/50 "
+                    className="text-muted-foreground text-[11px] font-bold gap-1.5 px-3 hover:bg-muted/50 "
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     KEMBALI
@@ -972,7 +972,7 @@ export default function KelompokKokurikulerPage() {
                   </p>
                   <Button 
                     onClick={handleSwitchToAddMember}
-                    className="h-11 bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3 "
+                    className="bg-primary hover:bg-black text-white text-[11px] font-bold gap-1.5 px-3 "
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Tambah Anggota
@@ -1062,7 +1062,7 @@ export default function KelompokKokurikulerPage() {
                           fetchAvailableSiswa(val);
                         }}
                       >
-                        <SelectTrigger className="h-11 text-[11px] border-border bg-white font-bold text-foreground">
+                        <SelectTrigger className="text-[11px] border-border bg-white font-bold text-foreground">
                           <SelectValue placeholder="PILIH KELAS REGULER" />
                         </SelectTrigger>
                         <SelectContent>
@@ -1180,7 +1180,7 @@ export default function KelompokKokurikulerPage() {
                 variant="outline"
                 onClick={() => setConfirmDeleteOpen(false)}
                 disabled={loadingAction}
-                className="h-9 text-[11px] font-bold flex-1 border-border bg-white"
+                className="text-[11px] font-bold flex-1 border-border bg-white"
               >
                 Batal
               </Button>
@@ -1188,7 +1188,7 @@ export default function KelompokKokurikulerPage() {
                 variant="destructive"
                 onClick={confirmDelete}
                 disabled={loadingAction}
-                className="h-9 text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive shadow-md"
+                className="text-[11px] font-bold flex-1 bg-destructive hover:bg-destructive shadow-md"
               >
                 {loadingAction ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Hapus Sekarang'}
               </Button>

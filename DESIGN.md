@@ -7,7 +7,7 @@ Arah desain untuk aplikasi e-Rapor SMAN 1 Bantarujeg. Dokumen ini adalah sumber 
 - Produk: e-Rapor (internal, dipakai guru, wali kelas, admin sekolah). Bukan produk publik, tidak dijual.
 - Karakter: tenang, rapi, administratif. Pengguna membuka aplikasi untuk menyelesaikan satu pekerjaan (isi nilai, cetak rapor, cek rekap), bukan untuk melihat desain.
 - Kesibukan yang wajar: tabel panjang, form isian, status pengisian. Desain harus membuat angka mudah dibaca, bukan bersaing dengan angka.
-- Nada visual: institusional, hijau sekolah, netral dominan. Satu aksen hijau di titik keputusan.
+- Nada visual: institusional, petrol dominan, netral hangat. Satu aksen kunyit hanya untuk penanda keadaan aktif.
 
 ## 2. Palet
 
@@ -16,19 +16,22 @@ Sumber tunggal: `app/globals.css` (token shadcn dalam HSL).
 | Token | Light | Pemakaian |
 |---|---|---|
 | `--background` | `0 0% 100%` | Dasar halaman |
-| `--foreground` | `0 0% 3.9%` | Teks utama |
-| `--primary` | `138 68% 30%` (hijau sekolah) | Tombol utama, fokus ring, penanda aktif |
+| `--foreground` | `30 12% 12%` (`#221F1B`) | Teks utama. Rasio 16,41:1 di atas putih |
+| `--primary` | `190 72% 21%` (petrol `#0F4F5C`) | Tombol utama, fokus ring, panel status |
 | `--primary-foreground` | `0 0% 100%` | Teks di atas primary |
-| `--muted` | `0 0% 96.1%` | Latar label kolom, baris selang-seling |
-| `--muted-foreground` | `0 0% 45.1%` | Teks sekunder. Rasio 4.73:1 di atas putih, aman untuk 12px ke atas |
-| `--destructive` | `0 84.2% 60.2%` | Hanya pesan gagal, tidak untuk dekorasi |
-| `--border` / `--input` | `0 0% 89.8%` | Garis pemisah dan tepi field |
+| `--muted` | `40 24% 95%` | Latar label kolom, baris selang-seling |
+| `--muted-foreground` | `33 10% 36%` (`#655D53`) | Teks sekunder. Rasio 6,47:1 di atas putih dan 5,84:1 di atas muted (diukur 2026, checker WCAG) |
+| `--accent` | `36 85% 92%` (kunyit pucat) | Latar hover. Teks petrol di atasnya 8,01:1. Kunyit kuat `32 95% 32%` hanya untuk penanda aktif non-teks dan chart-2, 5,47:1 di atas putih |
+| `--destructive` | `0 72% 45%` | Hanya pesan gagal, tidak untuk dekorasi |
+| `--table-header` / `--table-header-foreground` | `192 45% 85%` / `190 72% 21%` | Fill baris header tabel dengan teksnya. Rasio 6,82:1. Mode gelap: `192 40% 24%` dengan teks putih, 9,35:1 |
+| `--accent-bright` | `36 95% 55%` | Titik penanda aktif di atas panel petrol saja. Non-teks 4,45:1 terhadap petrol |
+| `--border` / `--input` | `36 18% 87%` (netral hangat) | Garis pemisah dan tepi field |
 
 Aturan warna:
 
-- Maksimal 2 warna inti (hijau + netral) dan 1 aksen (hijau primary). Tidak ada warna tambahan per kategori, per mapel, atau per jenis ujian.
+- Maksimal 2 warna inti (petrol + netral hangat) dan 1 aksen (kunyit, hanya untuk penanda keadaan aktif dan chart-2). Tidak ada warna tambahan per kategori, per mapel, atau per jenis ujian. Pengecualian: batang grafik nilai per mapel boleh memakai palet `COLORS` delapan hue di halaman grafik, karena tiap batang berdiri sendiri dan sumbu X sudah menyebut nama mapelnya.
 - Warna hanya dipakai untuk menandai keadaan yang tidak bisa ditulis label: gagal, terisi, belum terisi. Warna yang hanya mengulang teks di sebelahnya dihapus.
-- Teks sekunder wajib memakai `text-muted-foreground` penuh. Dilarang menambah alpha (`/60`, `/70`) pada teks, karena menurunkan kontras ke bawah 4.5:1.
+- Teks sekunder wajib lolos 4,5:1 terukur: token `muted-foreground` penuh, atau `foreground` dengan alpha minimal `/80`. Alpha di bawah `/80` pada teks dilarang.
 
 ## 3. Yang dilarang
 
@@ -54,8 +57,11 @@ Aturan warna:
 
 - Skala spasi: 4, 8, 12, 16, 24, 32, 48.
 - Radius: `--radius: 0.375rem` (6px) untuk field, tombol, kartu. `rounded-full` hanya untuk garis aksen atau avatar.
+- Tinggi field seragam: semua `Input` dan `SelectTrigger` memakai `h-8` (32px) dari komponen dasarnya di `components/ui/`. Halaman dilarang menimpa tinggi field dengan `h-9`, `h-10`, `h-11`, atau `h-7`; kalau butuh beda tinggi, ubah komponen dasarnya, bukan per halaman. Pada perangkat sentuh (`pointer: coarse`), field naik ke 44px lewat varian media query di komponen dasar.
 - Elevasi: tanpa bayangan untuk komponen datar; `shadow-md` hanya untuk dialog, dropdown, popover.
-- Target sentuh minimal 44x44px untuk setiap kontrol, termasuk tombol ikon.
+- Target sentuh minimal 44x44px untuk kontrol di perangkat sentuh (`pointer: coarse`). Pada pointer halus (mouse), kontrol di dalam baris tabel boleh 32px agar tabel data tetap padat, tetap di atas minimum WCAG 24px.
+- Tinggi tombol seragam: semua `Button` memakai `h-8` (32px) dari komponen dasarnya, termasuk varian `default`, `sm`, `lg`, dan `icon` (32x32). Halaman dilarang menimpa tinggi tombol dengan `h-9`, `h-10`, atau `h-11`; kalau butuh beda tinggi, ubah komponen dasarnya. Tinggi ini sama dengan tinggi field, jadi baris form dan toolbar sejajar.
+- Kepadatan tabel data: padding sel `py-1.5`, header 32px, teks 11-12px, sehingga satu baris sekitar 28px. Tabel panjang dibungkus scroll container dengan header sticky (`max-h` + `thead` sticky) supaya halaman tidak memanjang tanpa batas. Padding baris besar hanya untuk tabel pengaturan berbaris sedikit. Baris header tabel memakai token `table-header` dengan teks `table-header-foreground` (lihat resep 11.1), supaya batas header dan data terbaca tanpa terlihat pekat seperti primary penuh.
 
 ## 6. Ikon
 
@@ -66,6 +72,7 @@ Aturan warna:
 ## 7. CTA dan copy
 
 - Kata kerja spesifik: "Masuk", "Simpan nilai", "Cetak rapor", "Unduh rekap". Dilarang "Get Started", "Learn More", "Submit", "Kirim".
+- Tombol di dalam baris tabel dan toolbar memakai ikon saja, dengan `aria-label` dan `title` berbahasa Indonesia yang menyebut tindakan dan objeknya (mis. `aria-label="Jadikan 2026/2027 Ganjil semester aktif"`). Ikon dekoratif di dalamnya wajib `aria-hidden="true"`. Tombol pada dialog konfirmasi tetap memakai teks.
 - Bahasa Indonesia untuk semua teks UI. Nama teknis (NISN, NIP, semester) dibiarkan apa adanya.
 - Tanpa em dash. Pakai koma, titik, titik dua, atau kurung.
 - Tanpa buzzword: modern, seamless, powerful, revolusioner, cerdas, terintegrasi.
@@ -74,10 +81,10 @@ Aturan warna:
 
 ## 8. Dials
 
-`Dial: ENERGY 1 / RHYTHM 1 / MOTION 1`
+`Dial: ENERGY 1 / RHYTHM 2 / MOTION 1`
 
 - ENERGY 1: aplikasi kerja, bukan halaman pemasaran. Tidak ada hero, tidak ada statistik pembuka.
-- RHYTHM 1: komposisi seragam dan dapat diprediksi. Konsistensi lebih penting daripada variasi pada layar administratif.
+- RHYTHM 2: halaman data tetap seragam dan dapat diprediksi. Halaman pengaturan/status (mis. Semester) boleh memakai panel status solid dan timeline agar keadaan aktif terbaca tanpa membaca tabel. Konsistensi lebih penting daripada variasi di layar data.
 - MOTION 1: hover dan transisi 150-200ms saja. Tanpa animasi masuk, tanpa loop.
 
 ## 9. Keadaan wajib
@@ -96,7 +103,64 @@ Setiap layar yang menampilkan data wajib punya empat keadaan yang ditulis dengan
 - Setiap field punya `<label>` yang terlihat. Setiap tombol ikon punya `aria-label` berbahasa Indonesia.
 - Gambar punya `alt` yang menyebut isinya, atau `alt=""` bila murni dekoratif, plus `width`/`height`.
 
-## 11. Keputusan yang belum diambil
+## 11. Pola halaman (terapkan ke halaman lain)
+
+Bagian ini pola dari halaman Semester yang sudah diterapkan. Terapkan urut: token dulu (bagian 2), baru pola per halaman. Komponen baru dilarang memakai hex atau hsl literal; warna apa pun harus lewat token. Dua arbitrary value yang tersisa hanya inset shadow baris aktif di 11.1, dan itu memakai `var(--primary)`.
+
+### 11.1 Tabel data
+
+- Pembungkus kartu: `rounded-md border border-foreground/30 bg-card overflow-hidden`.
+- Tabel panjang (data utama halaman atau lebih dari 30 baris): pembungkus menjadi scroll container. Tambah `max-h-[70vh] overflow-y-auto` pada pembungkus dan `sticky top-0 z-10` pada `TableHeader`. Fill token membuat header tetap buram saat sticky.
+- Tabel: className `[&_tr]:border-foreground/25`.
+- Header: `<TableHeader className="bg-table-header [&_th]:text-table-header-foreground">`. Jangan pakai `bg-muted` untuk header tabel data.
+- Sel: `py-1.5`. Teks isi `text-xs`. Angka rata kanan dengan `text-right tabular-nums`. Kode dan NISN `font-mono tabular-nums`. Teks sekunder `text-foreground/80`.
+- Baris aktif atau terpilih: `bg-muted shadow-[inset_3px_0_0_hsl(var(--primary))]` ditambah label teks status. Status tidak boleh warna saja.
+- State di dalam tabel: memuat memakai Skeleton satu baris selebar tabel, kosong dan gagal memakai satu baris `colSpan` penuh dengan kalimat sebab dan langkah berikut (bagian 9).
+
+### 11.2 Panel status (halaman pengaturan)
+
+Pakai hanya bila ada satu keadaan aktif yang menentukan isi halaman (semester aktif, periode berjalan).
+
+- Kelas panel: `rounded-md bg-primary px-4 py-4 text-primary-foreground`. Tanpa gradien dan tanpa shadow.
+- Label keadaan: `text-[11px] font-semibold` sentence case, didahului titik `h-2 w-2 rounded-full bg-accent-bright`, `aria-hidden="true"`.
+- Judul panel: `text-xl font-semibold`. Meta periode: `text-xs`. Kode: `font-mono text-xs tabular-nums`, rata kanan pada baris yang sama.
+- Semua teks panel `primary-foreground` penuh, tanpa alpha.
+
+### 11.3 Timeline (opsional)
+
+Pakai hanya untuk item kronologis maksimal 8 dengan penanda aktif yang penting.
+
+- Container sama dengan pembungkus kartu 11.1, `ol` dengan `aria-label` "Linimasa ...", `overflow-x-auto`.
+- Node aktif: titik `border-chart-2 bg-chart-2` dengan `aria-current="true"` pada `li`. Node nonaktif: `border-foreground/50 bg-card`.
+- Label nama `text-[11px]`, kode `font-mono text-[11px] tabular-nums`. Nama node aktif `font-semibold`, lainnya `text-foreground/80`.
+
+### 11.4 Tombol ikon baris dan toolbar
+
+- Di dalam baris tabel: `h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`. Ikon `h-4 w-4` dengan `aria-hidden="true"`. `aria-label` menyebut tindakan dan objek, `title` menyebut tindakannya saja. Saat loading, ikon diganti `Loader2` dengan `animate-spin`.
+- Di toolbar halaman: `h-11 w-11 p-0`.
+- Di dialog: tetap tombol teks (bagian 7). Jangan jadikan ikon saja.
+
+### 11.5 Dialog
+
+- `DialogContent` bawaannya tanpa padding dan tanpa gap (`gap-0 overflow-hidden border border-foreground/30 bg-card`). Halaman wajib memberi padding pada body: `px-4 py-3`.
+- `DialogHeader` memakai fill `bg-table-header` dengan teks `table-header-foreground`, padding `px-4 py-2.5`, dan `pr-12` agar judul tidak menabrak tombol tutup.
+- `DialogTitle` 14px semibold, `DialogDescription` 12px `table-header-foreground/80`.
+- `DialogFooter` adalah strip terpisah: `border-t border-foreground/20 bg-muted/60 px-4 py-3`, tombol rata kanan.
+- Tombol tutup 32x32 di kanan atas dengan `sr-only` "Tutup".
+- Form di dalam dialog: `space-y-3` antar field, `space-y-1.5` label ke field.
+- `AlertDialog` mengikuti gaya dialog yang sama: `AlertDialogContent` tanpa padding dan gap, `AlertDialogHeader` ber-fill `table-header`, `AlertDialogFooter` strip `bg-muted/60`. Isi pesan di luar header wajib diberi `px-4 py-3`.
+- Form panjang (lebih dari 6 field) memakai panel samping `Sheet` dengan `side="right"`, bukan dialog tengah. `SheetContent` bawaannya `flex flex-col p-0 bg-card border-l border-foreground/30` dengan lebar `sm:max-w-[520px]`. Header dan footer memakai gaya yang sama dengan dialog (`bg-table-header` dan strip `bg-muted/60`), dan bagian isi memakai `flex-1 overflow-y-auto px-4 py-3` sehingga hanya isi yang menggulir.
+
+### 11.6 Checklist penerapan satu halaman
+
+1. Warna literal di halaman diganti token bagian 2. Bukti: 0 hex hsl literal baru di file halaman.
+2. Header tabel mengikuti 11.1 dan tinggi header 32px.
+3. Semua sel data `py-1.5`. Tidak ada `py-3` pada sel data.
+4. Tombol baris dan toolbar mengikuti 11.4. Tombol dialog tetap teks.
+5. Setiap pasangan teks dan latar baru diukur dengan checker WCAG, rasionya dicatat di laporan. Target teks minimal 4,5:1 dan penanda non-teks minimal 3:1.
+6. `npx tsc --noEmit --skipLibCheck` bersih untuk file yang disentuh, dan CSS hasil compile memuat utility baru yang dipakai.
+
+## 12. Keputusan yang belum diambil
 
 - Alur "Lupa Password": belum ada. Siapa yang mereset (admin sekolah atau wali kelas) belum ditentukan, jadi tombolnya belum dipasang kembali.
 - Tautan media sosial sekolah: belum ada akun resmi yang dikonfirmasi, jadi bar media sosial dihapus dari halaman login.

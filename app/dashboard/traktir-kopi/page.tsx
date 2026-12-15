@@ -110,7 +110,7 @@ export default function TraktirKopiPage() {
                             <Button
                                 onClick={handleDownload}
                                 size="sm"
-                                className="h-9 text-[11px] font-bold bg-primary hover:bg-primary/90 text-white"
+                                className="text-[11px] font-bold bg-primary hover:bg-primary/90 text-white"
                             >
                                 <Download className="h-3.5 w-3.5 mr-1.5" />
                                 UNDUH QRIS
@@ -119,7 +119,7 @@ export default function TraktirKopiPage() {
                                 onClick={handleCopyNote}
                                 size="sm"
                                 variant="outline"
-                                className="h-9 text-[11px] font-bold border-border text-primary hover:bg-muted"
+                                className="text-[11px] font-bold border-border text-primary hover:bg-muted"
                             >
                                 {copied ? (
                                     <>

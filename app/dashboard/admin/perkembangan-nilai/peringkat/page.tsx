@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -17,13 +16,10 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Trophy, Medal, Star, Info, ChevronRight, User, Users, Filter, Copy, Check } from 'lucide-react';
+import { Trophy, Medal, Star, ChevronRight, User, Users, Filter, Copy, Check, AlertCircle } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
-import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { useSemester } from '@/components/providers/semester-context';
 
@@ -150,7 +146,7 @@ export default function AdminPeringkatKelasPage() {
 
     const getRankIcon = (rank: number) => {
         if (rank === 1) return <Trophy className="h-4 w-4 text-foreground" />;
-        if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
+        if (rank === 2) return <Medal className="h-4 w-4 text-foreground/60" />;
         if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
         return null;
     };
@@ -160,35 +156,25 @@ export default function AdminPeringkatKelasPage() {
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <Skeleton className="h-10 w-64" />
-                <Card className="rounded-md border bg-card">
-                    <CardHeader>
-                        <Skeleton className="h-6 w-48" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-64 w-full" />
-                    </CardContent>
-                </Card>
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-20 w-full rounded-md" />
+                <Skeleton className="h-96 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
+        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden pb-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                    
-                    <h1 className="text-base font-semibold">Peringkat Siswa (Admin)
-                    </h1>
-                </div>
+                <h1 className="text-xl font-semibold">Peringkat Siswa</h1>
 
-                <div className="flex items-center bg-white p-1 rounded-lg border shadow-sm">
+                <div className="flex items-center gap-1 rounded-md border border-foreground/30 bg-muted p-1">
                     <button
                         onClick={() => setRankingMode('class')}
                         className={cn(
-"px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
-                            rankingMode === 'class' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/50"
+"flex items-center gap-1.5 rounded-sm px-3 py-1 text-xs font-medium transition-colors",
+                            rankingMode === 'class' ? "bg-primary text-primary-foreground" : "text-foreground/80 hover:bg-card"
                         )}
                     >
                         <User className="h-3.5 w-3.5" />
@@ -197,8 +183,8 @@ export default function AdminPeringkatKelasPage() {
                     <button
                         onClick={() => setRankingMode('grade')}
                         className={cn(
-"px-4 py-1.5 text-xs font-medium rounded-md transition-all flex items-center gap-2",
-                            rankingMode === 'grade' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/50"
+"flex items-center gap-1.5 rounded-sm px-3 py-1 text-xs font-medium transition-colors",
+                            rankingMode === 'grade' ? "bg-primary text-primary-foreground" : "text-foreground/80 hover:bg-card"
                         )}
                     >
                         <Users className="h-3.5 w-3.5" />
@@ -207,21 +193,20 @@ export default function AdminPeringkatKelasPage() {
                 </div>
             </div>
             
-            <Card className="rounded-md border bg-card">
-                <CardContent className="pt-6">
-                    <div className="flex flex-col lg:flex-row lg:items-center gap-6">
+            <div className="rounded-md border border-foreground/30 bg-card p-3">
+                    <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
                         {rankingMode === 'class' ? (
-                            <div className="flex items-center gap-4 flex-1">
-                                <Label htmlFor="class-select" className="text-sm font-medium text-foreground min-w-[100px]">
-                                    Pilih Kelas :
+                            <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                                <Label htmlFor="class-select" className="min-w-[100px] text-xs font-medium text-foreground/80">
+                                    Pilih Kelas
                                 </Label>
-                                <div className="flex-1 max-w-sm">
+                                <div className="w-full max-w-sm flex-1">
                                     <Select
                                         value={selectedClassId}
                                         onValueChange={setSelectedClassId}
                                         disabled={loadingData}
                                     >
-                                        <SelectTrigger id="class-select" className="bg-white border-input focus:ring-ring">
+                                        <SelectTrigger id="class-select" aria-label="Pilih kelas">
                                             <SelectValue placeholder="Pilih kelas..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -235,17 +220,17 @@ export default function AdminPeringkatKelasPage() {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-4 flex-1">
-                                <Label htmlFor="grade-select" className="text-sm font-medium text-foreground min-w-[100px]">
-                                    Pilih Tingkat :
+                            <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                                <Label htmlFor="grade-select" className="min-w-[100px] text-xs font-medium text-foreground/80">
+                                    Pilih Tingkat
                                 </Label>
-                                <div className="flex-1 max-w-sm">
+                                <div className="w-full max-w-sm flex-1">
                                     <Select
                                         value={selectedGrade}
                                         onValueChange={setSelectedGrade}
                                         disabled={loadingData}
                                     >
-                                        <SelectTrigger id="grade-select" className="bg-white border-input focus:ring-ring">
+                                        <SelectTrigger id="grade-select" aria-label="Pilih tingkat">
                                             <SelectValue placeholder="Pilih tingkat..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -258,93 +243,91 @@ export default function AdminPeringkatKelasPage() {
                             </div>
                         )}
 
-                        <div className="flex items-center gap-4">
-                            <Label htmlFor="limit-input" className="text-sm font-medium text-foreground whitespace-nowrap">
-                                Batas Peringkat :
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="limit-input" className="text-xs font-medium text-foreground/80">
+                                Batas Peringkat
                             </Label>
-                            <div className="relative w-32">
-                                <Input
-                                    id="limit-input"
-                                    type="number"
-                                    placeholder="Semua"
-                                    value={limit}
-                                    onChange={(e) => setLimit(e.target.value)}
-                                    className="pl-8 bg-white border-input"
-                                />
-                                <Filter className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <div className="flex items-center gap-2">
+                                <div className="relative w-28">
+                                    <Input
+                                        id="limit-input"
+                                        type="number"
+                                        placeholder="Semua"
+                                        value={limit}
+                                        onChange={(e) => setLimit(e.target.value)}
+                                        className="pl-8"
+                                    />
+                                    <Filter className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/80" aria-hidden="true" />
+                                </div>
+                                <span className="text-[11px] text-foreground/80">Kosongkan untuk semua</span>
                             </div>
-                            <span className="text-[11px] text-muted-foreground italic">Kosongkan untuk menampilkan semua</span>
                         </div>
                     </div>
-                </CardContent>
-            </Card>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="border-none shadow-sm bg-card">
-                    <CardContent className="pt-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-sm">
-                            <User className="h-5 w-5 text-muted-foreground" />
-                        </div>
-                        <div>
-                            <p className="text-xs text-muted-foreground font-medium tracking-normal">Total Siswa</p>
-                            <p className="text-lg font-semibold">{rankingData.length} Siswa</p>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card className="border-none shadow-sm bg-muted/50">
-                    <CardContent className="pt-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-lg">
-                            <Star className="h-5 w-5 text-primary" />
-                        </div>
-                        <div>
-                            <p className="text-xs text-primary font-medium tracking-normal">Nilai Tertinggi</p>
-                            <p className="text-lg font-semibold">
-                                {rankingData.length > 0 ? rankingData[0].average : 0}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card className="border-none shadow-sm bg-muted/50">
-                    <CardContent className="pt-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-lg">
-                            <Trophy className="h-5 w-5 text-foreground" />
-                        </div>
-                        <div>
-                            <p className="text-xs text-foreground font-medium tracking-normal">Peringkat 1 {rankingMode === 'grade' ? 'Angkatan' : ''}</p>
-                            <p className="text-sm font-medium text-foreground truncate max-w-[150px]">
-                                {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <User className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Total Siswa</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums">{rankingData.length}</p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <Star className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Nilai Tertinggi</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums">
+                            {rankingData.length > 0 ? rankingData[0].average : 0}
+                        </p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <Trophy className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Peringkat 1 {rankingMode === 'grade' ? 'Angkatan' : ''}</p>
+                        <p className="truncate text-xs font-medium leading-tight">
+                            {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
+                        </p>
+                    </div>
+                </div>
             </div>
 
             {error && (
-                <Alert variant="destructive" className="rounded-md">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                </div>
             )}
 
-            <Card className="rounded-md border bg-card overflow-hidden w-full max-w-full min-w-0">
-                <CardContent className="p-0">
-                    <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300">
-                        <Table className="border-collapse">
-                            <TableHeader className="bg-muted/50">
+            <div className="w-full min-w-0 max-w-full overflow-hidden rounded-md border border-foreground/30 bg-card">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <h2 className="text-sm font-semibold">Daftar Peringkat</h2>
+                    <p className="text-[11px] font-medium tabular-nums">{displayData.length} siswa</p>
+                </div>
+                <div className="p-3">
+                    <div className="overflow-x-auto rounded-md border border-foreground/25">
+                        <Table className="border-collapse [&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[45px] py-1.5 h-auto text-[11px] border-r border-border text-center sticky left-0 z-[5] bg-muted/50">
+                                    <TableHead className="sticky left-0 z-[5] w-[45px] border-r border-foreground/25 bg-table-header text-center">
                                         Rank
                                     </TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border min-w-[200px] py-1.5 h-auto text-[11px] sticky left-[45px] z-[5] bg-muted/50">
-                                        Nama Siswa / Kelas
+                                    <TableHead className="sticky left-[45px] z-[5] min-w-[200px] border-r border-foreground/25 bg-table-header">
+                                        Nama Siswa
                                     </TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border text-center py-1.5 h-auto text-[11px] px-2">
-                                        NISN
-                                    </TableHead>
+                                    <TableHead className="border-r border-foreground/25 px-2 text-center">NISN</TableHead>
                                     
                                     {rankingMode === 'class' && subjects.map((sub) => (
                                         <TableHead 
                                             key={sub.mata_pelajaran_id}
-                                            className="text-muted-foreground font-medium border-r border-border text-center text-[11px] min-w-[50px] px-1 py-1 h-auto"
+                                            className="min-w-[50px] border-r border-foreground/25 px-1 text-center"
                                             title={sub.nm_mapel}
                                         >
                                             <div className="flex flex-col items-center leading-[1.1]">
@@ -353,18 +336,18 @@ export default function AdminPeringkatKelasPage() {
                                         </TableHead>
                                     ))}
 
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border text-center py-1.5 h-auto text-[11px] bg-muted/50 min-w-[70px]">Total</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border text-center py-1.5 h-auto text-[11px] bg-muted/50 min-w-[70px]">Rata²</TableHead>
+                                    <TableHead className="min-w-[70px] border-r border-foreground/25 bg-table-header text-center">Total</TableHead>
+                                    <TableHead className="min-w-[70px] bg-table-header text-center">Rata-rata</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {loadingData ? (
                                     Array.from({ length: 10 }).map((_, i) => (
-                                        <TableRow key={i} className="h-8">
-                                            <TableCell className="sticky left-0 z-[1] bg-white text-center py-1.5">
+                                        <TableRow key={i}>
+                                            <TableCell className="sticky left-0 z-[1] bg-card py-1.5 text-center">
                                                 <Skeleton className="h-3 w-4 mx-auto" />
                                             </TableCell>
-                                            <TableCell className="sticky left-[45px] z-[1] bg-white py-1.5">
+                                            <TableCell className="sticky left-[45px] z-[1] bg-card py-1.5">
                                                 <div className="space-y-1">
                                                     <Skeleton className="h-3 w-full" />
                                                     <Skeleton className="h-2 w-1/2" />
@@ -380,54 +363,46 @@ export default function AdminPeringkatKelasPage() {
                                     ))
                                 ) : displayData.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={subjects.length + 6} className="h-32 text-center text-muted-foreground italic">
-                                            {selectedClassId || selectedGrade ? 'Tidak ada data nilai tersedia' : 'Pilih filter untuk melihat peringkat'}
+                                        <TableCell colSpan={subjects.length + 6} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            {selectedClassId || selectedGrade
+                                                ? 'Belum ada data nilai untuk pilihan ini.'
+                                                : 'Pilih kelas atau tingkat untuk melihat peringkat.'}
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     displayData.map((item, index) => (
                                         <TableRow 
                                             key={item.peserta_didik_id} 
-                                            className={cn(
-"hover:bg-accent/50 transition-colors border-b border-border",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background/20'
-                                            )}
+                                            className="hover:bg-muted/50"
                                         >
-                                            <TableCell className={cn(
-"text-center font-medium border-r sticky left-0 z-[1] w-[45px] py-1.5 px-1",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background/50'
-                                            )}>
+                                            <TableCell className="sticky left-0 z-[1] w-[45px] border-r border-foreground/25 bg-card px-1 py-1.5 text-center">
                                                 <div className="flex items-center justify-center gap-1 scale-90">
                                                     {getRankIcon(item.rank)}
-                                                    <span className={cn(item.rank <= 3 ? "text-sm font-semibold text-foreground" : "text-[11px] text-muted-foreground")}>
+                                                    <span className={item.rank <= 3 ? "text-sm font-semibold text-foreground" : "text-[11px] text-foreground/80"}>
                                                         {item.rank}
                                                     </span>
                                                 </div>
                                             </TableCell>
-                                            <TableCell className={cn(
-"font-medium border-r sticky left-[45px] z-[1] min-w-[200px] py-1.5 px-3",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background/50'
-                                            )}>
+                                            <TableCell className="sticky left-[45px] z-[1] min-w-[200px] border-r border-foreground/25 bg-card px-3 py-1.5">
                                                 <div className="flex flex-col leading-tight">
                                                     <button
                                                         type="button"
                                                         onClick={() => handleCopyName(item.peserta_didik_id, item.nm_siswa)}
                                                         title="Klik untuk salin nama"
-                                                        className="group/copy flex items-center gap-1.5 text-left w-fit cursor-pointer select-none"
+                                                        className="group/copy flex w-fit cursor-pointer select-none items-center gap-1.5 text-left"
                                                     >
-                                                        <span className="text-[11px] font-semibold text-foreground truncate max-w-[190px] group-hover/copy:text-foreground transition-colors">
+                                                        <span className="max-w-[190px] truncate text-[11px] font-semibold text-foreground">
                                                             {item.nm_siswa}
                                                         </span>
                                                         {copiedId === item.peserta_didik_id ? (
                                                             <Check className="h-3 w-3 text-primary shrink-0" />
                                                         ) : (
-                                                            <Copy className="h-3 w-3 text-muted-foreground group-hover/copy:text-muted-foreground shrink-0 opacity-0 group-hover/copy:opacity-100 transition-opacity" />
+                                                            <Copy className="h-3 w-3 shrink-0 text-foreground/80 opacity-0 transition-opacity group-hover/copy:opacity-100" aria-hidden="true" />
                                                         )}
                                                     </button>
-                                                    <span className="text-[11px] text-foreground font-medium tracking-normal">{item.nm_kelas}</span>
                                                 </div>
                                             </TableCell>
-                                            <TableCell className="text-center text-[11px] text-muted-foreground border-r border-border py-1.5 px-2">
+                                            <TableCell className="border-r border-foreground/25 px-2 py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">
                                                 {item.nisn || '-'}
                                             </TableCell>
                                             
@@ -437,8 +412,8 @@ export default function AdminPeringkatKelasPage() {
                                                     <TableCell 
                                                         key={sub.mata_pelajaran_id} 
                                                         className={cn(
-"text-center border-r border-border text-[11px] py-1.5 px-1",
-                                                            val && val < 75 ? "text-destructive font-medium bg-destructive/10/5" : "text-foreground"
+"px-1 py-1.5 text-center text-[11px] tabular-nums",
+                                                            val && val < 75 ? "bg-destructive/10 font-medium text-destructive" : "text-foreground"
                                                         )}
                                                     >
                                                         {val ?? '-'}
@@ -446,11 +421,11 @@ export default function AdminPeringkatKelasPage() {
                                                 );
                                             })}
 
-                                            <TableCell className="text-center font-medium text-foreground border-r border-border bg-muted/40 py-1.5 px-2 text-[11px]">
+                                            <TableCell className="border-r border-foreground/25 px-2 py-1.5 text-center text-[11px] font-medium tabular-nums text-foreground/80">
                                                 {item.total}
                                             </TableCell>
-                                            <TableCell className="text-center border-r border-border bg-muted/20 py-1.5 px-2">
-                                                <span className="font-medium text-foreground text-[11px]">{item.average}</span>
+                                            <TableCell className="px-2 py-1.5 text-center">
+                                                <span className="text-[11px] font-semibold tabular-nums text-foreground">{item.average}</span>
                                             </TableCell>
                                         </TableRow>
                                     ))
@@ -458,32 +433,18 @@ export default function AdminPeringkatKelasPage() {
                             </TableBody>
                         </Table>
                     </div>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
-                <div className="text-[11px] text-muted-foreground italic flex items-center gap-1.5">
-                    <ChevronRight className="h-3 w-3 text-muted-foreground" />
+            <div className="flex flex-col gap-2 px-1 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-1.5 text-[11px] text-foreground/80">
+                    <ChevronRight className="h-3 w-3" aria-hidden="true" />
                     <span>
                         {rankingMode === 'grade' 
                             ? "Pada mode Angkatan, ranking dihitung berdasarkan akumulasi seluruh mata pelajaran yang diambil siswa di tingkat tersebut."
                             : "Nama mata pelajaran ditampilkan dalam kode/singkatan. Detail lengkap muncul saat kursor diarahkan ke judul kolom."
                         }
                     </span>
-                </div>
-                <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-muted-foreground" />
-                        <span className="text-[11px] font-medium text-foreground">Peringkat 1</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-muted" />
-                        <span className="text-[11px] font-medium text-foreground">Peringkat 2</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                        <div className="h-3 w-3 rounded-sm bg-muted" />
-                        <span className="text-[11px] font-medium text-foreground">Peringkat 3</span>
-                    </div>
                 </div>
             </div>
         </div>

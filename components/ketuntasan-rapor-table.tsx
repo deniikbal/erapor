@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -18,6 +17,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
     Dialog,
@@ -26,7 +26,7 @@ import {
     DialogTitle,
     DialogDescription,
 } from '@/components/ui/dialog';
-import { Layers } from 'lucide-react';
+import { Layers, ChevronLeft, ChevronRight } from 'lucide-react';
 import {
     BarChart,
     Bar,
@@ -74,6 +74,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     const [slots, setSlots] = useState<SlotInfo[]>([]);
     const [students, setStudents] = useState<StudentRow[]>([]);
     const [loading, setLoading] = useState(false);
+    const [page, setPage] = useState(1);
     const [modalStudent, setModalStudent] = useState<StudentRow | null>(null);
     const [modalRows, setModalRows] = useState<any[]>([]);
     const [modalLoading, setModalLoading] = useState(false);
@@ -107,6 +108,15 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     useEffect(() => {
         loadData();
     }, [loadData]);
+
+    useEffect(() => {
+        setPage(1);
+    }, [selectedClassId, students.length]);
+
+    const perPage = 20;
+    const totalPages = Math.ceil(students.length / perPage);
+    const startIndex = (page - 1) * perPage;
+    const pageStudents = students.slice(startIndex, startIndex + perPage);
 
     const openStudent = async (student: StudentRow) => {
         setModalStudent(student);
@@ -163,45 +173,44 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     const colCount = 7;
 
     return (
-        <div className="space-y-3">
-            <Card className="rounded-sm shadow-sm border border-input bg-white">
-                <CardContent className="py-3 px-4">
-                    <div className="max-w-md space-y-1.5">
-                        <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                            <Layers className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
-                        </Label>
-                        <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
-                                <SelectValue placeholder="Pilih kelas..." />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {classes.map((cls) => (
-                                    <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                        {cls.nm_kelas}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </CardContent>
-            </Card>
+        <div className="space-y-3 pb-4">
+            <div className="rounded-md border border-foreground/30 bg-card px-3 py-2">
+                <div className="max-w-md space-y-1">
+                    <Label htmlFor="class-select" className="flex items-center gap-1.5 text-[11px] font-medium text-foreground/80">
+                        <Layers className="h-3 w-3" aria-hidden="true" /> Pilih Rombongan Belajar
+                    </Label>
+                    <Select value={selectedClassId} onValueChange={setSelectedClassId}>
+                        <SelectTrigger id="class-select" aria-label="Pilih rombongan belajar">
+                            <SelectValue placeholder="Pilih kelas..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {classes.map((cls) => (
+                                <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
+                                    {cls.nm_kelas}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
 
-            <Card className="rounded-md border bg-card overflow-hidden">
-                <CardHeader className="bg-background border-b py-3 px-4">
-                    <CardTitle className="text-sm font-medium text-foreground">Ketuntasan Rapor</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0 px-4 pb-4">
-                    <div className="overflow-x-auto mt-4">
-                        <Table className="border rounded-md">
-                            <TableHeader className="bg-muted/50">
+            <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <h2 className="text-sm font-semibold">Ketuntasan Rapor</h2>
+                    <p className="text-[11px] font-medium tabular-nums">{students.length} siswa</p>
+                </div>
+                <div className="p-3">
+                    <div className="overflow-x-auto">
+                        <Table className="rounded-md border border-foreground/25 [&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]">No</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Nama Siswa</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NISN</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NIS</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Rombel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium text-center border-r border-border py-1 text-[11px]">Ketuntasan Rapor</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium text-center py-1 text-[11px]">Deskripsi Rapor</TableHead>
+                                    <TableHead className="w-[40px] text-center">No</TableHead>
+                                    <TableHead>Nama Siswa</TableHead>
+                                    <TableHead>NISN</TableHead>
+                                    <TableHead>NIS</TableHead>
+                                    <TableHead>Rombel</TableHead>
+                                    <TableHead className="text-center">Ketuntasan Rapor</TableHead>
+                                    <TableHead className="text-center">Deskripsi Rapor</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -213,32 +222,32 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     ))
                                 ) : students.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={colCount} className="h-32 text-center text-muted-foreground font-medium">
-                                            Belum ada siswa pada rombel ini
+                                        <TableCell colSpan={colCount} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            Belum ada siswa pada rombel ini.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    students.map((item, index) => (
-                                        <TableRow key={item.peserta_didik_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
-                                            <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
-                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.nm_siswa}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nisn || '-'}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nis || '-'}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
-                                            <TableCell className="text-center border-r border-border py-1.5">
+                                    pageStudents.map((item, index) => (
+                                        <TableRow key={item.peserta_didik_id} className="hover:bg-muted/50">
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{startIndex + index + 1}</TableCell>
+                                            <TableCell className="py-1.5 text-xs font-medium leading-tight">{item.nm_siswa}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">{item.nisn || '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">{item.nis || '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] font-medium text-foreground/80">{item.nm_kelas}</TableCell>
+                                            <TableCell className="py-1.5 text-center">
                                                 <button
                                                     type="button"
                                                     onClick={() => openStudent(item)}
-                                                    className="h-8 rounded-md border border-input bg-background px-3 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                    className="h-8 rounded-md border border-foreground/40 bg-background px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                 >
                                                     Lihat Nilai
                                                 </button>
                                             </TableCell>
-                                            <TableCell className="text-center py-1.5">
+                                            <TableCell className="py-1.5 text-center">
                                                 <button
                                                     type="button"
                                                     onClick={() => openDeskripsi(item)}
-                                                    className="h-8 rounded-md border border-input bg-background px-3 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                    className="h-8 rounded-md border border-foreground/40 bg-background px-2.5 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                 >
                                                     Lihat Deskripsi
                                                 </button>
@@ -249,20 +258,76 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                             </TableBody>
                         </Table>
                     </div>
-                </CardContent>
-            </Card>
+
+                    {totalPages > 1 && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+                            <p className="text-xs font-medium text-foreground/80">
+                                Menampilkan {startIndex + 1} - {Math.min(startIndex + perPage, students.length)} dari {students.length} siswa
+                            </p>
+                            <div className="flex items-center gap-1">
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                                    disabled={page === 1}
+                                    aria-label="Halaman sebelumnya"
+                                    title="Halaman sebelumnya"
+                                    className="p-0"
+                                >
+                                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                                </Button>
+                                <div className="flex items-center gap-1">
+                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => {
+                                        if (n === 1 || n === totalPages || (n >= page - 1 && n <= page + 1)) {
+                                            const isCurrent = n === page;
+                                            return (
+                                                <Button
+                                                    key={n}
+                                                    variant={isCurrent ? 'default' : 'outline'}
+                                                    size="sm"
+                                                    onClick={() => setPage(n)}
+                                                    aria-current={isCurrent ? 'page' : undefined}
+                                                    aria-label={`Halaman ${n}`}
+                                                    className="w-8 p-0 text-[11px] tabular-nums"
+                                                >
+                                                    {n}
+                                                </Button>
+                                            );
+                                        }
+                                        if (n === page - 2 || n === page + 2) {
+                                            return <span key={n} className="px-1 text-xs text-foreground/80">...</span>;
+                                        }
+                                        return null;
+                                    })}
+                                </div>
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                                    disabled={page === totalPages}
+                                    aria-label="Halaman berikutnya"
+                                    title="Halaman berikutnya"
+                                    className="p-0"
+                                >
+                                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                                </Button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>
 
             <Dialog open={!!modalStudent} onOpenChange={(open) => !open && setModalStudent(null)}>
                 <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
-                        <DialogTitle className="text-sm font-semibold">Nilai Rapor: {modalStudent?.nm_siswa}</DialogTitle>
-                        <DialogDescription className="text-[11px]">
+                        <DialogTitle>Nilai Rapor: {modalStudent?.nm_siswa}</DialogTitle>
+                        <DialogDescription>
                             {modalStudent?.nm_kelas} • NIS {modalStudent?.nis || '-'} • NISN {modalStudent?.nisn || '-'}
                         </DialogDescription>
                     </DialogHeader>
 
                     {!modalLoading && semesterSeries.length > 0 && (
-                        <div className="rounded-md border border-border bg-white p-2">
+                        <div className="rounded-md border border-foreground/25 bg-card p-2">
                             <p className="text-[11px] font-semibold text-foreground px-1 pb-1">Grafik Capaian Nilai per Mata Pelajaran</p>
                             <div className="h-[260px] w-full">
                                 <ResponsiveContainer width="100%" height="100%">
@@ -286,7 +351,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                         />
                                         <Tooltip
                                             formatter={(value: any) => [Number(value).toFixed(1), '']}
-                                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', fontSize: '12px' }}
+                                            contentStyle={{ borderRadius: '6px', border: '1px solid hsl(var(--border))', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', fontSize: '12px' }}
                                             cursor={{ fill: 'hsl(var(--muted))' }}
                                         />
                                         <Legend verticalAlign="top" height={24} iconType="circle" wrapperStyle={{ fontSize: '10px', fontWeight: 600 }} />
@@ -307,15 +372,15 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                     )}
 
                     <div className="overflow-auto">
-                        <Table className="border rounded-md">
-                            <TableHeader className="bg-muted/50">
+                        <Table className="rounded-md border border-foreground/25 [&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]">No</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Nama Mapel</TableHead>
+                                    <TableHead className="w-[40px] text-center">No</TableHead>
+                                    <TableHead>Nama Mapel</TableHead>
                                     {[1, 2, 3, 4, 5, 6].map((n) => (
-                                        <TableHead key={n} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Smt {n}</TableHead>
+                                        <TableHead key={n} className="text-center">Smt {n}</TableHead>
                                     ))}
-                                    <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Rata-Rata</TableHead>
+                                    <TableHead className="text-center">Rata-Rata</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -327,8 +392,8 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     ))
                                 ) : modalRows.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={10} className="h-24 text-center text-muted-foreground font-medium">
-                                            Belum ada nilai
+                                        <TableCell colSpan={10} className="h-24 text-center text-xs font-medium text-foreground/80">
+                                            Belum ada nilai untuk siswa ini.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
@@ -338,18 +403,18 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                             .filter((v) => v !== undefined && v !== null) as number[];
                                         const rata = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
                                         return (
-                                            <TableRow key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
-                                                <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-[11px]">{index + 1}</TableCell>
-                                                <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-[11px]">{row.fullName || row.subject}</TableCell>
+                                            <TableRow key={index} className="hover:bg-muted/50">
+                                                <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
+                                                <TableCell className="py-1.5 text-[11px] font-medium">{row.fullName || row.subject}</TableCell>
                                                 {[1, 2, 3, 4, 5, 6].map((n) => {
                                                     const v = row[slots[n - 1]?.semester_id || ''];
                                                     return (
-                                                        <TableCell key={n} className={`text-center border-r border-border py-1.5 text-[11px] font-medium ${v === undefined || v === null ? 'bg-destructive/10 text-muted-foreground' : 'text-foreground'}`}>
+                                                        <TableCell key={n} className={`py-1.5 text-center text-[11px] font-medium tabular-nums ${v === undefined || v === null ? 'bg-destructive/10 text-foreground/80' : 'text-foreground'}`}>
                                                             {v === undefined || v === null ? '-' : Number(v).toFixed(1)}
                                                         </TableCell>
                                                     );
                                                 })}
-                                                <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">
+                                                <TableCell className="py-1.5 text-center text-[11px] font-semibold tabular-nums text-foreground">
                                                     {rata === null ? '-' : rata.toFixed(1)}
                                                 </TableCell>
                                             </TableRow>
@@ -365,20 +430,20 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             <Dialog open={!!deskripsiStudent} onOpenChange={(open) => !open && setDeskripsiStudent(null)}>
                 <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
-                        <DialogTitle className="text-sm font-semibold">Deskripsi Rapor: {deskripsiStudent?.nm_siswa}</DialogTitle>
-                        <DialogDescription className="text-[11px]">
+                        <DialogTitle>Deskripsi Rapor: {deskripsiStudent?.nm_siswa}</DialogTitle>
+                        <DialogDescription>
                             {deskripsiStudent?.nm_kelas} • NIS {deskripsiStudent?.nis || '-'} • NISN {deskripsiStudent?.nisn || '-'}
                         </DialogDescription>
                     </DialogHeader>
 
                     <div className="max-h-[65vh] overflow-auto">
-                        <Table className="border rounded-md">
-                            <TableHeader className="bg-muted/50">
+                        <Table className="rounded-md border border-foreground/25 [&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]">No</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Nama Mapel</TableHead>
+                                    <TableHead className="w-[40px] text-center">No</TableHead>
+                                    <TableHead>Nama Mapel</TableHead>
                                     {[1, 2, 3, 4, 5, 6].map((n) => (
-                                        <TableHead key={n} className="text-muted-foreground font-medium border-r border-border last:border-r-0 text-center text-[11px] py-1">Smt {n}</TableHead>
+                                        <TableHead key={n} className="text-center">Smt {n}</TableHead>
                                     ))}
                                 </TableRow>
                             </TableHeader>
@@ -391,21 +456,21 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     ))
                                 ) : deskripsiRows.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={8} className="h-24 text-center text-muted-foreground font-medium">
-                                            Belum ada deskripsi
+                                        <TableCell colSpan={8} className="h-24 text-center text-xs font-medium text-foreground/80">
+                                            Belum ada deskripsi untuk siswa ini.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     deskripsiRows.map((row, index) => (
-                                        <TableRow key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
-                                            <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-[11px]">{index + 1}</TableCell>
-                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-[11px]">{row.nm_mapel}</TableCell>
+                                        <TableRow key={index} className="hover:bg-muted/50">
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
+                                            <TableCell className="py-1.5 text-[11px] font-medium">{row.nm_mapel}</TableCell>
                                             {[1, 2, 3, 4, 5, 6].map((n) => {
                                                 const teks = row.bySem[slots[n - 1]?.semester_id || ''];
                                                 return (
                                                     <TableCell
                                                         key={n}
-                                                        className={`align-top border-r border-border last:border-r-0 py-1.5 text-[11px] leading-snug ${teks ? 'text-foreground' : 'bg-destructive/10 text-muted-foreground'}`}
+                                                        className={`py-1.5 align-top text-[11px] leading-snug ${teks ? 'text-foreground' : 'bg-destructive/10 text-foreground/80'}`}
                                                     >
                                                         {teks || '-'}
                                                     </TableCell>

@@ -223,7 +223,7 @@ export default function DaftarTemaPage() {
                 placeholder="Cari tema kokurikuler..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-9 h-8 text-xs border-border focus-visible:ring-ring focus-visible:border-primary"
+                className="pl-9 text-xs border-border focus-visible:ring-ring focus-visible:border-primary"
               />
             </div>
           </div>
@@ -282,7 +282,7 @@ export default function DaftarTemaPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => handleEdit(tema)}
-                          className="h-11 w-7 p-0 text-primary hover:bg-muted"
+                          className="w-7 p-0 text-primary hover:bg-muted"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
@@ -290,7 +290,7 @@ export default function DaftarTemaPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => handleDeleteClick(tema)}
-                          className="h-11 w-7 p-0 text-destructive hover:bg-destructive/10"
+                          className="w-7 p-0 text-destructive hover:bg-destructive/10"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -314,7 +314,7 @@ export default function DaftarTemaPage() {
                   size="sm"
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                   disabled={currentPage === 1}
-                  className="h-11 px-2 text-[11px] font-bold"
+                  className="px-2 text-[11px] font-bold"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 mr-1" />
                   PREV
@@ -329,7 +329,7 @@ export default function DaftarTemaPage() {
                   size="sm"
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                   disabled={currentPage === totalPages}
-                  className="h-11 px-2 text-[11px] font-bold"
+                  className="px-2 text-[11px] font-bold"
                 >
                   NEXT
                   <ChevronRight className="h-3.5 w-3.5 ml-1" />
@@ -359,7 +359,7 @@ export default function DaftarTemaPage() {
                 value={formData.nama_tema}
                 onChange={(e) => setFormData({ ...formData, nama_tema: e.target.value })}
                 placeholder="Contoh: Pelestarian lingkungan hidup"
-                className="h-9 text-xs border-border focus-visible:ring-ring"
+                className="text-xs border-border focus-visible:ring-ring"
               />
             </div>
             <div className="space-y-1.5">
@@ -368,7 +368,7 @@ export default function DaftarTemaPage() {
                 value={formData.status} 
                 onValueChange={(val) => setFormData({ ...formData, status: val })}
               >
-                <SelectTrigger className="h-11 text-xs border-border">
+                <SelectTrigger className="text-xs border-border">
                   <SelectValue placeholder="Pilih status" />
                 </SelectTrigger>
                 <SelectContent>

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertCircle } from 'lucide-react';
 import { KetuntasanRaporTable, type ClassInfo } from '@/components/ketuntasan-rapor-table';
 
 export default function AdminPerkembanganNilaiPage() {
@@ -27,24 +27,25 @@ export default function AdminPerkembanganNilaiPage() {
     }, []);
 
     return (
-        <div className="space-y-3">
+        <div className="space-y-3 pb-4">
             <div className="space-y-0.5">
-                <h1 className="text-base font-semibold">Perkembangan Nilai</h1>
-                <p className="text-[13px] text-muted-foreground font-medium max-w-2xl">
+                <h1 className="text-xl font-semibold">Perkembangan Nilai</h1>
+                <p className="max-w-2xl text-xs text-foreground/80">
                     Ketuntasan nilai dan deskripsi rapor tiap siswa per semester.
                 </p>
             </div>
 
             {error && (
-                <Alert variant="destructive" className="py-2">
-                    <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                </div>
             )}
 
             {loading ? (
                 <div className="space-y-3">
-                    <Skeleton className="h-24 w-full" />
-                    <Skeleton className="h-96 w-full" />
+                    <Skeleton className="h-20 w-full rounded-md" />
+                    <Skeleton className="h-96 w-full rounded-md" />
                 </div>
             ) : (
                 <KetuntasanRaporTable classes={classes} />

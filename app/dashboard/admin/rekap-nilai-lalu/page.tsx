@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -19,10 +18,9 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { History, Info, Download, Loader2, FileSpreadsheet } from 'lucide-react';
+import { Info, Download, Loader2, FileSpreadsheet, AlertCircle, Table2 } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { getCurrentUser } from '@/lib/auth-client';
 
@@ -52,11 +50,11 @@ interface SemesterInfo {
 }
 
 function PredikatBadge({ predikat }: { predikat: string | null }) {
-    if (!predikat) return <span className="text-muted-foreground">—</span>;
+    if (!predikat) return <span className="text-foreground/60">—</span>;
     const color =
-        predikat.toUpperCase().startsWith('A') ? 'bg-muted text-foreground'
-        : predikat.toUpperCase().startsWith('B') ? 'bg-muted text-primary'
-        : predikat.toUpperCase().startsWith('C') ? 'bg-muted text-foreground'
+        predikat.toUpperCase().startsWith('A') ? 'bg-primary/10 text-primary'
+        : predikat.toUpperCase().startsWith('B') ? 'bg-muted text-foreground'
+        : predikat.toUpperCase().startsWith('C') ? 'bg-accent text-accent-foreground'
         : 'bg-destructive/10 text-destructive';
     return <Badge className={`${color} border-0`}>{predikat}</Badge>;
 }
@@ -273,164 +271,150 @@ export default function AdminRekapNilaiLaluPage() {
 
     if (loading) {
         return (
-            <div className="container mx-auto p-4 space-y-4">
-                <Skeleton className="h-8 w-64" />
-                <Skeleton className="h-40 w-full" />
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-24 w-full rounded-md" />
+                <Skeleton className="h-64 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="container mx-auto p-4 space-y-4">
-            <div className="flex items-center gap-2">
-                <History className="h-6 w-6 text-foreground" />
-                <div>
-                    <h1 className="text-2xl font-bold">Rekap Nilai Semester Lalu</h1>
-                    <p className="text-sm text-muted-foreground">
-                        Nilai akhir semester sebelumnya ({semesters?.previous || '—'}) — pilih kelas lalu mata pelajaran
-                    </p>
-                </div>
+        <div className="space-y-3 pb-4">
+            <div className="flex flex-col gap-1">
+                <h1 className="text-xl font-semibold">Rekap Nilai Semester Lalu</h1>
+                <p className="text-[11px] text-foreground/80">
+                    Nilai akhir {semesters?.previous || '—'} · kelas semester aktif {semesters?.current || '—'}
+                </p>
             </div>
 
             {error && (
-                <Alert variant="destructive">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                </div>
             )}
 
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-base">Pilih Kelas &amp; Mapel</CardTitle>
-                    <CardDescription>
-                        Kelas reguler semester aktif ({semesters?.current || '—'})
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {classes.length === 0 ? (
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <Info className="h-4 w-4" />
-                            Tidak ada kelas pada semester aktif.
+            <div className="rounded-md border border-foreground/30 bg-card p-3">
+                {classes.length === 0 ? (
+                    <div className="flex items-center gap-2 text-xs text-foreground/80">
+                        <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                        Tidak ada kelas pada semester aktif.
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="kelas" className="text-xs font-medium text-foreground/80">Kelas</Label>
+                            <Select value={selectedClassId} onValueChange={setSelectedClassId}>
+                                <SelectTrigger id="kelas" className="w-full" aria-label="Pilih kelas">
+                                    <SelectValue placeholder="Pilih kelas" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    {classes.map((c) => (
+                                        <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id}>
+                                            {c.nm_kelas}
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
                         </div>
-                    ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                                <Label>Kelas</Label>
-                                <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                                    <SelectTrigger className="w-full">
-                                        <SelectValue placeholder="Pilih kelas" />
+                        <div className="flex flex-col gap-1">
+                            <Label htmlFor="mapel" className="text-xs font-medium text-foreground/80">Mata Pelajaran</Label>
+                            {loadingMapel ? (
+                                <Skeleton className="h-8 w-full" />
+                            ) : (
+                                <Select
+                                    value={selectedMapelId}
+                                    onValueChange={setSelectedMapelId}
+                                    disabled={!selectedClassId || mapel.length === 0}
+                                >
+                                    <SelectTrigger id="mapel" className="w-full" aria-label="Pilih mata pelajaran">
+                                        <SelectValue placeholder={selectedClassId ? 'Pilih mapel' : 'Pilih kelas dulu'} />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {classes.map((c) => (
-                                            <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id}>
-                                                {c.nm_kelas}
+                                        {mapel.map((m) => (
+                                            <SelectItem key={m.mata_pelajaran_id} value={m.mata_pelajaran_id}>
+                                                {m.nama_mata_pelajaran}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>
-                            </div>
-                            <div className="space-y-2">
-                                <Label>Mata Pelajaran</Label>
-                                {loadingMapel ? (
-                                    <Skeleton className="h-9 w-full" />
-                                ) : (
-                                    <Select
-                                        value={selectedMapelId}
-                                        onValueChange={setSelectedMapelId}
-                                        disabled={!selectedClassId || mapel.length === 0}
-                                    >
-                                        <SelectTrigger className="w-full">
-                                            <SelectValue placeholder={selectedClassId ? 'Pilih mapel' : 'Pilih kelas dulu'} />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {mapel.map((m) => (
-                                                <SelectItem key={m.mata_pelajaran_id} value={m.mata_pelajaran_id}>
-                                                    {m.nama_mata_pelajaran}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                )}
-                            </div>
+                            )}
                         </div>
-                    )}
-                </CardContent>
-            </Card>
+                    </div>
+                )}
+            </div>
 
             {loadingData ? (
                 <Skeleton className="h-64 w-full" />
             ) : rekap.length > 0 ? (
-                <Card>
-                    <CardHeader>
-                        <div className="flex items-center justify-between gap-2">
-                            <div>
-                                <CardTitle className="text-base">
-                                    Rekap — {semesters?.previous || 'Semester Sebelumnya'}
-                                </CardTitle>
-                                <CardDescription>
-                                    {rekap.length} siswa. Tanda — berarti nilai tidak ditemukan.
-                                </CardDescription>
-                            </div>
-                            <div className="flex gap-2">
-                                <Button onClick={exportExcel} disabled={exportingExcel} size="sm" variant="outline">
-                                    {exportingExcel ? (
-                                        <>
-                                            <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Membuat Excel...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <FileSpreadsheet className="h-4 w-4 mr-2" /> Unduh Excel
-                                        </>
-                                    )}
-                                </Button>
-                                <Button onClick={exportPdf} disabled={exporting} size="sm">
-                                    {exporting ? (
-                                        <>
-                                            <Loader2 className="h-4 w-4 mr-2 animate-spin" /> Membuat PDF...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Download className="h-4 w-4 mr-2" /> Unduh PDF
-                                        </>
-                                    )}
-                                </Button>
-                            </div>
+                <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                        <div className="flex items-center gap-2">
+                            <Table2 className="h-3.5 w-3.5" aria-hidden="true" />
+                            <h2 className="text-sm font-semibold">Rekap {semesters?.previous || ''}</h2>
+                            <span className="text-[11px] font-medium tabular-nums">{rekap.length} siswa</span>
                         </div>
-                    </CardHeader>
-                    <CardContent>
-                        <Table>
-                            <TableHeader>
-                                <TableRow>
-                                    <TableHead className="w-12">No</TableHead>
+                        <div className="flex gap-2">
+                            <Button onClick={exportExcel} disabled={exportingExcel} size="sm" variant="outline">
+                                {exportingExcel ? (
+                                    <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat...</>
+                                ) : (
+                                    <><FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" /> Excel</>
+                                )}
+                            </Button>
+                            <Button onClick={exportPdf} disabled={exporting} size="sm">
+                                {exporting ? (
+                                    <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat...</>
+                                ) : (
+                                    <><Download className="h-3.5 w-3.5" aria-hidden="true" /> PDF</>
+                                )}
+                            </Button>
+                        </div>
+                    </div>
+                    <div className="overflow-x-auto p-3">
+                        <div className="rounded-md border border-foreground/25">
+                        <Table className="[&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="w-12 text-center">No</TableHead>
                                     <TableHead>Nama Siswa</TableHead>
-                                    <TableHead>NIS</TableHead>
-                                    <TableHead className="text-center">Pengetahuan</TableHead>
+                                    <TableHead className="w-[110px]">NIS</TableHead>
+                                    <TableHead className="text-center" colSpan={2}>Pengetahuan</TableHead>
+                                    <TableHead className="text-center" colSpan={2}>Keterampilan</TableHead>
+                                </TableRow>
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead />
+                                    <TableHead />
+                                    <TableHead />
+                                    <TableHead className="text-center">Nilai</TableHead>
                                     <TableHead className="text-center">Predikat</TableHead>
-                                    <TableHead className="text-center">Keterampilan</TableHead>
+                                    <TableHead className="text-center">Nilai</TableHead>
                                     <TableHead className="text-center">Predikat</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
                                 {rekap.map((s, i) => (
-                                    <TableRow key={s.peserta_didik_id}>
-                                        <TableCell>{i + 1}</TableCell>
-                                        <TableCell className="font-medium">{s.nm_siswa}</TableCell>
-                                        <TableCell>{s.nis || '—'}</TableCell>
-                                        <TableCell className="text-center font-semibold">{s.nilai_peng ?? '—'}</TableCell>
-                                        <TableCell className="text-center"><PredikatBadge predikat={s.predikat_peng} /></TableCell>
-                                        <TableCell className="text-center font-semibold">{s.nilai_ket ?? '—'}</TableCell>
-                                        <TableCell className="text-center"><PredikatBadge predikat={s.predikat_ket} /></TableCell>
+                                    <TableRow key={s.peserta_didik_id} className="hover:bg-muted/50">
+                                        <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{i + 1}</TableCell>
+                                        <TableCell className="py-1.5 text-xs font-medium">{s.nm_siswa}</TableCell>
+                                        <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{s.nis || '—'}</TableCell>
+                                        <TableCell className="py-1.5 text-center text-xs font-semibold tabular-nums">{s.nilai_peng ?? '—'}</TableCell>
+                                        <TableCell className="py-1.5 text-center"><PredikatBadge predikat={s.predikat_peng} /></TableCell>
+                                        <TableCell className="py-1.5 text-center text-xs font-semibold tabular-nums">{s.nilai_ket ?? '—'}</TableCell>
+                                        <TableCell className="py-1.5 text-center"><PredikatBadge predikat={s.predikat_ket} /></TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>
                         </Table>
-                    </CardContent>
-                </Card>
+                        </div>
+                        <p className="mt-2 text-[11px] text-foreground/80">Tanda — berarti nilai tidak ditemukan.</p>
+                    </div>
+                </div>
             ) : selectedClassId && selectedMapelId ? (
-                <Card>
-                    <CardContent className="py-8 text-center text-muted-foreground">
-                        Belum ada data siswa pada kelas ini.
-                    </CardContent>
-                </Card>
+                <div className="rounded-md border border-foreground/30 bg-card p-8 text-center text-xs font-medium text-foreground/80">
+                    Belum ada data siswa pada kelas ini.
+                </div>
             ) : null}
         </div>
     );

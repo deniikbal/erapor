@@ -562,28 +562,28 @@ export default function SyncPage() {
             </div>
 
             <AlertDialog open={showConfirmSync} onOpenChange={setShowConfirmSync}>
-              <AlertDialogContent className="rounded-sm border-border max-w-sm">
+              <AlertDialogContent className="max-w-sm">
                 <AlertDialogHeader>
-                  <AlertDialogTitle className="text-sm font-black text-primary  flex items-center gap-2">
-                    <RefreshCw className="h-4 w-4" /> Konfirmasi Sinkronisasi
+                  <AlertDialogTitle className="flex items-center gap-2">
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" /> Konfirmasi Sinkronisasi
                   </AlertDialogTitle>
-                  <AlertDialogDescription className="text-[11px] text-muted-foreground py-2 leading-relaxed">
-                    Anda akan menyinkronkan <span className="font-bold text-primary">{totalSelectedTables} tabel</span> dari database lokal ke cloud.
-                    <br/><br/>
-                    Untuk keamanan, sistem akan melakukan <span className="font-black italic">backup otomatis</span> pada tabel yang di-forced sync sebelum data diperbarui.
-                    <br/><br/>
-                    Lanjutkan proses?
+                  <AlertDialogDescription className="text-xs leading-relaxed">
+                    Anda akan menyinkronkan <span className="font-semibold">{totalSelectedTables} tabel</span> dari database lokal ke cloud.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
+                <div className="px-4 py-3 text-xs text-foreground/80">
+                  <p>Untuk keamanan, sistem akan melakukan backup otomatis pada tabel yang di-forced sync sebelum data diperbarui.</p>
+                  <p className="mt-2">Lanjutkan proses?</p>
+                </div>
                 <AlertDialogFooter className="flex-row gap-2 sm:justify-end">
-                  <AlertDialogCancel className="h-8 text-[11px] font-bold  rounded-sm flex-1 sm:flex-none">Batal</AlertDialogCancel>
+                  <AlertDialogCancel className="flex-1 sm:flex-none">Batal</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={(e) => {
                       e.preventDefault();
                       setShowConfirmSync(false);
                       handleSync();
                     }}
-                    className="h-8 text-[11px] font-bold  rounded-sm bg-primary hover:bg-black flex-1 sm:flex-none"
+                    className="flex-1 sm:flex-none"
                   >
                     Ya, Jalankan Sync
                   </AlertDialogAction>

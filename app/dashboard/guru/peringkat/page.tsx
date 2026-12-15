@@ -165,7 +165,7 @@ export default function PeringkatKelasPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
+                                <SelectTrigger id="class-select" className="bg-background border-input font-medium text-sm">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>

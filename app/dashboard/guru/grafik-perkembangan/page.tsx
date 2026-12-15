@@ -280,7 +280,7 @@ export default function GrafikPerkembanganPage() {
                                         value={selectedClassId}
                                         onValueChange={setSelectedClassId}
                                     >
-                                        <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="class-select" className="bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder="Pilih kelas..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -302,7 +302,7 @@ export default function GrafikPerkembanganPage() {
                                         onValueChange={setSelectedStudentId}
                                         disabled={loadingStudents}
                                     >
-                                        <SelectTrigger id="student-select" className="h-11 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="student-select" className="bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder={loadingStudents ? "Memuat siswa..." : "Pilih siswa..."} />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -514,7 +514,7 @@ export default function GrafikPerkembanganPage() {
                                         value={selectedClassId}
                                         onValueChange={setSelectedClassId}
                                     >
-                                        <SelectTrigger id="class-select-mapel" className="h-11 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="class-select-mapel" className="bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder="Pilih kelas..." />
                                         </SelectTrigger>
                                         <SelectContent>
@@ -536,7 +536,7 @@ export default function GrafikPerkembanganPage() {
                                         onValueChange={setSelectedSubjectId}
                                         disabled={loadingStudents}
                                     >
-                                        <SelectTrigger id="subject-select" className="h-11 bg-background border-input font-medium text-sm">
+                                        <SelectTrigger id="subject-select" className="bg-background border-input font-medium text-sm">
                                             <SelectValue placeholder={loadingStudents ? "Memuat mapel..." : "Pilih mapel..."} />
                                         </SelectTrigger>
                                         <SelectContent>

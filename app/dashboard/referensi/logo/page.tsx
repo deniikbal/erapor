@@ -1,11 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Select,
@@ -15,7 +13,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { Logo } from '@/lib/db';
-import { Image as ImageIcon, Upload, Loader2 } from 'lucide-react';
+import { Image as ImageIcon, Upload, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import Image from 'next/image';
 
@@ -33,19 +31,16 @@ export default function DataLogoPage() {
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
 
-  // Preview states
   const [previewPemda, setPreviewPemda] = useState<string | null>(null);
   const [previewSek, setPreviewSek] = useState<string | null>(null);
   const [previewTtd, setPreviewTtd] = useState<string | null>(null);
   const [previewKop, setPreviewKop] = useState<string | null>(null);
 
-  // File states
   const [filePemda, setFilePemda] = useState<File | null>(null);
   const [fileSek, setFileSek] = useState<File | null>(null);
   const [fileTtd, setFileTtd] = useState<File | null>(null);
   const [fileKop, setFileKop] = useState<File | null>(null);
 
-  // Image error states
   const [imageErrors, setImageErrors] = useState({
     pemda: false,
     sek: false,
@@ -70,7 +65,6 @@ export default function DataLogoPage() {
 
       setSekolahList(data.sekolah || []);
 
-      // Set default selected sekolah if only one
       if (data.sekolah && data.sekolah.length === 1) {
         setSelectedSekolahId(data.sekolah[0].sekolah_id);
       }
@@ -81,6 +75,8 @@ export default function DataLogoPage() {
 
   const fetchLogo = async () => {
     try {
+      setLoading(true);
+      setError('');
       const response = await fetch('/api/logo');
       const data = await response.json();
 
@@ -91,7 +87,6 @@ export default function DataLogoPage() {
 
       setLogo(data.logo);
 
-      // Set selected sekolah_id from logo data
       if (data.logo && data.logo.sekolah_id) {
         setSelectedSekolahId(data.logo.sekolah_id);
       }
@@ -110,19 +105,16 @@ export default function DataLogoPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Validate file type
     if (!file.type.startsWith('image/')) {
       toast.error('File harus berupa gambar');
       return;
     }
 
-    // Validate file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
       toast.error('Ukuran file maksimal 2MB');
       return;
     }
 
-    // Create preview
     const reader = new FileReader();
     reader.onloadend = () => {
       const result = reader.result as string;
@@ -157,7 +149,7 @@ export default function DataLogoPage() {
     }
 
     if (!filePemda && !fileSek && !fileTtd && !fileKop) {
-      toast.error('Pilih minimal satu file untuk diupload');
+      toast.error('Pilih minimal satu file untuk diunggah');
       return;
     }
 
@@ -166,15 +158,12 @@ export default function DataLogoPage() {
     try {
       const formData = new FormData();
 
-      // Add sekolah_id to form data
       formData.append('sekolah_id', selectedSekolahId);
 
       if (filePemda) formData.append('logo_pemda', filePemda);
       if (fileSek) formData.append('logo_sek', fileSek);
       if (fileTtd) formData.append('ttd_kepsek', fileTtd);
       if (fileKop) formData.append('kop_sekolah', fileKop);
-
-      console.log('Uploading with sekolah_id:', selectedSekolahId);
 
       const response = await fetch('/api/logo', {
         method: 'POST',
@@ -184,13 +173,12 @@ export default function DataLogoPage() {
       const data = await response.json();
 
       if (!response.ok || data.error) {
-        toast.error(data.error || 'Gagal upload logo');
+        toast.error(data.error || 'Gagal mengunggah logo');
         return;
       }
 
-      toast.success('Logo berhasil diupload');
+      toast.success('Logo berhasil diunggah');
 
-      // Reset file inputs and previews
       setFilePemda(null);
       setFileSek(null);
       setFileTtd(null);
@@ -200,14 +188,12 @@ export default function DataLogoPage() {
       setPreviewTtd(null);
       setPreviewKop(null);
 
-      // Reset error states
       setImageErrors({ pemda: false, sek: false, ttd: false, kop: false });
 
-      // Refresh data
       fetchLogo();
     } catch (err) {
       console.error('Upload error:', err);
-      toast.error('Terjadi kesalahan saat upload');
+      toast.error('Terjadi kesalahan saat mengunggah');
     } finally {
       setUploading(false);
     }
@@ -219,14 +205,13 @@ export default function DataLogoPage() {
     label: string,
     errorKey: 'pemda' | 'sek' | 'ttd' | 'kop'
   ) => {
-    // Use preview if available, otherwise use current path
     const imageSrc = previewData || (currentPath ? `/${currentPath}` : null);
     const hasError = imageErrors[errorKey];
 
     return (
-      <div className="space-y-2">
+      <div className="space-y-1">
         {imageSrc && !hasError ? (
-          <div className="relative w-full h-48 border rounded-lg overflow-hidden bg-muted">
+          <div className="relative h-40 w-full overflow-hidden rounded-md border border-foreground/20 bg-muted">
             <Image
               src={imageSrc}
               alt={label}
@@ -234,22 +219,22 @@ export default function DataLogoPage() {
               className="object-contain p-2"
               unoptimized
               onError={() => {
-                console.log('Image load error:', imageSrc);
                 setImageErrors(prev => ({ ...prev, [errorKey]: true }));
               }}
             />
           </div>
         ) : (
-          <div className="w-full h-48 border rounded-lg flex items-center justify-center bg-muted">
-            <div className="text-center text-muted-foreground">
-              <ImageIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
-              <p className="text-sm">
-                {currentPath && hasError ? (
-                  <>File tidak ditemukan<br /><span className="text-xs">Silakan upload ulang</span></>
-                ) : (
-                  `Belum ada ${label}`
-                )}
-              </p>
+          <div className="flex h-40 w-full items-center justify-center rounded-md border border-foreground/20 bg-muted">
+            <div className="text-center text-foreground/80">
+              <ImageIcon className="mx-auto mb-1.5 h-8 w-8" aria-hidden="true" />
+              {currentPath && hasError ? (
+                <>
+                  <p className="text-xs font-medium">File tidak ditemukan</p>
+                  <p className="text-[11px]">Silakan unggah ulang</p>
+                </>
+              ) : (
+                <p className="text-xs font-medium">Belum ada {label.toLowerCase()}</p>
+              )}
             </div>
           </div>
         )}
@@ -259,61 +244,51 @@ export default function DataLogoPage() {
 
   if (loading) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
-          <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
-        </div>
-        <Card className="rounded-md">
-          <CardHeader>
-            <Skeleton className="h-6 w-48" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="h-96 w-full" />
-          </CardContent>
-        </Card>
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-6 w-40" />
+        <Skeleton className="h-96 w-full rounded-md" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
-          <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-xl font-semibold">Data Logo</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+          <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span className="text-xs text-destructive">{error}</span>
+          <button
+            type="button"
+            onClick={fetchLogo}
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+          >
+            Coba lagi
+          </button>
         </div>
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
       </div>
     );
   }
 
   return (
-    <div className="space-y-3">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Data Logo</h1>
-        <p className="text-muted-foreground">Kelola logo sekolah dan pemda</p>
-      </div>
+    <div className="space-y-3 pb-4">
+      <h1 className="text-xl font-semibold">Data Logo</h1>
 
       <form onSubmit={handleSubmit}>
-        <Card className="rounded-md">
-          <CardHeader>
+        <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
             <div className="flex items-center gap-2">
-              <ImageIcon className="h-5 w-5 text-foreground" />
-              <CardTitle>Upload Logo</CardTitle>
+              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              <h2 className="text-sm font-semibold">Unggah Logo</h2>
             </div>
-            <CardDescription>
-              Upload logo pemda, logo sekolah, tanda tangan kepala sekolah, dan kop sekolah
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {/* Sekolah Selector */}
-            <div className="space-y-2">
-              <Label htmlFor="sekolah_id">Pilih Sekolah *</Label>
+            <p className="text-[11px] font-medium">Gambar maksimal 2MB</p>
+          </div>
+
+          <div className="space-y-3 p-3">
+            <div className="max-w-md space-y-1.5">
+              <Label htmlFor="sekolah_id" className="text-xs font-semibold">Pilih Sekolah *</Label>
               <Select value={selectedSekolahId} onValueChange={setSelectedSekolahId}>
-                <SelectTrigger>
+                <SelectTrigger id="sekolah_id" aria-label="Pilih sekolah">
                   <SelectValue placeholder="Pilih sekolah" />
                 </SelectTrigger>
                 <SelectContent>
@@ -326,10 +301,9 @@ export default function DataLogoPage() {
               </Select>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Logo Pemda */}
-              <div className="space-y-3">
-                <Label htmlFor="logo_pemda">Logo Pemda</Label>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="logo_pemda" className="text-xs font-semibold">Logo Pemda</Label>
                 {renderImagePreview(logo?.logo_pemda || null, previewPemda, 'Logo Pemda', 'pemda')}
                 <Input
                   id="logo_pemda"
@@ -337,12 +311,12 @@ export default function DataLogoPage() {
                   accept="image/*"
                   onChange={(e) => handleFileChange(e, 'pemda')}
                   disabled={uploading}
+                  className="text-xs"
                 />
               </div>
 
-              {/* Logo Sekolah */}
-              <div className="space-y-3">
-                <Label htmlFor="logo_sek">Logo Sekolah</Label>
+              <div className="space-y-1.5">
+                <Label htmlFor="logo_sek" className="text-xs font-semibold">Logo Sekolah</Label>
                 {renderImagePreview(logo?.logo_sek || null, previewSek, 'Logo Sekolah', 'sek')}
                 <Input
                   id="logo_sek"
@@ -350,12 +324,12 @@ export default function DataLogoPage() {
                   accept="image/*"
                   onChange={(e) => handleFileChange(e, 'sek')}
                   disabled={uploading}
+                  className="text-xs"
                 />
               </div>
 
-              {/* TTD Kepala Sekolah */}
-              <div className="space-y-3">
-                <Label htmlFor="ttd_kepsek">Tanda Tangan Kepala Sekolah</Label>
+              <div className="space-y-1.5">
+                <Label htmlFor="ttd_kepsek" className="text-xs font-semibold">Tanda Tangan Kepala Sekolah</Label>
                 {renderImagePreview(logo?.ttd_kepsek || null, previewTtd, 'TTD Kepala Sekolah', 'ttd')}
                 <Input
                   id="ttd_kepsek"
@@ -363,12 +337,12 @@ export default function DataLogoPage() {
                   accept="image/*"
                   onChange={(e) => handleFileChange(e, 'ttd')}
                   disabled={uploading}
+                  className="text-xs"
                 />
               </div>
 
-              {/* Kop Sekolah */}
-              <div className="space-y-3">
-                <Label htmlFor="kop_sekolah">Kop Sekolah</Label>
+              <div className="space-y-1.5">
+                <Label htmlFor="kop_sekolah" className="text-xs font-semibold">Kop Sekolah</Label>
                 {renderImagePreview(logo?.kop_sekolah || null, previewKop, 'Kop Sekolah', 'kop')}
                 <Input
                   id="kop_sekolah"
@@ -376,31 +350,28 @@ export default function DataLogoPage() {
                   accept="image/*"
                   onChange={(e) => handleFileChange(e, 'kop')}
                   disabled={uploading}
+                  className="text-xs"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end">
-              <Button
-                type="submit"
-                disabled={uploading}
-                className="bg-primary hover:bg-primary/90 text-white"
-              >
+            <div className="flex justify-end border-t border-foreground/20 pt-3">
+              <Button type="submit" disabled={uploading} aria-label="Unggah logo">
                 {uploading ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Uploading...
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                    Mengunggah...
                   </>
                 ) : (
                   <>
-                    <Upload className="mr-2 h-4 w-4" />
-                    Upload Logo
+                    <Upload className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Unggah Logo
                   </>
                 )}
               </Button>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </form>
     </div>
   );

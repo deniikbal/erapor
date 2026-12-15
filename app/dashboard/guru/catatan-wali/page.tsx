@@ -190,7 +190,7 @@ export default function CatatanWaliMonitoringPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-11 bg-white border-input text-xs text-foreground font-semibold">
+                                <SelectTrigger id="class-select" className="bg-white border-input text-xs text-foreground font-semibold">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -207,7 +207,7 @@ export default function CatatanWaliMonitoringPage() {
                                 placeholder="Cari nama atau NIS..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="h-8 pl-8 text-xs border-input focus-visible:ring-ring"
+                                className="pl-8 text-xs border-input focus-visible:ring-ring"
                             />
                             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         </div>

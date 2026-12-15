@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -26,19 +25,10 @@ import {
     CommandItem,
     CommandList,
 } from '@/components/ui/command';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Siswa, User, MarginSettings, Kelas } from '@/lib/db';
-import { FileText, Settings as SettingsIcon, Loader2, Download, DownloadCloud, Check, ChevronsUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { FileText, Settings as SettingsIcon, Loader2, Download, DownloadCloud, Check, ChevronsUpDown, ChevronLeft, ChevronRight, AlertCircle, Filter } from 'lucide-react';
 import { toast } from 'sonner';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
 import { getCurrentUser } from '@/lib/auth-client';
 import { preloadPdfGenerator, usePdfGeneratorPreload } from '@/hooks/usePdfGenerator';
 import { clearFontState } from '@/lib/pdf/optimizedFontLoader';
@@ -59,15 +49,6 @@ export default function AdminNilaiRaporPage() {
     const [generatingPdf, setGeneratingPdf] = useState<string | null>(null);
     const [generatingBulk, setGeneratingBulk] = useState(false);
     const [bulkProgress, setBulkProgress] = useState({ current: 0, total: 0, currentStudent: '' });
-    const [debugLogs, setDebugLogs] = useState<string[]>([]);
-    const [showDebug, setShowDebug] = useState(false);
-
-    const addLog = (msg: string) => {
-        const time = new Date().toLocaleTimeString();
-        setDebugLogs(prev => [`[${time}] ${msg}`, ...prev].slice(0, 100));
-        console.log(`[PDF-ADMIN-DEBUG] ${msg}`);
-    };
-
     const [openCombobox, setOpenCombobox] = useState(false);
 
     // Pagination state
@@ -226,15 +207,11 @@ export default function AdminNilaiRaporPage() {
 
     const handleGeneratePDF = async (siswa: Siswa) => {
         setGeneratingPdf(siswa.peserta_didik_id);
-        setDebugLogs([]);
-        addLog(`=== Memulai ADMIN Generate PDF untuk: ${siswa.nm_siswa} ===`);
 
         try {
             toast.info('Menyiapkan data rapor...');
-            addLog('Mengimpor library jspdf dan modul pendukung...');
 
             // 1. Reuse preloaded modules instead of re-importing every click.
-            addLog('Menggunakan modul PDF yang sudah di-preload...');
             const {
                 jsPDF,
                 loadDejaVuFonts,
@@ -251,9 +228,7 @@ export default function AdminNilaiRaporPage() {
                 generateNilaiRaporFooter,
                 generateStudentHeaderInfo,
             } = await preloadPdfGenerator();
-            addLog('Library berhasil dimuat (cached).');
 
-            addLog('Mengambil data dari server (API)...');
             const [
                 sekolahRes, 
                 mapelRes, 
@@ -274,7 +249,6 @@ export default function AdminNilaiRaporPage() {
                 fetch('/api/guru')
             ]);
 
-            addLog('Parsing JSON data...');
             const [
                 sekolahData,
                 mapelData,
@@ -296,12 +270,9 @@ export default function AdminNilaiRaporPage() {
             ]);
 
             if (!sekolahRes.ok || sekolahData.error) throw new Error('Gagal mengambil data sekolah');
-            addLog('Data sekolah berhasil dimuat.');
             if (!mapelRes.ok) throw new Error('Gagal mengambil data mata pelajaran');
-            addLog('Data mata pelajaran berhasil dimuat.');
 
             toast.info('Memasukkan data ke PDF...');
-            addLog('Inisialisasi dokumen jsPDF...');
 
             const doc = new jsPDF({
                 compress: true,
@@ -309,11 +280,9 @@ export default function AdminNilaiRaporPage() {
                 floatPrecision: 2
             });
 
-            addLog('Memuat fonts DejaVu...');
             await loadDejaVuFonts(doc);
 
             const fase = siswa.tingkat_pendidikan_id ? getFaseByTingkat(siswa.tingkat_pendidikan_id) : 'E';
-            addLog(`Fase ditentukan: ${fase}`);
             
             // Header Info
             const headerInfo = {
@@ -328,33 +297,27 @@ export default function AdminNilaiRaporPage() {
                 fase: fase
             };
 
-            addLog('Generate Header...');
             let yPos = await generateNilaiRaporHeader(doc, headerInfo, marginSettings);
 
-            addLog('Generate Tabel Nilai...');
             yPos = await generateNilaiRaporTable(doc, yPos, mapelData.kelompok, marginSettings);
 
             // Kokurikuler (selalu dirender sebagai template meski data kosong)
             {
-                addLog('Generate Tabel Kokurikuler...');
                 yPos += 5;
                 yPos = await generateKokurikulerTable(doc, yPos, mapelData.kokurikuler || '', marginSettings);
             }
 
             // Ekstrakurikuler
             if (mapelData.ekstrakurikuler && mapelData.ekstrakurikuler.length > 0) {
-                addLog('Generate Tabel Ekstrakurikuler...');
                 yPos += 5;
                 yPos = await generateEkstrakurikulerTable(doc, yPos, mapelData.ekstrakurikuler, marginSettings);
             }
 
             // Kehadiran & Catatan
             if (kehadiranRes.ok && kehadiranData) {
-                addLog('Generate Tabel Kehadiran & Catatan Wali...');
                 yPos += 5;
                 if (yPos + 27 > doc.internal.pageSize.getHeight() - marginSettings.margin_bottom) {
                     doc.addPage();
-                    addLog('Tambah halaman baru untuk tabel kehadiran.');
                     yPos = marginSettings.margin_top + 21;
                 }
                 const tablesStartY = yPos;
@@ -366,18 +329,15 @@ export default function AdminNilaiRaporPage() {
 
             // Keterangan Kelulusan (Hanya tampil di Semester Genap / Semester 2)
             if (activeSemester?.semester === '2' || activeSemester?.semester === 2) {
-                addLog('Generate Keterangan Kelulusan (Semester Genap)...');
                 yPos += 5;
                 yPos = await generateKeteranganKelulusanTable(doc, yPos, kenaikanData, marginSettings, siswa.tingkat_pendidikan_id);
             }
 
             // Tanggapan Ortu
-            addLog('Generate Tabel Tanggapan...');
             yPos += 3;
             yPos = await generateTanggapanOrtuTable(doc, yPos, marginSettings);
 
             // Signatures
-            addLog('Generate Signature Section...');
             // Lookup via pre-built maps (O(1) instead of Array.find).
             const kelasByRb = new Map<string, any>();
             for (const k of allKelasData.kelas || []) {
@@ -444,7 +404,6 @@ export default function AdminNilaiRaporPage() {
 
             // Save Robust
             const fileName = `Nilai_Rapor_ADMIN_${siswa.nm_siswa.replace(/\s+/g, '_')}.pdf`;
-            addLog('Konversi PDF ke Blob...');
             const blob = doc.output('blob');
             const url = URL.createObjectURL(blob);
             // Preview dulu di tab baru; unduh/cetak dari viewer browser
@@ -458,10 +417,8 @@ export default function AdminNilaiRaporPage() {
                 document.body.removeChild(link);
             }
             setTimeout(() => URL.revokeObjectURL(url), 120000);
-            addLog('=== PROSES SELESAI SUKSES ===');
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : String(err);
-            addLog('!!! ERROR ADMIN PDF: ' + errMsg);
             console.error('Error generating PDF:', err);
             toast.error('Gagal generate PDF: ' + errMsg);
         } finally {
@@ -477,15 +434,11 @@ export default function AdminNilaiRaporPage() {
 
         setGeneratingBulk(true);
         setBulkProgress({ current: 0, total: siswaList.length, currentStudent: '' });
-        setDebugLogs([]);
-        addLog(`=== Memulai ADMIN BULK PDF untuk ${siswaList.length} siswa ===`);
 
         try {
             toast.info('Mempersiapkan PDF Nilai Rapor untuk semua siswa...');
-            addLog('Mengimpor library massal...');
 
             // 1. Reuse preloaded modules instead of re-importing every bulk run.
-            addLog('Menggunakan modul PDF yang sudah di-preload...');
             const {
                 jsPDF,
                 loadDejaVuFonts,
@@ -503,9 +456,7 @@ export default function AdminNilaiRaporPage() {
                 generateStudentHeaderInfo,
                 fetchWithRetry,
             } = await preloadPdfGenerator();
-            addLog('Library massal siap (cached).');
 
-            addLog('Mengambil data umum sekolah & guru...');
             const [sekolahRes, tanggalRaporRes, guruRes, allKelasRes] = await Promise.all([
                 fetch('/api/sekolah'),
                 fetch('/api/tanggalrapor'),
@@ -519,11 +470,9 @@ export default function AdminNilaiRaporPage() {
             const allKelasData = await allKelasRes.json();
 
             if (!sekolahRes.ok || sekolahData.error) throw new Error('Gagal mengambil data sekolah');
-            addLog('Data umum berhasil dimuat.');
 
             // === BATCH FETCH: ambil data nilai/kehadiran/catatan/kenaikan untuk SEMUA siswa
             // dalam 1 request (optimasi utama: dari 4N request menjadi 1 request).
-            addLog('Mengambil data rapor massal (batch endpoint)...');
             let studentDataMap: Record<string, any> = {};
             let batchFallbackMode = false;
             try {
@@ -542,17 +491,13 @@ export default function AdminNilaiRaporPage() {
                 if (batchRes.ok) {
                     const batchData = await batchRes.json();
                     studentDataMap = batchData.students || {};
-                    addLog(`Batch data berhasil dimuat untuk ${Object.keys(studentDataMap).length} siswa (1 request).`);
                 } else {
-                    addLog('!!! Batch endpoint gagal, fallback ke mode per-siswa...');
                     batchFallbackMode = true;
                 }
             } catch (batchErr) {
-                addLog('!!! Batch endpoint error, fallback ke mode per-siswa: ' + batchErr);
                 batchFallbackMode = true;
             }
 
-            addLog('Inisialisasi dokumen jsPDF (Admin Bulk)...');
             const doc = new jsPDF({
                 compress: true,
                 floatPrecision: 2
@@ -571,11 +516,9 @@ export default function AdminNilaiRaporPage() {
             for (const g of guruData.guru || []) {
                 if (g?.ptk_id) guruByPtk.set(g.ptk_id, g);
             }
-            addLog(`Lookup map siap: ${kelasByRb.size} kelas, ${guruByPtk.size} guru.`);
 
             for (let i = 0; i < siswaList.length; i++) {
                 const siswa = siswaList[i];
-                addLog(`---> Memproses Siswa ${i + 1}/${siswaList.length}: ${siswa.nm_siswa}`);
 
                 try {
                     setBulkProgress({ current: i + 1, total: siswaList.length, currentStudent: siswa.nm_siswa });
@@ -724,9 +667,7 @@ export default function AdminNilaiRaporPage() {
                         if (pIdx > studentStartPage) await generateStudentHeaderInfo(doc, marginSettings.margin_top, sHeader, marginSettings);
                         generateNilaiRaporFooter(doc, { nm_kelas: siswa.nm_kelas || '-', nm_siswa: siswa.nm_siswa, nis: siswa.nis || '-', pageNumber: pageNum++ }, marginSettings);
                     }
-                    addLog(`[OK] Selesai ${siswa.nm_siswa}`);
                 } catch (err) {
-                    addLog(`!!! GAGAL pada ${siswa.nm_siswa}: ${err}`);
                     failedStudents.push({ name: siswa.nm_siswa, error: String(err) });
                 }
             }
@@ -734,7 +675,6 @@ export default function AdminNilaiRaporPage() {
             if (siswaList.length > 0) {
                 const className = (siswaList[0].nm_kelas || 'Kelas').replace(/\s+/g, '_');
                 const fileName = `Nilai_Rapor_Gabungan_ADMIN_${className}.pdf`;
-                addLog('Konversi Bulk PDF ke Blob...');
                 const blob = doc.output('blob');
                 const url = URL.createObjectURL(blob);
                 // Preview PDF gabungan di tab baru
@@ -754,11 +694,9 @@ export default function AdminNilaiRaporPage() {
                 } else {
                     toast.success('Preview PDF Massal dibuka di tab baru');
                 }
-                addLog('=== ADMIN BULK SELESAI ===');
             }
         } catch (err) {
             const errMsg = err instanceof Error ? err.message : String(err);
-            addLog('!!! ERROR FATAL ADMIN BULK: ' + errMsg);
             console.error('Error generating bulk PDFs:', err);
             toast.error('Gagal generate PDF massal: ' + errMsg);
         } finally {
@@ -769,64 +707,47 @@ export default function AdminNilaiRaporPage() {
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <div>
-                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
-                    <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
-                </div>
-                <Card>
-                    <CardHeader>
-                        <Skeleton className="h-6 w-48" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-64 w-full" />
-                    </CardContent>
-                </Card>
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-20 w-full rounded-md" />
+                <Skeleton className="h-64 w-full rounded-md" />
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="space-y-3">
-                <div>
-                    <h1 className="text-base font-semibold">Nilai Rapor</h1>
-                    <p className="text-muted-foreground">Generate PDF nilai rapor siswa</p>
+            <div className="space-y-3 pb-4">
+                <h1 className="text-xl font-semibold">Cetak Nilai Rapor</h1>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
                 </div>
-                <Alert variant="destructive">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
             </div>
         );
     }
 
     return (
-        <div className="space-y-3">
+        <div className="space-y-3 pb-4">
             <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                    <div className="h-6 w-1 bg-primary rounded-full" />
-                    <h1 className="text-lg font-bold tracking-tight text-foreground ">
-                        Cetak Nilai Rapor
-                    </h1>
-                </div>
-                <p className="text-muted-foreground text-[11px] ml-3 italic">
-                    Generate PDF nilai rapor siswa untuk seluruh kelas reguler.
+                <h1 className="text-xl font-semibold">Cetak Nilai Rapor</h1>
+                <p className="text-[11px] text-foreground/80">
+                    PDF nilai rapor siswa untuk seluruh kelas reguler
                 </p>
             </div>
 
             {/* Kelas Selection Card */}
-            <Card className="rounded-md border bg-card">
-                <CardHeader className="py-2 px-4 bg-background/50 border-b">
-                    <CardTitle className="text-xs font-bold text-foreground">Pilih Kelas</CardTitle>
-                </CardHeader>
-                <CardContent className="py-3 px-4">
+            <div className="rounded-md border border-foreground/30 bg-card p-3">
+                <div className="flex flex-col gap-1">
+                    <Label className="text-xs font-medium text-foreground/80">Kelas</Label>
                     <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
                         <PopoverTrigger asChild>
                             <Button
                                 variant="outline"
                                 role="combobox"
                                 aria-expanded={openCombobox}
-                                className="h-9 w-full justify-between text-xs font-bold text-foreground bg-background border-input"
+                                aria-label="Pilih kelas"
+                                className="w-full justify-between font-medium"
                             >
                                 {selectedKelas
                                     ? kelasList.find(k => k.rombongan_belajar_id === selectedKelas)?.nm_kelas +
@@ -869,27 +790,25 @@ export default function AdminNilaiRaporPage() {
                             </Command>
                         </PopoverContent>
                     </Popover>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
 
             {/* Margin Settings Card */}
             {currentUser?.ptk_id && (
-                <Card className="rounded-md border bg-card mt-3">
-                    <CardHeader className="py-3 px-4 bg-background/50 border-b">
-                        <div className="flex items-center gap-2">
-                            <SettingsIcon className="h-4 w-4 text-foreground" />
-                            <CardTitle className="text-sm font-bold text-foreground">Pengaturan Margin PDF (mm)</CardTitle>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="py-3 px-4">
-                        <div className="grid gap-x-4 gap-y-3 md:grid-cols-5">
+                <div className="rounded-md border border-foreground/30 bg-card">
+                    <div className="flex items-center gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                        <SettingsIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        <h2 className="text-sm font-semibold">Pengaturan Margin PDF (mm)</h2>
+                    </div>
+                    <div className="p-3">
+                        <div className="grid gap-x-3 gap-y-2 md:grid-cols-5">
                             <div className="space-y-1">
-                                <Label htmlFor="margin_top" className="text-[11px] font-bold text-muted-foreground ml-1">Atas</Label>
+                                <Label htmlFor="margin_top" className="text-[11px] font-medium text-foreground/80">Atas</Label>
                                 <Input
                                     id="margin_top"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
+                                    className="tabular-nums"
                                     value={marginSettings.margin_top}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -897,12 +816,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_bottom" className="text-[11px] font-bold text-muted-foreground ml-1">Bawah</Label>
+                                <Label htmlFor="margin_bottom" className="text-[11px] font-medium text-foreground/80">Bawah</Label>
                                 <Input
                                     id="margin_bottom"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
+                                    className="tabular-nums"
                                     value={marginSettings.margin_bottom}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -910,12 +829,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_left" className="text-[11px] font-bold text-muted-foreground ml-1">Kiri</Label>
+                                <Label htmlFor="margin_left" className="text-[11px] font-medium text-foreground/80">Kiri</Label>
                                 <Input
                                     id="margin_left"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
+                                    className="tabular-nums"
                                     value={marginSettings.margin_left}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -923,12 +842,12 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="margin_right" className="text-[11px] font-bold text-muted-foreground ml-1">Kanan</Label>
+                                <Label htmlFor="margin_right" className="text-[11px] font-medium text-foreground/80">Kanan</Label>
                                 <Input
                                     id="margin_right"
                                     type="number"
                                     step="0.1"
-                                    className="h-8 text-xs font-bold border-input focus:ring-ring"
+                                    className="tabular-nums"
                                     value={marginSettings.margin_right}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                                     disabled={savingMargin}
@@ -936,10 +855,10 @@ export default function AdminNilaiRaporPage() {
                             </div>
 
                             <div className="space-y-1">
-                                <Label htmlFor="ttd_layout" className="text-[11px] font-bold text-muted-foreground ml-1">Layout TTD</Label>
+                                <Label htmlFor="ttd_layout" className="text-[11px] font-medium text-foreground/80">Layout TTD</Label>
                                 <select 
                                     id="ttd_layout"
-                                    className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-xs font-bold focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="flex h-8 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                                     value={marginSettings.ttd_layout}
                                     onChange={(e) => setMarginSettings({ ...marginSettings, ttd_layout: e.target.value })}
                                     disabled={savingMargin}
@@ -950,83 +869,74 @@ export default function AdminNilaiRaporPage() {
                             </div>
                         </div>
 
-                        <div className="mt-4 flex justify-end">
-                            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 text-xs font-bold">
+                        <div className="mt-3 flex justify-end">
+                            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm">
                                 {savingMargin ? (
-                                    <>
-                                        <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
-                                        MENYIMPAN...
-                                    </>
+                                    <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Menyimpan...</>
                                 ) : (
-                                    'SIMPAN PENGATURAN MARGIN'
+                                    'Simpan pengaturan'
                                 )}
                             </Button>
                         </div>
-                    </CardContent>
-                </Card>
+                    </div>
+                </div>
             )}
 
             {/* Student List Card */}
             {selectedKelas && (
-                <Card>
-                    <CardHeader className="py-3 px-4 bg-background/50 border-b">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <FileText className="h-4 w-4 text-foreground" />
-                                <CardTitle className="text-sm font-bold text-foreground">Daftar Siswa</CardTitle>
-                            </div>
-
-                            {/* Bulk Generate Button */}
+                <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                        <div className="flex items-center gap-2">
+                            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                            <h2 className="text-sm font-semibold">Daftar Siswa</h2>
                             {siswaList.length > 0 && (
-                                <div className="flex flex-col items-end gap-2">
-                                    <Button
-                                        onClick={handleGenerateBulkPDFs}
-                                        size="sm"
-                                        className="bg-primary hover:bg-primary/90 text-primary-foreground text-[11px]"
-                                        disabled={generatingBulk || siswaList.length === 0}
-                                    >
-                                        {generatingBulk ? (
-                                            <>
-                                                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                                                PROSES ({bulkProgress.current}/{bulkProgress.total})
-                                            </>
-                                        ) : (
-                                            <>
-                                                <DownloadCloud className="h-4 w-4 mr-2" />
-                                                CETAK SEMUA SISWA (GABUNGAN)
-                                            </>
-                                        )}
-                                    </Button>
-                                    {generatingBulk && bulkProgress.total > 0 && (
-                                        <div className="text-sm text-muted-foreground">
-                                            Membuat PDF untuk: {bulkProgress.currentStudent || 'Memulai...'}
-                                        </div>
-                                    )}
-                                </div>
+                                <span className="text-[11px] font-medium tabular-nums">{siswaList.length} siswa</span>
                             )}
                         </div>
-                    </CardHeader>
-                    <CardContent className="pt-4">
+
+                        {siswaList.length > 0 && (
+                            <div className="flex flex-col items-end gap-1">
+                                <Button
+                                    onClick={handleGenerateBulkPDFs}
+                                    size="sm"
+                                    variant="outline"
+                                    disabled={generatingBulk || siswaList.length === 0}
+                                >
+                                    {generatingBulk ? (
+                                        <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat {bulkProgress.current}/{bulkProgress.total}</>
+                                    ) : (
+                                        <><DownloadCloud className="h-3.5 w-3.5" aria-hidden="true" /> Cetak PDF semua siswa</>
+                                    )}
+                                </Button>
+                                {generatingBulk && bulkProgress.total > 0 && (
+                                    <span className="text-[11px] font-medium">
+                                        {bulkProgress.currentStudent || 'Memulai...'}
+                                    </span>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                    <div className="p-3">
                         {loadingSiswa ? (
-                            <Skeleton className="h-64 w-full" />
+                            <Skeleton className="h-64 w-full rounded-md" />
                         ) : (
                             <>
-                                <div className="rounded-md border mt-2">
-                                    <Table>
-                                    <TableHeader className="bg-muted/50">
-                                            <TableRow className="hover:bg-transparent border-none">
-                                                <TableHead className="w-[40px] text-center">No</TableHead>
+                                <div className="overflow-x-auto rounded-md border border-foreground/25">
+                                    <Table className="[&_tr]:border-foreground/25">
+                                    <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                                            <TableRow className="hover:bg-transparent">
+                                                <TableHead className="w-[48px] text-center">No</TableHead>
                                                 <TableHead>Nama Lengkap</TableHead>
-                                                <TableHead>NIS</TableHead>
-                                                <TableHead>Kelas</TableHead>
-                                                <TableHead className="text-right pr-3">Aksi</TableHead>
+                                                <TableHead className="w-[120px]">NIS</TableHead>
+                                                <TableHead className="w-[90px] text-center">Kelas</TableHead>
+                                                <TableHead className="w-[80px] text-right">Aksi</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {siswaList.length === 0 ? (
                                                 <TableRow>
-                                                    <TableCell colSpan={5} className="text-center text-muted-foreground">
-                                                        Tidak ada data siswa di kelas ini
+                                                    <TableCell colSpan={5} className="h-24 text-center text-xs font-medium text-foreground/80">
+                                                        Tidak ada siswa pada kelas ini.
                                                     </TableCell>
                                                 </TableRow>
                                             ) : (
@@ -1037,28 +947,24 @@ export default function AdminNilaiRaporPage() {
                                                     const paginatedSiswa = siswaList.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
                                                     return paginatedSiswa.map((siswa, index) => (
-                                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-background/50">
-                                                            <TableCell className="text-center font-bold text-muted-foreground py-1.5 text-xs border-r">{startIndex + index + 1}</TableCell>
-                                                            <TableCell className="font-bold text-foreground py-1.5 text-sm border-r leading-tight">{siswa.nm_siswa}</TableCell>
-                                                            <TableCell className="text-center text-xs font-medium text-muted-foreground py-1.5 border-r">{siswa.nis}</TableCell>
-                                                            <TableCell className="text-center text-xs font-bold text-foreground py-1.5 border-r">{siswa.nm_kelas || '-'}</TableCell>
-                                                            <TableCell className="text-right py-1 px-3">
+                                                        <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50">
+                                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{startIndex + index + 1}</TableCell>
+                                                            <TableCell className="py-1.5 text-xs font-medium">{siswa.nm_siswa}</TableCell>
+                                                            <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{siswa.nis}</TableCell>
+                                                            <TableCell className="py-1.5 text-center text-[11px] text-foreground/80">{siswa.nm_kelas || '—'}</TableCell>
+                                                            <TableCell className="py-1.5 text-right">
                                                                 <Button
                                                                     onClick={() => handleGeneratePDF(siswa)}
                                                                     size="sm"
-                                                                    className="h-11 px-3 bg-primary hover:bg-primary/90 text-[11px] font-semibold shadow-sm"
+                                                                    variant="outline"
+                                                                    aria-label={`Cetak PDF ${siswa.nm_siswa}`}
+                                                                    title="Cetak PDF"
                                                                     disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                                 >
                                                                     {generatingPdf === siswa.peserta_didik_id ? (
-                                                                        <>
-                                                                            <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                                                                            LOAD...
-                                                                        </>
+                                                                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                                                                     ) : (
-                                                                        <>
-                                                                            <Download className="h-3.5 w-3.5 mr-1" />
-                                                                            CETAK PDF
-                                                                        </>
+                                                                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
                                                                     )}
                                                                 </Button>
                                                             </TableCell>
@@ -1078,9 +984,9 @@ export default function AdminNilaiRaporPage() {
                                     if (totalPages <= 1) return null;
 
                                     return (
-                                        <div className="flex items-center justify-between px-2 py-4">
-                                            <div className="text-sm text-muted-foreground">
-                                                Menampilkan {startIndex + 1} - {Math.min(startIndex + ITEMS_PER_PAGE, siswaList.length)} dari {siswaList.length} data
+                                        <div className="flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                                            <div className="text-[11px] text-foreground/80">
+                                                Menampilkan {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, siswaList.length)} dari {siswaList.length} siswa
                                             </div>
                                             <div className="flex items-center gap-2">
                                                 <Button
@@ -1089,8 +995,8 @@ export default function AdminNilaiRaporPage() {
                                                     onClick={() => setCurrentPage(Math.max(currentPage - 1, 1))}
                                                     disabled={currentPage === 1}
                                                 >
-                                                    <ChevronLeft className="h-4 w-4 mr-1" />
-                                                    Previous
+                                                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                                                    Sebelumnya
                                                 </Button>
 
                                                 <div className="flex items-center gap-1">
@@ -1106,13 +1012,14 @@ export default function AdminNilaiRaporPage() {
                                                                     variant={currentPage === page ? "default" : "outline"}
                                                                     size="sm"
                                                                     onClick={() => setCurrentPage(page)}
-                                                                    className={currentPage === page ? "bg-primary hover:bg-primary/90 w-8 h-8 text-xs font-bold" : "w-8 h-8 text-xs"}
+                                                                    aria-current={currentPage === page ? 'page' : undefined}
+                                                                    className="w-8 px-0 text-xs tabular-nums"
                                                                 >
                                                                     {page}
                                                                 </Button>
                                                             );
                                                         } else if (page === currentPage - 2 || page === currentPage + 2) {
-                                                            return <span key={page} className="px-2">...</span>;
+                                                            return <span key={page} className="px-1 text-[11px] text-foreground/80">…</span>;
                                                         }
                                                         return null;
                                                     })}
@@ -1124,8 +1031,8 @@ export default function AdminNilaiRaporPage() {
                                                     onClick={() => setCurrentPage(Math.min(currentPage + 1, totalPages))}
                                                     disabled={currentPage === totalPages}
                                                 >
-                                                    Next
-                                                    <ChevronRight className="h-4 w-4 ml-1" />
+                                                    Berikutnya
+                                                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                                                 </Button>
                                             </div>
                                         </div>
@@ -1133,62 +1040,18 @@ export default function AdminNilaiRaporPage() {
                                 })()}
                             </>
                         )}
-                    </CardContent>
-                </Card>
+                    </div>
+                </div>
             )}
 
             {!selectedKelas && (
-                <Alert>
-                    <AlertDescription>
-                        Silakan pilih kelas terlebih dahulu untuk menampilkan daftar siswa
-                    </AlertDescription>
-                </Alert>
+                <div className="flex items-center gap-2 rounded-md border border-foreground/30 bg-muted/50 px-3 py-2">
+                    <Filter className="h-3.5 w-3.5 shrink-0 text-foreground/80" aria-hidden="true" />
+                    <p className="text-[11px] font-medium text-foreground/80">
+                        Pilih kelas terlebih dahulu untuk menampilkan daftar siswa.
+                    </p>
+                </div>
             )}
-
-            {/* Debug Logs Display */}
-            <div className="flex justify-center mt-6">
-                <Button 
-                    variant="link" 
-                    size="sm" 
-                    onClick={() => setShowDebug(true)}
-                    className="text-xs text-muted-foreground underline decoration-dotted"
-                >
-                    Klik di sini jika PDF Admin tidak terdownload (Fitur Debug)
-                </Button>
-            </div>
-
-            <Dialog open={showDebug} onOpenChange={setShowDebug}>
-                <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col sm:rounded-lg">
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2">
-                            <SettingsIcon className="h-5 w-5" />
-                            PDF Admin Debug Console
-                        </DialogTitle>
-                        <DialogDescription>
-                            Harap capture log ini jika unduhan halaman Admin gagal.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <div className="bg-foreground text-background p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-border">
-                        {debugLogs.length === 0 ? (
-                            <p className="text-muted-foreground italic">Belum ada log Admin. Silakan coba generate PDF.</p>
-                        ) : (
-                            debugLogs.map((log, i) => (
-                                <div key={i} className={
-                                    log.includes('!!!') || log.includes('!!') ? 'bg-destructive text-destructive-foreground font-bold px-1 rounded-sm0 font-bold' : 
-                                    log.includes('===') ? 'text-foreground font-bold border-b pb-1 mt-2' : 
-                                    log.includes('SUKSES') || log.includes('[OK]') ? 'text-background font-bold' : ''
-                                }>
-                                    {log}
-                                </div>
-                            ))
-                        )}
-                    </div>
-                    <DialogFooter className="flex flex-row justify-between sm:justify-between items-center gap-2">
-                        <Button variant="outline" size="sm" onClick={() => setDebugLogs([])}>Library Reset</Button>
-                        <Button size="sm" onClick={() => setShowDebug(false)}>Tutup</Button>
-                    </DialogFooter>
-                </DialogContent>
-            </Dialog>
         </div>
     );
 }

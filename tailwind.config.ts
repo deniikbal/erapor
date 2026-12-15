@@ -60,7 +60,12 @@ const config: Config = {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			},
-  			sidebar: {
+  			'table-header': {
+				DEFAULT: 'hsl(var(--table-header))',
+				foreground: 'hsl(var(--table-header-foreground))'
+			},
+			'accent-bright': 'hsl(var(--accent-bright))',
+			sidebar: {
   				DEFAULT: 'hsl(var(--sidebar-background))',
   				foreground: 'hsl(var(--sidebar-foreground))',
   				primary: 'hsl(var(--sidebar-primary))',

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useMemo, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
     Select,
     SelectContent,
@@ -11,7 +10,6 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import {
     Table,
     TableBody,
@@ -30,7 +28,7 @@ import {
     ResponsiveContainer,
     Cell,
 } from 'recharts';
-import { Layers, BarChart3 } from 'lucide-react';
+import { Layers, BarChart3, AlertCircle } from 'lucide-react';
 
 interface ClassInfo {
     rombongan_belajar_id: string;
@@ -49,7 +47,10 @@ interface MapelStat {
     rata: number | null;
 }
 
+// Satu hue petrol untuk semua batang; sumbu X sudah memberi identitas mapel,
 // Warna batang per mapel: hue berbeda, kontras >= 3:1 terhadap latar putih.
+// Dikecualikan dari aturan "tanpa warna per kategori" atas permintaan pemilik
+// produk; sumbu X tetap menyebut nama mapel sebagai penanda utama.
 const COLORS = [
     'hsl(215 90% 42%)',
     'hsl(28 95% 45%)',
@@ -108,7 +109,7 @@ export default function AdminGrafikPerkembanganPage() {
     }, [loadMapel]);
 
     const chartData = useMemo(
-        () => mapel.map((m) => ({ name: m.nm_mapel, rata: m.rata ?? 0 })),
+        () => mapel.map((m) => ({ name: m.nm_mapel, rata: m.rata ?? 0 })).filter((d) => d.rata > 0),
         [mapel]
     );
 
@@ -119,68 +120,64 @@ export default function AdminGrafikPerkembanganPage() {
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <Skeleton className="h-12 w-3/4" />
-                <Skeleton className="h-24 w-full" />
-                <Skeleton className="h-96 w-full" />
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-20 w-full rounded-md" />
+                <Skeleton className="h-96 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="space-y-3">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="space-y-0.5">
-                    <h1 className="text-base font-semibold">Monitoring Grafik Nilai Rapor</h1>
-                    <p className="text-[13px] text-muted-foreground font-medium max-w-2xl">
-                        Statistik nilai rapor per mata pelajaran untuk satu rombongan belajar.
-                    </p>
-                </div>
+        <div className="space-y-3 pb-4">
+            <div className="space-y-0.5">
+                <h1 className="text-xl font-semibold">Monitoring Grafik Nilai Rapor</h1>
+                <p className="text-xs text-foreground/80">
+                    Statistik nilai rapor per mata pelajaran untuk satu rombongan belajar.
+                </p>
             </div>
 
             {error && (
-                <Alert variant="destructive" className="py-2">
-                    <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                </div>
             )}
 
-            <Card className="rounded-sm shadow-sm border border-input bg-white">
-                <CardContent className="py-3 px-4">
-                    <div className="max-w-md space-y-1.5">
-                        <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                            <Layers className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
-                        </Label>
-                        <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
-                                <SelectValue placeholder="Pilih kelas..." />
-                            </SelectTrigger>
-                            <SelectContent>
-                                {classes.map((cls) => (
-                                    <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                        {cls.nm_kelas}
-                                    </SelectItem>
-                                ))}
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </CardContent>
-            </Card>
+            <div className="rounded-md border border-foreground/30 bg-card px-3 py-2">
+                <div className="max-w-md space-y-1">
+                    <Label htmlFor="class-select" className="flex items-center gap-1.5 text-[11px] font-medium text-foreground/80">
+                        <Layers className="h-3 w-3" aria-hidden="true" /> Pilih Rombongan Belajar
+                    </Label>
+                    <Select value={selectedClassId} onValueChange={setSelectedClassId}>
+                        <SelectTrigger id="class-select" aria-label="Pilih rombongan belajar">
+                            <SelectValue placeholder="Pilih kelas..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {classes.map((cls) => (
+                                <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
+                                    {cls.nm_kelas}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+            </div>
 
-            <Card className="rounded-md border bg-card overflow-hidden">
-                <CardHeader className="border-b bg-muted/50 py-2">
-                    <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
-                        <BarChart3 className="h-4 w-4" /> Rata-Rata Nilai per Mata Pelajaran {selectedClassName}
-                    </CardTitle>
-                    <CardDescription className="text-[11px]">
-                        Rata-rata nilai pengetahuan seluruh siswa di kelas ini.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="pt-6 pb-2 px-2 md:px-4">
+            <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <div className="flex items-center gap-2">
+                        <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <h2 className="text-sm font-semibold">Rata-Rata Nilai per Mata Pelajaran {selectedClassName}</h2>
+                    </div>
+                    <p className="text-[11px] font-medium">Nilai pengetahuan seluruh siswa</p>
+                </div>
+                <div className="px-2 py-4 md:px-4">
                     {loadingMapel ? (
                         <Skeleton className="h-[400px] w-full" />
                     ) : chartData.length === 0 ? (
-                        <div className="flex items-center justify-center h-[400px] text-muted-foreground bg-muted/50 rounded-lg border-2 border-dashed border-border text-sm font-medium">
-                            Tidak ada data nilai untuk kelas ini
+                        <div className="flex h-[400px] items-center justify-center rounded-md border border-foreground/25 bg-muted/40 text-xs font-medium text-foreground/80">
+                            Belum ada data nilai untuk kelas ini. Pilih kelas lain atau tunggu sinkronisasi e-Rapor.
                         </div>
                     ) : (
                         <div className="h-[420px] w-full">
@@ -205,14 +202,14 @@ export default function AdminGrafikPerkembanganPage() {
                                     <Tooltip
                                         formatter={(value: any) => [Number(value).toFixed(1), 'Rata-rata']}
                                         contentStyle={{
-                                            borderRadius: '8px',
-                                            border: 'none',
+                                            borderRadius: '6px',
+                                            border: '1px solid hsl(var(--border))',
                                             boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                                             fontSize: '12px',
                                         }}
                                         cursor={{ fill: 'hsl(var(--muted))' }}
                                     />
-                                    <Bar dataKey="rata" name="Rata-rata" radius={[4, 4, 0, 0]} barSize={28}>
+                                    <Bar dataKey="rata" name="Rata-rata" radius={[3, 3, 0, 0]} barSize={28}>
                                         {chartData.map((_, index) => (
                                             <Cell key={index} fill={COLORS[index % COLORS.length]} />
                                         ))}
@@ -221,31 +218,30 @@ export default function AdminGrafikPerkembanganPage() {
                             </ResponsiveContainer>
                         </div>
                     )}
-                </CardContent>
-            </Card>
+                </div>
+            </div>
 
-            <Card className="rounded-md border bg-card overflow-hidden mt-4">
-                <CardHeader className="bg-background border-b py-3 px-4">
-                    <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
-                        Tabel Statistik Nilai Rapor
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="p-0 px-4 pb-4">
-                    <div className="overflow-x-auto mt-4">
-                        <Table className="border rounded-md">
-                            <TableHeader className="bg-muted/50">
+            <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <h2 className="text-sm font-semibold">Tabel Statistik Nilai Rapor</h2>
+                    <p className="text-[11px] font-medium tabular-nums">{mapel.length} mata pelajaran</p>
+                </div>
+                <div className="p-3">
+                    <div className="overflow-x-auto">
+                        <Table className="rounded-md border border-foreground/25 [&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]" rowSpan={2}>No</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Nama Mapel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Rombel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Guru Mapel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={4}>
-                                        <div className="py-1 text-[11px] font-semibold">Statistik Nilai Rapor</div>
+                                    <TableHead className="w-[40px] text-center" rowSpan={2}>No</TableHead>
+                                    <TableHead rowSpan={2}>Nama Mapel</TableHead>
+                                    <TableHead rowSpan={2}>Rombel</TableHead>
+                                    <TableHead rowSpan={2}>Guru Mapel</TableHead>
+                                    <TableHead className="p-0 text-center" colSpan={4}>
+                                        <div className="py-1">Statistik Nilai Rapor</div>
                                     </TableHead>
                                 </TableRow>
-                                <TableRow className="hover:bg-transparent border-none bg-muted/50">
+                                <TableRow className="hover:bg-transparent border-none bg-table-header">
                                     {['Jumlah Data', 'Nilai Tertinggi', 'Nilai Terendah', 'Rata-Rata Nilai'].map((h) => (
-                                        <TableHead key={h} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1 last:border-r-0">{h}</TableHead>
+                                        <TableHead key={h} className="text-center">{h}</TableHead>
                                     ))}
                                 </TableRow>
                             </TableHeader>
@@ -258,38 +254,38 @@ export default function AdminGrafikPerkembanganPage() {
                                     ))
                                 ) : mapel.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={8} className="h-32 text-center text-muted-foreground font-medium">
-                                            Belum ada data nilai yang diinputkan
+                                        <TableCell colSpan={8} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            Belum ada data nilai yang diinputkan untuk kelas ini.
                                         </TableCell>
                                     </TableRow>
                                 ) : (
                                     mapel.map((item, index) => (
                                         <TableRow
                                             key={item.mata_pelajaran_id}
-                                            className={item.jumlah === 0 ? 'bg-destructive/10' : index % 2 === 0 ? 'bg-white' : 'bg-background/50'}
+                                            className={item.jumlah === 0 ? 'bg-destructive/10' : 'hover:bg-muted/50'}
                                             title={item.jumlah === 0 ? 'Belum ada nilai' : undefined}
                                         >
-                                            <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
                                             <TableCell
-                                                className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight"
+                                                className="py-1.5 text-xs font-medium leading-tight"
                                                 title={item.nm_mapel_full}
                                             >
                                                 {item.nm_mapel}
                                             </TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
-                                            <TableCell className="text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nama_guru}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.jumlah}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.tertinggi !== null ? item.tertinggi.toFixed(1) : '-'}</TableCell>
-                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.terendah !== null ? item.terendah.toFixed(1) : '-'}</TableCell>
-                                            <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">{item.rata !== null ? item.rata.toFixed(1) : '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] font-medium text-foreground/80">{item.nm_kelas}</TableCell>
+                                            <TableCell className="py-1.5 text-[11px] text-foreground/80">{item.nama_guru}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{item.jumlah}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{item.tertinggi !== null ? item.tertinggi.toFixed(1) : '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{item.terendah !== null ? item.terendah.toFixed(1) : '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-[11px] font-semibold tabular-nums text-foreground">{item.rata !== null ? item.rata.toFixed(1) : '-'}</TableCell>
                                         </TableRow>
                                     ))
                                 )}
                             </TableBody>
                         </Table>
                     </div>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
         </div>
     );
 }

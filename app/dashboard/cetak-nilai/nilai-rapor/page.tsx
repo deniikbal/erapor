@@ -941,7 +941,7 @@ export default function NilaiRaporPage() {
                                 id="margin_top"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
+                                className="text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_top}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
@@ -953,7 +953,7 @@ export default function NilaiRaporPage() {
                                 id="margin_bottom"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
+                                className="text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_bottom}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
@@ -965,7 +965,7 @@ export default function NilaiRaporPage() {
                                 id="margin_left"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
+                                className="text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_left}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
@@ -977,7 +977,7 @@ export default function NilaiRaporPage() {
                                 id="margin_right"
                                 type="number"
                                 step="0.1"
-                                className="h-8 text-xs font-bold border-input bg-background focus:ring-ring"
+                                className="text-xs font-bold border-input bg-background focus:ring-ring"
                                 value={marginSettings.margin_right}
                                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                                 disabled={savingMargin}
@@ -999,7 +999,7 @@ export default function NilaiRaporPage() {
                     </div>
 
                     <div className="mt-3 flex justify-end px-1">
-                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 h-11 px-4 text-[11px] font-bold tracking-normal">
+                        <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 px-4 text-[11px] font-bold tracking-normal">
                             {savingMargin ? (
                                 <>
                                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -1084,7 +1084,7 @@ export default function NilaiRaporPage() {
                                                 <Button
                                                     onClick={() => handleGeneratePDF(siswa)}
                                                     size="sm"
-                                                    className="bg-destructive hover:bg-destructive/90 h-7 px-3 text-[11px] font-bold "
+                                                    className="bg-destructive hover:bg-destructive/90 px-3 text-[11px] font-bold "
                                                     disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
                                                 >
                                                     {generatingPdf === siswa.peserta_didik_id ? (
@@ -1166,7 +1166,7 @@ export default function NilaiRaporPage() {
                                     size="sm"
                                     onClick={prevPage}
                                     disabled={currentPage === 1}
-                                    className="h-11 text-[11px]"
+                                    className="text-[11px]"
                                 >
                                     Sebelumnya
                                 </Button>
@@ -1205,7 +1205,7 @@ export default function NilaiRaporPage() {
                                     size="sm"
                                     onClick={nextPage}
                                     disabled={currentPage === totalPages}
-                                    className="h-11 text-[11px]"
+                                    className="text-[11px]"
                                 >
                                     Berikutnya
                                 </Button>
@@ -1276,7 +1276,7 @@ export default function NilaiRaporPage() {
                             Log ini mencatat setiap langkah pembuatan PDF. Harap capture log ini jika unduhan gagal.
                         </DialogDescription>
                     </DialogHeader>
-                    <div className="bg-foreground text-background p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 my-4 border border-border">
+                    <div className="mx-4 my-3 bg-foreground text-background p-4 rounded-md font-mono text-xs overflow-y-auto flex-1 space-y-1 border border-border">
                         {debugLogs.length === 0 ? (
                             <p className="text-muted-foreground italic">Belum ada log. Silakan coba generate PDF terlebih dahulu.</p>
                         ) : (

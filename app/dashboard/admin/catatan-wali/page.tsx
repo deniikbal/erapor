@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -19,8 +18,7 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { FileText, Search, User, ClipboardList, CheckCircle2, AlertCircle, LayoutDashboard } from 'lucide-react';
+import { Search, User, ClipboardList, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 
@@ -110,80 +108,57 @@ export default function AdminCatatanWaliMonitoringPage() {
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <Skeleton className="h-10 w-64" />
-                <Card className="rounded-md">
-                    <CardHeader>
-                        <Skeleton className="h-6 w-48" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-64 w-full" />
-                    </CardContent>
-                </Card>
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+                    {[1, 2, 3].map((i) => <Skeleton key={i} className="h-20 rounded-md" />)}
+                </div>
+                <Skeleton className="h-96 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="space-y-3">
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                    <LayoutDashboard className="h-5 w-5 text-foreground" />
-                    <h1 className="text-base font-semibold">Monitoring Catatan Wali (Admin)
-                    </h1>
-                </div>
-                <p className="text-muted-foreground text-[11px] italic ml-7">
-                    Pantau kelengkapan penginputan catatan wali murid seluruh kelas.
-                </p>
-            </div>
+        <div className="space-y-3 pb-4">
+            <h1 className="text-xl font-semibold">Monitoring Catatan Wali</h1>
 
             {/* Statistik Ringkas */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="p-4 flex items-center justify-between">
-                        <div>
-                            <p className="text-[11px] font-medium text-muted-foreground">Total Siswa di Kelas</p>
-                            <p className="text-lg font-semibold text-foreground">{stats.total}</p>
-                        </div>
-                        <User className="h-8 w-8 text-foreground" />
-                    </CardContent>
-                </Card>
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="p-4 flex items-center justify-between">
-                        <div>
-                            <p className="text-[11px] font-medium text-muted-foreground">Sudah Terisi</p>
-                            <p className="text-lg font-semibold text-primary">{stats.filled}</p>
-                        </div>
-                        <CheckCircle2 className="h-8 w-8 text-primary-foreground" />
-                    </CardContent>
-                </Card>
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="p-4 flex items-center justify-between">
-                        <div>
-                            <p className="text-[11px] font-medium text-muted-foreground">Belum Terisi</p>
-                            <p className="text-lg font-semibold text-destructive">{stats.empty}</p>
-                        </div>
-                        <AlertCircle className="h-8 w-8 text-destructive" />
-                    </CardContent>
-                </Card>
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+                <div className="flex items-center justify-between rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div>
+                        <p className="text-[11px] font-medium text-foreground/80">Total Siswa</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums">{stats.total}</p>
+                    </div>
+                    <User className="h-4 w-4 text-foreground/80" aria-hidden="true" />
+                </div>
+                <div className="flex items-center justify-between rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div>
+                        <p className="text-[11px] font-medium text-foreground/80">Sudah Terisi</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums text-primary">{stats.filled}</p>
+                    </div>
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                </div>
+                <div className="flex items-center justify-between rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div>
+                        <p className="text-[11px] font-medium text-foreground/80">Belum Terisi</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums text-destructive">{stats.empty}</p>
+                    </div>
+                    <AlertCircle className="h-4 w-4 text-destructive" aria-hidden="true" />
+                </div>
             </div>
 
-            <Card className="rounded-sm shadow-sm border border-input bg-white">
-                <CardContent className="py-3 px-4">
-                    <div className="flex flex-col md:flex-row md:items-center gap-4">
-                        <div className="flex items-center gap-2 min-w-[120px]">
-                            <Search className="h-3.5 w-3.5 text-muted-foreground" />
-                            <Label htmlFor="class-select" className="text-xs font-medium text-muted-foreground ">
+            <div className="rounded-md border border-foreground/30 bg-card p-3">
+                    <div className="flex flex-col gap-3 md:flex-row md:items-end">
+                        <div className="flex flex-1 flex-col gap-1">
+                            <Label htmlFor="class-select" className="text-xs font-medium text-foreground/80">
                                 Pilih Kelas
                             </Label>
-                        </div>
-                        <div className="flex-1 max-w-xs">
                             <Select
                                 value={selectedClassId}
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-11 bg-white border-input text-xs text-foreground font-semibold">
+                                <SelectTrigger id="class-select" aria-label="Pilih kelas">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -195,35 +170,49 @@ export default function AdminCatatanWaliMonitoringPage() {
                                 </SelectContent>
                             </Select>
                         </div>
-                        <div className="flex-1 md:ml-auto max-w-xs relative">
-                            <Input
-                                placeholder="Cari nama atau NIS..."
-                                value={searchTerm}
-                                onChange={(e) => setSearchTerm(e.target.value)}
-                                className="h-8 pl-8 text-xs border-input focus-visible:ring-ring"
-                            />
-                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                        <div className="flex flex-1 flex-col gap-1 md:max-w-xs">
+                            <Label htmlFor="search-siswa" className="text-xs font-medium text-foreground/80">
+                                Cari Siswa
+                            </Label>
+                            <div className="relative">
+                                <Input
+                                    id="search-siswa"
+                                    placeholder="Cari nama atau NIS..."
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="pl-8"
+                                />
+                                <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/80" aria-hidden="true" />
+                            </div>
                         </div>
                     </div>
-                </CardContent>
-            </Card>
+            </div>
 
             {error && (
-                <Alert variant="destructive" className="rounded-md">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                </div>
             )}
 
-            <Card className="rounded-md border bg-card overflow-hidden">
-                <CardContent className="p-0">
-                    <Table>
-                        <TableHeader className="bg-muted/50">
+            <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <div className="flex items-center gap-2">
+                        <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
+                        <h2 className="text-sm font-semibold">Catatan Wali Kelas</h2>
+                    </div>
+                    <p className="text-[11px] font-medium tabular-nums">{filteredStudents.length} siswa</p>
+                </div>
+                <div className="p-3">
+                    <div className="overflow-x-auto rounded-md border border-foreground/25">
+                    <Table className="[&_tr]:border-foreground/25">
+                        <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                             <TableRow className="hover:bg-transparent border-none">
-                                <TableHead className="text-[11px] font-medium text-muted-foreground w-[50px] border-r border-border text-center">No</TableHead>
-                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border w-[200px]">Nama Siswa</TableHead>
-                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border text-center w-[100px]">NIS</TableHead>
-                                <TableHead className="text-[11px] font-medium text-muted-foreground border-r border-border text-center w-[120px]">Status</TableHead>
-                                <TableHead className="text-[11px] font-medium text-muted-foreground">Isi Catatan Wali Kelas</TableHead>
+                                <TableHead className="w-[50px] text-center">No</TableHead>
+                                <TableHead className="w-[200px]">Nama Siswa</TableHead>
+                                <TableHead className="w-[100px] text-center">NIS</TableHead>
+                                <TableHead className="w-[120px] text-center">Status</TableHead>
+                                <TableHead>Isi Catatan Wali Kelas</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -239,43 +228,44 @@ export default function AdminCatatanWaliMonitoringPage() {
                                 ))
                             ) : filteredStudents.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={5} className="h-32 text-center text-muted-foreground text-xs italic">
-                                        {selectedClassId ? 'Data siswa tidak ditemukan' : 'Silakan pilih kelas terlebih dahulu'}
+                                    <TableCell colSpan={5} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                        {selectedClassId
+                                            ? 'Tidak ada siswa yang cocok dengan pencarian. Hapus kata kunci untuk melihat semua.'
+                                            : 'Pilih kelas terlebih dahulu untuk melihat catatan wali.'}
                                     </TableCell>
                                 </TableRow>
                             ) : (
                                 filteredStudents.map((student, index) => (
-                                    <TableRow key={student.peserta_didik_id} className="hover:bg-muted/50 transition-colors border-b-border min-h-12">
-                                        <TableCell className="text-center font-medium text-muted-foreground text-[11px] border-r py-2">{index + 1}</TableCell>
-                                        <TableCell className="font-medium text-foreground text-[11px] border-r py-2">{student.nm_siswa}</TableCell>
-                                        <TableCell className="text-center border-r py-2 font-medium text-muted-foreground text-[11px]">{student.nis}</TableCell>
-                                        <TableCell className="text-center border-r py-2">
+                                    <TableRow key={student.peserta_didik_id} className="hover:bg-muted/50">
+                                        <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
+                                        <TableCell className="py-1.5 text-xs font-medium">{student.nm_siswa}</TableCell>
+                                        <TableCell className="py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">{student.nis}</TableCell>
+                                        <TableCell className="py-1.5 text-center">
                                             {student.has_note ? (
-                                                <Badge className="bg-muted text-primary hover:bg-muted border-border text-[11px] px-2 py-0 h-5 font-medium ">
+                                                <Badge className="h-5 border-transparent bg-primary/10 px-2 py-0 text-[11px] font-medium text-primary hover:bg-primary/10">
                                                     Terisi
                                                 </Badge>
                                             ) : (
-                                                <Badge variant="destructive" className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-destructive/40 text-[11px] px-2 py-0 h-5 font-medium ">
+                                                <Badge className="h-5 border border-destructive/40 bg-destructive/10 px-2 py-0 text-[11px] font-medium text-destructive hover:bg-destructive/10">
                                                     Kosong
                                                 </Badge>
                                             )}
                                         </TableCell>
-                                        <TableCell className="py-2 px-4">
-                                            <div className="text-[11px] text-muted-foreground leading-relaxed italic">
-                                                {student.has_note ? (
-                                                    <span className="not-italic font-medium text-foreground">{student.catatan}</span>
-                                                ) : (
-                                                    <span className="text-muted-foreground opacity-60">Belum ada catatan untuk siswa ini...</span>
-                                                )}
-                                            </div>
+                                        <TableCell className="py-1.5 text-[11px] leading-relaxed">
+                                            {student.has_note ? (
+                                                <span className="text-foreground">{student.catatan}</span>
+                                            ) : (
+                                                <span className="text-foreground/80">Belum ada catatan untuk siswa ini.</span>
+                                            )}
                                         </TableCell>
                                     </TableRow>
                                 ))
                             )}
                         </TableBody>
                     </Table>
-                </CardContent>
-            </Card>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }

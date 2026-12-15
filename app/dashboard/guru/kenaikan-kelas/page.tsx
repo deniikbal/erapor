@@ -134,7 +134,7 @@ export default function KenaikanKelasPage() {
                     <div className="flex items-center gap-2">
                         <Label className="text-[11px] text-muted-foreground">Kelas Wali</Label>
                         <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger className="h-11 w-40 text-xs">
+                            <SelectTrigger className="w-40 text-xs">
                                 <SelectValue placeholder="Pilih kelas" />
                             </SelectTrigger>
                             <SelectContent>

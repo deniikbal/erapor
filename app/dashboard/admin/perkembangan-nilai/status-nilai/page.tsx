@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
     Table,
     TableBody,
@@ -17,12 +16,9 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getCurrentUser } from '@/lib/auth-client';
-import { ClipboardCheck, Loader2, Search, User, Layers } from 'lucide-react';
 import { Label } from '@/components/ui/label';
+import { ClipboardCheck, User, Layers, AlertCircle, Loader2 } from 'lucide-react';
 
 interface ClassInfo {
     rombongan_belajar_id: string;
@@ -97,152 +93,166 @@ export default function AdminStatusPenilaianPage() {
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <Skeleton className="h-10 w-64" />
-                <Card className="rounded-md">
-                    <CardHeader>
-                        <Skeleton className="h-6 w-48" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-64 w-full" />
-                    </CardContent>
-                </Card>
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-14 w-full rounded-md" />
+                <Skeleton className="h-96 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="space-y-3">
-            <div>
-                <p className="text-[11px] tracking-wide text-muted-foreground">Perkembangan Nilai</p>
-                <h1 className="text-base font-semibold">Monitoring Status Penilaian Guru</h1>
-              </div>
+        <div className="space-y-3 pb-4">
+            <h1 className="text-xl font-semibold">Monitoring Status Penilaian Guru</h1>
 
-            <Card className="rounded-sm shadow-sm border border-input bg-white">
-                <CardContent className="py-1.5">
-                    <div className="flex flex-col md:flex-row md:items-center gap-3">
-                        <div className="flex items-center gap-2 min-w-[140px]">
-                            <Layers className="h-4 w-4 text-foreground" />
-                            <Label htmlFor="class-select" className="text-xs font-medium text-muted-foreground ">
-                                Pilih Rombel
-                            </Label>
-                        </div>
-                        <div className="flex-1 max-w-xs">
-                            <Select
-                                value={selectedClassId}
-                                onValueChange={setSelectedClassId}
-                                disabled={loadingData}
-                            >
-                                <SelectTrigger id="class-select" className="h-11 bg-background border-input focus:ring-ring font-medium text-sm">
-                                    <SelectValue placeholder="Pilih kelas..." />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {classes.map((cls) => (
-                                        <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                            {cls.nm_kelas}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
+            <div className="rounded-md border border-foreground/30 bg-card px-3 py-2">
+                <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
+                    <div className="flex min-w-[140px] items-center gap-2">
+                        <Layers className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                        <Label htmlFor="class-select" className="text-xs font-medium text-foreground/80">
+                            Pilih Rombel
+                        </Label>
                     </div>
-                </CardContent>
-            </Card>
+                    <div className="max-w-xs flex-1">
+                        <Select
+                            value={selectedClassId}
+                            onValueChange={setSelectedClassId}
+                            disabled={loadingData}
+                        >
+                            <SelectTrigger id="class-select" aria-label="Pilih rombongan belajar">
+                                <SelectValue placeholder="Pilih kelas..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {classes.map((cls) => (
+                                    <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
+                                        {cls.nm_kelas}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    {loadingData && (
+                        <span className="flex items-center gap-1.5 text-[11px] font-medium text-foreground/80">
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                            Memuat status penilaian...
+                        </span>
+                    )}
+                </div>
+            </div>
 
             {error && (
-                <Alert variant="destructive" className="rounded-md">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                    <button
+                        type="button"
+                        onClick={() => (selectedClassId ? fetchStatusData(selectedClassId) : window.location.reload())}
+                        className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+                    >
+                        Coba lagi
+                    </button>
+                </div>
             )}
 
-            <Card className="rounded-md border bg-card overflow-hidden">
-                <CardContent className="p-0 px-4 pb-4">
-                    <Table className="mt-4 border rounded-md">
-                        <TableHeader className="bg-muted/50">
-                            <TableRow className="hover:bg-transparent border-none">
-                                <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center text-[11px] py-1.5">No</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[11px] py-1.5">Mata Pelajaran</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-[11px] py-1.5">Guru Pengampu</TableHead>
-                                <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1.5">Rombel</TableHead>
-                                <TableHead className="text-muted-foreground font-medium p-0 text-center text-[11px] py-1.5" colSpan={2}>
-                                    <div className="border-b border-border py-0.5">Progres Nilai Rapor</div>
-                                    <div className="grid grid-cols-2">
-                                        <span className="py-0.5 border-r border-border">Angka</span>
-                                        <span className="py-0.5">Deskripsi</span>
-                                    </div>
-                                </TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {loadingData ? (
-                                Array.from({ length: 5 }).map((_, i) => (
-                                    <TableRow key={i}>
-                                        <TableCell><Skeleton className="h-4 w-4" /></TableCell>
-                                        <TableCell><Skeleton className="h-4 w-full" /></TableCell>
-                                        <TableCell><Skeleton className="h-4 w-full" /></TableCell>
-                                        <TableCell><Skeleton className="h-4 w-24" /></TableCell>
-                                        <TableCell><Skeleton className="h-4 w-12" /></TableCell>
-                                        <TableCell><Skeleton className="h-4 w-12" /></TableCell>
-                                    </TableRow>
-                                ))
-                            ) : statusData.length === 0 ? (
-                                <TableRow>
-                                    <TableCell colSpan={6} className="h-32 text-center text-muted-foreground font-medium">
-                                        {selectedClassId ? 'Data mata pelajaran tidak tersedia untuk kelas ini' : 'Silakan pilih kelas terlebih dahulu'}
-                                    </TableCell>
-                                </TableRow>
-                            ) : (
-                                statusData.map((item, index) => (
-                                    <TableRow key={item.mata_pelajaran_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50 hover:bg-accent/50 transition-colors'}>
-                                        <TableCell className="text-center font-medium text-foreground border-r w-[50px] py-1.5 text-xs">{index + 1}</TableCell>
-                                        <TableCell className="font-medium text-foreground border-r py-1.5 text-xs">{item.nm_mapel}</TableCell>
-                                        <TableCell className="border-r py-1.5">
-                                            <div className="flex flex-col gap-0.5">
-                                                <div className="flex items-center gap-1.5">
-                                                    <User className="h-3 w-3 text-muted-foreground" />
-                                                    <span className="text-xs font-medium text-foreground">
-                                                        {item.nama_guru !== '-' ? item.nama_guru : 'Belum ditentukan'}
-                                                    </span>
-                                                </div>
-                                                {item.nama_guru === '-' && (
-                                                    <span className="text-[11px] text-destructive italic font-medium pl-4">
-                                                        Mapping guru kosong
-                                                    </span>
-                                                )}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="text-center border-r font-medium text-muted-foreground py-1.5 text-xs">{item.rombel}</TableCell>
-                                        <TableCell className="p-0 border-r w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_nilai === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-border' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
-                                                {item.count_nilai} / {item.total_siswa}
-                                            </div>
-                                        </TableCell>
-                                        <TableCell className="p-0 w-[80px]">
-                                            <div className={`flex items-center justify-center h-[36px] text-[11px] ${item.count_deskripsi === item.total_siswa ? 'bg-muted text-primary font-medium border-y border-border' : 'bg-destructive/10 text-destructive font-medium border-y border-destructive/40'}`}>
-                                                {item.count_deskripsi} / {item.total_siswa}
-                                            </div>
-                                        </TableCell>
-                                    </TableRow>
-                                ))
-                            )}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-
-            <div className="flex flex-wrap items-center gap-4 text-[11px] mt-2">
-                <div className="flex items-center gap-1.5 bg-muted px-2 py-0.5 rounded-sm border border-border shadow-sm">
-                    <div className="h-2 w-2 rounded-sm bg-muted0" />
-                    <span className="font-medium text-primary">Sudah Lengkap</span>
+            <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <div className="flex items-center gap-2">
+                        <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        <h2 className="text-sm font-semibold">Status Penilaian per Mata Pelajaran</h2>
+                    </div>
+                    <p className="text-[11px] font-medium tabular-nums">{statusData.length} mata pelajaran</p>
                 </div>
-                <div className="flex items-center gap-1.5 bg-destructive/10 px-2 py-0.5 rounded-sm border border-destructive/40 shadow-sm">
-                    <div className="h-2 w-2 rounded-sm bg-destructive/100" />
-                    <span className="font-medium text-destructive">Belum Lengkap</span>
+                <div className="p-3">
+                    <div className="rounded-md border border-foreground/25 overflow-hidden">
+                        <Table className="[&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="w-[40px] text-center">No</TableHead>
+                                    <TableHead>Mata Pelajaran</TableHead>
+                                    <TableHead>Guru Pengampu</TableHead>
+                                    <TableHead className="text-center">Rombel</TableHead>
+                                    <TableHead className="p-0 text-center" colSpan={2}>
+                                        <div className="border-b border-foreground/25 py-1">Progres Nilai Rapor</div>
+                                        <div className="grid grid-cols-2">
+                                            <span className="border-r border-foreground/25 py-1">Angka</span>
+                                            <span className="py-1">Deskripsi</span>
+                                        </div>
+                                    </TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {loadingData ? (
+                                    Array.from({ length: 5 }).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-4" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-full" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-full" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-24" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-12" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="h-4 w-12" /></TableCell>
+                                        </TableRow>
+                                    ))
+                                ) : statusData.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={6} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            {selectedClassId
+                                                ? 'Belum ada data mata pelajaran untuk kelas ini. Jalankan sinkronisasi dari e-Rapor lalu muat ulang.'
+                                                : 'Pilih rombel terlebih dahulu untuk melihat status penilaian.'}
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    statusData.map((item, index) => {
+                                        const nilaiLengkap = item.count_nilai === item.total_siswa;
+                                        const deskripsiLengkap = item.count_deskripsi === item.total_siswa;
+                                        return (
+                                            <TableRow key={item.mata_pelajaran_id} className="hover:bg-muted/50">
+                                                <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{index + 1}</TableCell>
+                                                <TableCell className="py-1.5 text-xs font-medium">{item.nm_mapel}</TableCell>
+                                                <TableCell className="py-1.5">
+                                                    <div className="flex flex-col gap-0.5">
+                                                        <div className="flex items-center gap-1.5">
+                                                            <User className="h-3 w-3 text-foreground/80" aria-hidden="true" />
+                                                            <span className="text-xs font-medium">
+                                                                {item.nama_guru !== '-' ? item.nama_guru : 'Belum ditentukan'}
+                                                            </span>
+                                                        </div>
+                                                        {item.nama_guru === '-' && (
+                                                            <span className="pl-4 text-[11px] font-medium text-destructive">
+                                                                Mapping guru kosong
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="py-1.5 text-center text-[11px] font-medium text-foreground/80">{item.rombel}</TableCell>
+                                                <TableCell className={`py-1.5 text-center text-[11px] tabular-nums font-medium ${nilaiLengkap ? 'text-primary' : 'text-destructive'}`}>
+                                                    {item.count_nilai} / {item.total_siswa}
+                                                </TableCell>
+                                                <TableCell className={`py-1.5 text-center text-[11px] tabular-nums font-medium ${deskripsiLengkap ? 'text-primary' : 'text-destructive'}`}>
+                                                    {item.count_deskripsi} / {item.total_siswa}
+                                                </TableCell>
+                                            </TableRow>
+                                        );
+                                    })
+                                )}
+                            </TableBody>
+                        </Table>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-[11px]">
+                <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                    <span className="font-medium text-foreground/80">Sudah lengkap</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-destructive" aria-hidden="true" />
+                    <span className="font-medium text-foreground/80">Belum lengkap</span>
                 </div>
                 <div className="flex-1" />
-                <div className="text-[11px] text-muted-foreground italic">
-                    * Data disinkronkan dengan tabel_nilaiakhir dan tabel_deskripsi
-                </div>
+                <p className="text-[11px] text-foreground/80">
+                    Data dari tabel_nilaiakhir dan tabel_deskripsi
+                </p>
             </div>
         </div>
     );

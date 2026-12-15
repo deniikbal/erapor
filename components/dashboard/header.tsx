@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,9 +62,8 @@ export function Header() {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-11 w-8 rounded-full">
+          <Button variant="ghost" className="relative w-8 rounded-full">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="/avatars/01.png" alt={user?.nama || 'User'} />
               <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                 {user ? getInitials(user.nama) : 'U'}
               </AvatarFallback>

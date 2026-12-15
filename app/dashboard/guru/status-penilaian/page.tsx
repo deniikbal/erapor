@@ -146,7 +146,7 @@ export default function StatusPenilaianPage() {
                                 onValueChange={setSelectedClassId}
                                 disabled={loadingData}
                             >
-                                <SelectTrigger id="class-select" className="h-11 bg-white border-input text-xs text-foreground font-semibold">
+                                <SelectTrigger id="class-select" className="bg-white border-input text-xs text-foreground font-semibold">
                                     <SelectValue placeholder="Pilih kelas..." />
                                 </SelectTrigger>
                                 <SelectContent>
