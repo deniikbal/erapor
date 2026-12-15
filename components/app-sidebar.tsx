@@ -90,8 +90,8 @@ const menuItems: MenuItem[] = [
         icon: TrendingUp,
         allowedLevels: ['Guru'],
         submenu: [
-            { title: 'Perkembangan Nilai', href: '/dashboard/guru/status-penilaian', icon: Table },
-            { title: 'Grafik', href: '/dashboard/guru/grafik-perkembangan', icon: TrendingUp },
+            { title: 'Status Penilaian', href: '/dashboard/guru/status-penilaian', icon: Table },
+            { title: 'Statistik Nilai Rapor', href: '/dashboard/guru/grafik-perkembangan', icon: TrendingUp },
         ],
     },
     {
@@ -146,8 +146,8 @@ const menuItems: MenuItem[] = [
         icon: TrendingUp,
         allowedLevels: ['Admin'],
         submenu: [
-            { title: 'Perkembangan Nilai', href: '/dashboard/admin/perkembangan-nilai/status', icon: Table },
-            { title: 'Grafik', href: '/dashboard/admin/perkembangan-nilai/grafik', icon: TrendingUp },
+            { title: 'Status Penilaian', href: '/dashboard/admin/perkembangan-nilai/status', icon: Table },
+            { title: 'Statistik Nilai Rapor', href: '/dashboard/admin/perkembangan-nilai/grafik', icon: TrendingUp },
         ],
     },
     {
