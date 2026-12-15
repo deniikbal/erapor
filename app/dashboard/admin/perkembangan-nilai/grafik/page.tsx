@@ -264,7 +264,11 @@ export default function AdminGrafikPerkembanganPage() {
                                     </TableRow>
                                 ) : (
                                     mapel.map((item, index) => (
-                                        <TableRow key={item.mata_pelajaran_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
+                                        <TableRow
+                                            key={item.mata_pelajaran_id}
+                                            className={item.jumlah === 0 ? 'bg-destructive/10' : index % 2 === 0 ? 'bg-white' : 'bg-background/50'}
+                                            title={item.jumlah === 0 ? 'Belum ada nilai' : undefined}
+                                        >
                                             <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
                                             <TableCell
                                                 className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight"
