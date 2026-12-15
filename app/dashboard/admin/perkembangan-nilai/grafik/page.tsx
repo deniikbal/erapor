@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 import {
     Select,
     SelectContent,
@@ -10,12 +9,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import {
-    Tabs,
-    TabsContent,
-    TabsList,
-    TabsTrigger,
-} from '@/components/ui/tabs';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -27,86 +20,54 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { 
-    BarChart, 
-    Bar, 
-    XAxis, 
-    YAxis, 
-    CartesianGrid, 
-    Tooltip, 
-    Legend, 
+import {
+    BarChart,
+    Bar,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
     ResponsiveContainer,
-    Line,
-    ComposedChart,
-    Cell
+    Cell,
 } from 'recharts';
-import { 
-    TrendingUp, 
-    TrendingDown,
-    User, 
-    Users, 
-    LineChart as LucideLineChart,
-    ArrowUpRight,
-    ArrowDownRight,
-    Layers,
-    BookOpen,
-    Info,
-    AlertTriangle,
-    BarChart3
-} from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { Layers, BarChart3 } from 'lucide-react';
 
 interface ClassInfo {
     rombongan_belajar_id: string;
     nm_kelas: string;
 }
 
-interface SubjectInfo {
+interface MapelStat {
     mata_pelajaran_id: string;
     nm_mapel: string;
+    nm_kelas: string;
+    nama_guru: string;
+    jumlah: number;
+    tertinggi: number | null;
+    terendah: number | null;
+    rata: number | null;
 }
 
-interface StudentInfo {
-    peserta_didik_id: string;
-    nm_siswa: string;
-    nisn: string;
-}
-
-interface SemesterInfo {
-    id: string;
-    name: string;
-}
-
+// Warna batang per mapel: hue berbeda, kontras >= 3:1 terhadap latar putih.
 const COLORS = [
-    'hsl(138 68% 22%)',
-    'hsl(138 68% 30%)',
-    'hsl(138 60% 38%)',
-    'hsl(138 50% 46%)',
-    'hsl(138 40% 56%)',
-    'hsl(138 30% 66%)',
+    'hsl(215 90% 42%)',
+    'hsl(28 95% 45%)',
+    'hsl(145 75% 28%)',
+    'hsl(275 70% 45%)',
+    'hsl(0 78% 45%)',
+    'hsl(187 85% 30%)',
+    'hsl(325 80% 42%)',
+    'hsl(48 95% 32%)',
 ];
 
 export default function AdminGrafikPerkembanganPage() {
     const [classes, setClasses] = useState<ClassInfo[]>([]);
-    const [students, setStudents] = useState<StudentInfo[]>([]);
     const [selectedClassId, setSelectedClassId] = useState<string>('');
-    const [selectedStudentId, setSelectedStudentId] = useState<string>('');
-    const [selectedSubjectId, setSelectedSubjectId] = useState<string>('');
-    const [chartData, setChartData] = useState<any[]>([]);
-    const [subjects, setSubjects] = useState<SubjectInfo[]>([]);
-    const [analysisMapel, setAnalysisMapel] = useState<any[]>([]);
-    const [semesters, setSemesters] = useState<SemesterInfo[]>([]);
-    const [analysisSemesters, setAnalysisSemesters] = useState<any>(null);
-    const [analysisTeacher, setAnalysisTeacher] = useState<string>('');
-    const [mapelFilter, setMapelFilter] = useState<'all' | 'down' | 'up' | 'stable'>('all');
-    const [activeTab, setActiveTab] = useState<string>('per-siswa');
+    const [mapel, setMapel] = useState<MapelStat[]>([]);
     const [loading, setLoading] = useState(true);
-    const [loadingStudents, setLoadingStudents] = useState(false);
-    const [loadingChart, setLoadingChart] = useState(false);
     const [loadingMapel, setLoadingMapel] = useState(false);
     const [error, setError] = useState('');
 
-    // Load classes list for Admin
     useEffect(() => {
         const loadClasses = async () => {
             try {
@@ -114,9 +75,7 @@ export default function AdminGrafikPerkembanganPage() {
                 const data = await res.json();
                 if (data.error) throw new Error(data.error);
                 setClasses(data.classes || []);
-                if (data.classes?.length > 0) {
-                    setSelectedClassId(data.classes[0].rombongan_belajar_id);
-                }
+                if (data.classes?.length) setSelectedClassId(data.classes[0].rombongan_belajar_id);
             } catch (err: any) {
                 setError(err.message || 'Gagal memuat data kelas');
             } finally {
@@ -126,120 +85,36 @@ export default function AdminGrafikPerkembanganPage() {
         loadClasses();
     }, []);
 
-    // Load students when class changes
-    useEffect(() => {
-        const loadStudents = async () => {
-            if (!selectedClassId) return;
-            setLoadingStudents(true);
-            try {
-                const res = await fetch(`/api/admin/perkembangan-nilai?rombongan_belajar_id=${selectedClassId}`);
-                const data = await res.json();
-                if (data.error) throw new Error(data.error);
-                
-                setStudents(data.students || []);
-                setSubjects(data.subjects || []);
-                
-                if (data.students?.length > 0) {
-                    setSelectedStudentId(data.students[0].peserta_didik_id);
-                } else {
-                    setSelectedStudentId('');
-                    setChartData([]);
-                }
-
-                if (data.subjects?.length > 0) {
-                    setSelectedSubjectId(data.subjects[0].mata_pelajaran_id);
-                } else {
-                    setSelectedSubjectId('');
-                    setAnalysisMapel([]);
-                }
-            } catch (err: any) {
-                setError(err.message || 'Gagal memuat data siswa');
-            } finally {
-                setLoadingStudents(false);
-            }
-        };
-        loadStudents();
-    }, [selectedClassId]);
-
-    // Load analysis per mapel
-    const fetchAnalysisMapel = useCallback(async (mapelId: string) => {
-        if (!selectedClassId || !mapelId) return;
+    const loadMapel = useCallback(async () => {
+        if (!selectedClassId) return;
         setLoadingMapel(true);
+        setError('');
         try {
-            const res = await fetch(`/api/admin/perkembangan-nilai?rombongan_belajar_id=${selectedClassId}&mata_pelajaran_id=${mapelId}`);
+            const res = await fetch(`/api/admin/perkembangan-nilai/kelas?rombongan_belajar_id=${selectedClassId}`);
             const data = await res.json();
-            if (data.error) throw new Error(data.error);
-            setAnalysisMapel(data.analysisMapel || []);
-            setAnalysisSemesters(data.semesters || null);
-            setAnalysisTeacher(data.teacherName || '');
+            if (!res.ok || data.error) throw new Error(data.error || 'Gagal memuat data nilai kelas');
+            setMapel(data.mapel || []);
         } catch (err: any) {
-            setError(err.message || 'Gagal memuat analisis mapel');
+            setError(err.message || 'Gagal memuat data nilai kelas');
+            setMapel([]);
         } finally {
             setLoadingMapel(false);
         }
     }, [selectedClassId]);
 
     useEffect(() => {
-        if (activeTab === 'per-mapel' && selectedSubjectId) {
-            fetchAnalysisMapel(selectedSubjectId);
-        }
-    }, [activeTab, selectedSubjectId, fetchAnalysisMapel]);
+        loadMapel();
+    }, [loadMapel]);
 
-    // Load chart data when student changes
-    useEffect(() => {
-        const loadChartData = async () => {
-            if (!selectedStudentId) return;
-            setLoadingChart(true);
-            try {
-                const res = await fetch(`/api/admin/perkembangan-nilai?peserta_didik_id=${selectedStudentId}`);
-                const data = await res.json();
-                if (data.error) throw new Error(data.error);
-                
-                // Add average calculation
-                const processedData = (data.chartData || []).map((item: any) => {
-                    const values = (data.semesters || [])
-                        .map((s: any) => item[s.id])
-                        .filter((v: any) => v !== undefined && v !== null);
-                    
-                    const avg = values.length > 0 
-                        ? Number((values.reduce((a: number, b: number) => a + b, 0) / values.length).toFixed(1))
-                        : 0;
-                    
-                    return { ...item, average: avg };
-                });
+    const chartData = useMemo(
+        () => mapel.map((m) => ({ name: m.nm_mapel, rata: m.rata ?? 0 })),
+        [mapel]
+    );
 
-                setChartData(processedData);
-                setSemesters(data.semesters || []);
-            } catch (err: any) {
-                setError(err.message || 'Gagal memuat grafik nilai');
-            } finally {
-                setLoadingChart(false);
-            }
-        };
-        loadChartData();
-    }, [selectedStudentId]);
-
-    const activeStudentName = useMemo(() => {
-        return students.find(s => s.peserta_didik_id === selectedStudentId)?.nm_siswa || '';
-    }, [students, selectedStudentId]);
-
-    // Ringkasan per mapel dari nilai lintas semester yang sudah dimuat grafik.
-    const statRows = useMemo(() => chartData.map((item) => {
-        const vals = semesters
-            .map((s) => item[s.id])
-            .filter((v: any) => v !== undefined && v !== null)
-            .map(Number);
-        const total = vals.reduce((a, b) => a + b, 0);
-        return {
-            fullName: item.fullName || item.subject,
-            nm_kelas: item.nm_kelas || '-',
-            nama_guru: item.nama_guru || '-',
-            jumlah: vals.length,
-            tertinggi: vals.length ? Math.max(...vals) : null,
-            terendah: vals.length ? Math.min(...vals) : null,
-            rata: vals.length ? total / vals.length : null,
-        };
-    }), [chartData, semesters]);
+    const selectedClassName = useMemo(
+        () => classes.find((c) => c.rombongan_belajar_id === selectedClassId)?.nm_kelas || '',
+        [classes, selectedClassId]
+    );
 
     if (loading) {
         return (
@@ -253,436 +128,158 @@ export default function AdminGrafikPerkembanganPage() {
 
     return (
         <div className="space-y-3">
-            <Tabs defaultValue="per-siswa" value={activeTab} onValueChange={setActiveTab} className="w-full">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                    <div className="space-y-0.5">
-                        <h1 className="text-base font-semibold">Monitoring Grafik Nilai Rapor</h1>
-                        <p className="text-[13px] text-muted-foreground font-medium max-w-2xl">
-                            Pantau tren grafik nilai siswa lintas semester dari seluruh kelas melalui dua mode analisis.
-                        </p>
-                    </div>
-
-                    <TabsList className="flex w-fit bg-muted/50 p-1 border border-border rounded-lg shrink-0">
-                        <TabsTrigger 
-                            value="per-siswa" 
-                            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=inactive]:text-muted-foreground text-[11px] h-8 px-3 rounded-md flex items-center gap-1.5"
-                        >
-                            <User className="h-3.5 w-3.5" /> Per Siswa
-                        </TabsTrigger>
-                        <TabsTrigger 
-                            value="per-mapel" 
-                            className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=inactive]:text-muted-foreground text-[11px] h-8 px-3 rounded-md flex items-center gap-1.5"
-                        >
-                            <Users className="h-3.5 w-3.5" /> Per Mata Pelajaran
-                        </TabsTrigger>
-                    </TabsList>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="space-y-0.5">
+                    <h1 className="text-base font-semibold">Monitoring Grafik Nilai Rapor</h1>
+                    <p className="text-[13px] text-muted-foreground font-medium max-w-2xl">
+                        Statistik nilai rapor per mata pelajaran untuk satu rombongan belajar.
+                    </p>
                 </div>
+            </div>
 
-            <TabsContent value="per-siswa" className="space-y-3 mt-6">
-                    <Card className="rounded-sm shadow-sm border border-input bg-white">
-                        <CardContent className="py-3 px-4">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                                        <Layers className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
-                                    </Label>
-                                    <Select
-                                        value={selectedClassId}
-                                        onValueChange={setSelectedClassId}
-                                    >
-                                        <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
-                                            <SelectValue placeholder="Pilih kelas..." />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {classes.map((cls) => (
-                                                <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                                    {cls.nm_kelas}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
+            {error && (
+                <Alert variant="destructive" className="py-2">
+                    <AlertDescription className="text-xs font-medium">{error}</AlertDescription>
+                </Alert>
+            )}
 
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="student-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                                        <User className="h-3 w-3 text-foreground" /> Pilih Peserta Didik
-                                    </Label>
-                                    <Select
-                                        value={selectedStudentId}
-                                        onValueChange={setSelectedStudentId}
-                                        disabled={loadingStudents}
-                                    >
-                                        <SelectTrigger id="student-select" className="h-11 bg-background border-input font-medium text-sm">
-                                            <SelectValue placeholder={loadingStudents ? "Memuat siswa..." : "Pilih siswa..."} />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {students.map((student) => (
-                                                <SelectItem key={student.peserta_didik_id} value={student.peserta_didik_id} className="text-xs font-medium">
-                                                    {student.nm_siswa} {student.nisn ? `(${student.nisn})` : ''}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
+            <Card className="rounded-sm shadow-sm border border-input bg-white">
+                <CardContent className="py-3 px-4">
+                    <div className="max-w-md space-y-1.5">
+                        <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
+                            <Layers className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
+                        </Label>
+                        <Select value={selectedClassId} onValueChange={setSelectedClassId}>
+                            <SelectTrigger id="class-select" className="h-11 bg-background border-input font-medium text-sm">
+                                <SelectValue placeholder="Pilih kelas..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {classes.map((cls) => (
+                                    <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
+                                        {cls.nm_kelas}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </CardContent>
+            </Card>
 
-                    {error && (
-                        <Alert variant="destructive" className="rounded-md">
-                            <AlertDescription>{error}</AlertDescription>
-                        </Alert>
+            <Card className="rounded-md border bg-card overflow-hidden">
+                <CardHeader className="border-b bg-muted/50 py-2">
+                    <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
+                        <BarChart3 className="h-4 w-4" /> Rata-Rata Nilai per Mata Pelajaran {selectedClassName}
+                    </CardTitle>
+                    <CardDescription className="text-[11px]">
+                        Rata-rata nilai pengetahuan seluruh siswa di kelas ini.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6 pb-2 px-2 md:px-4">
+                    {loadingMapel ? (
+                        <Skeleton className="h-[400px] w-full" />
+                    ) : chartData.length === 0 ? (
+                        <div className="flex items-center justify-center h-[400px] text-muted-foreground bg-muted/50 rounded-lg border-2 border-dashed border-border text-sm font-medium">
+                            Tidak ada data nilai untuk kelas ini
+                        </div>
+                    ) : (
+                        <div className="h-[420px] w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart data={chartData} margin={{ top: 20, right: 20, bottom: 40, left: 0 }}>
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                                    <XAxis
+                                        dataKey="name"
+                                        tick={{ fontSize: 9, fontWeight: 600 }}
+                                        interval={0}
+                                        angle={-25}
+                                        textAnchor="end"
+                                        height={70}
+                                        axisLine={{ stroke: 'hsl(var(--border))' }}
+                                    />
+                                    <YAxis
+                                        domain={[0, 100]}
+                                        ticks={[0, 20, 40, 60, 80, 100]}
+                                        tick={{ fontSize: 11 }}
+                                        axisLine={{ stroke: 'hsl(var(--border))' }}
+                                    />
+                                    <Tooltip
+                                        formatter={(value: any) => [Number(value).toFixed(1), 'Rata-rata']}
+                                        contentStyle={{
+                                            borderRadius: '8px',
+                                            border: 'none',
+                                            boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                                            fontSize: '12px',
+                                        }}
+                                        cursor={{ fill: 'hsl(var(--muted))' }}
+                                    />
+                                    <Bar dataKey="rata" name="Rata-rata" radius={[4, 4, 0, 0]} barSize={28}>
+                                        {chartData.map((_, index) => (
+                                            <Cell key={index} fill={COLORS[index % COLORS.length]} />
+                                        ))}
+                                    </Bar>
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
                     )}
+                </CardContent>
+            </Card>
 
-                    <Card className="rounded-md border bg-card overflow-hidden">
-                        <CardHeader className="bg-background border-b py-3 px-4">
-                            <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
-                                <LucideLineChart className="h-4 w-4" /> Riwayat Capaian: {activeStudentName}
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4 pb-2 px-2 md:px-4">
-                            {loadingChart ? (
-                                <div className="flex flex-col items-center justify-center h-[400px] gap-3">
-                                    <Skeleton className="h-full w-full" />
-                                </div>
-                            ) : chartData.length === 0 ? (
-                                <div className="flex flex-col items-center justify-center h-[400px] text-muted-foreground bg-muted/50 rounded-lg border-2 border-dashed border-border">
-                                    <img src="/erap-icon.png" alt="No data" className="h-16 w-16 opacity-20 mb-4 grayscale" />
-                                    <p className="font-medium">Data nilai belum tersedia untuk siswa ini</p>
-                                </div>
-                            ) : (
-                                <div className="h-[450px] w-full">
-                                    <ResponsiveContainer width="100%" height="100%">
-                                        <ComposedChart
-                                            data={chartData}
-                                            margin={{ top: 20, right: 20, bottom: 20, left: 0 }}
-                                        >
-                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                                            <XAxis 
-                                                dataKey="subject" 
-                                                tick={{ fontSize: 10, fontWeight: 500, fill: 'hsl(var(--muted-foreground))' }} 
-                                                interval={0}
-                                                axisLine={{ stroke: 'hsl(var(--border))' }}
-                                            />
-                                            <YAxis 
-                                                domain={[0, 100]} 
-                                                ticks={[0, 20, 40, 60, 80, 100]}
-                                                tick={{ fontSize: 12, fontWeight: 600, fill: 'hsl(var(--muted-foreground))' }}
-                                                label={{ value: 'Nilai Rapor', angle: -90, position: 'insideLeft', offset: 10, fontSize: 12, fontWeight: 500, fill: 'hsl(var(--primary))' }}
-                                                axisLine={{ stroke: 'hsl(var(--border))' }}
-                                            />
-                                            <Tooltip 
-                                                contentStyle={{ 
-                                                    borderRadius: '12px', 
-                                                    border: '1px solid hsl(var(--border))', 
-                                                    boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
-                                                    fontSize: '12px',
-                                                    fontWeight: 'bold'
-                                                }}
-                                                cursor={{ fill: 'hsl(var(--muted))' }}
-                                            />
-                                            <Legend 
-                                                verticalAlign="bottom" 
-                                                height={36} 
-                                                iconType="circle"
-                                                wrapperStyle={{ paddingTop: '20px', fontSize: '11px', fontWeight: 500 }}
-                                            />
-                                            
-                                            {semesters.map((sem, index) => (
-                                                <Bar 
-                                                    key={sem.id}
-                                                    dataKey={sem.id} 
-                                                    name={sem.name.replace('Semester ', 'Smt ')} 
-                                                    fill={COLORS[index % COLORS.length]} 
-                                                    radius={[4, 4, 0, 0]}
-                                                    barSize={20}
-                                                />
-                                            ))}
-
-                                            <Line 
-                                                type="monotone" 
-                                                dataKey="average" 
-                                                name="Rata-Rata"
-                                                stroke="hsl(var(--primary))" 
-                                                strokeWidth={4} 
-                                                dot={{ fill: 'hsl(var(--primary))', r: 5, strokeWidth: 2, stroke: '#fff' }}
-                                                activeDot={{ r: 7, strokeWidth: 2, stroke: '#fff' }}
-                                            />
-                                        </ComposedChart>
-                                    </ResponsiveContainer>
-                                </div>
-                            )}
-                        </CardContent>
-                    </Card>
-
-                    <Card className="rounded-md border bg-card overflow-hidden mt-4">
-                        <CardHeader className="bg-background border-b py-3 px-4">
-                            <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
-                                Tabel Statistik Nilai Rapor
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0 px-4 pb-4">
-                            <div className="overflow-x-auto mt-4">
-                                <Table className="border rounded-md">
-                                    <TableHeader className="bg-muted/50">
-                                        <TableRow className="hover:bg-transparent border-none">
-                                            <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]" rowSpan={2}>No</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Nama Mapel</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Rombel</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Guru Mapel</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={4}>
-                                                <div className="py-1 text-[11px] font-semibold">Statistik Nilai Rapor</div>
-                                            </TableHead>
+            <Card className="rounded-md border bg-card overflow-hidden mt-4">
+                <CardHeader className="bg-background border-b py-3 px-4">
+                    <CardTitle className="text-sm font-medium text-foreground flex items-center gap-2">
+                        Tabel Statistik Nilai Rapor
+                    </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 px-4 pb-4">
+                    <div className="overflow-x-auto mt-4">
+                        <Table className="border rounded-md">
+                            <TableHeader className="bg-muted/50">
+                                <TableRow className="hover:bg-transparent border-none">
+                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]" rowSpan={2}>No</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Nama Mapel</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Rombel</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Guru Mapel</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={4}>
+                                        <div className="py-1 text-[11px] font-semibold">Statistik Nilai Rapor</div>
+                                    </TableHead>
+                                </TableRow>
+                                <TableRow className="hover:bg-transparent border-none bg-muted/50">
+                                    {['Jumlah Data', 'Nilai Tertinggi', 'Nilai Terendah', 'Rata-Rata Nilai'].map((h) => (
+                                        <TableHead key={h} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1 last:border-r-0">{h}</TableHead>
+                                    ))}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {loadingMapel ? (
+                                    Array.from({ length: 5 }).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell colSpan={8}><Skeleton className="h-8 w-full" /></TableCell>
                                         </TableRow>
-                                        <TableRow className="hover:bg-transparent border-none bg-muted/50">
-                                            {['Jumlah Data', 'Nilai Tertinggi', 'Nilai Terendah', 'Rata-Rata Nilai'].map((h) => (
-                                                <TableHead key={h} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1 last:border-r-0">{h}</TableHead>
-                                            ))}
+                                    ))
+                                ) : mapel.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={8} className="h-32 text-center text-muted-foreground font-medium">
+                                            Belum ada data nilai yang diinputkan
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    mapel.map((item, index) => (
+                                        <TableRow key={item.mata_pelajaran_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
+                                            <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
+                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.nm_mapel}</TableCell>
+                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
+                                            <TableCell className="text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nama_guru}</TableCell>
+                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.jumlah}</TableCell>
+                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.tertinggi !== null ? item.tertinggi.toFixed(1) : '-'}</TableCell>
+                                            <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.terendah !== null ? item.terendah.toFixed(1) : '-'}</TableCell>
+                                            <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">{item.rata !== null ? item.rata.toFixed(1) : '-'}</TableCell>
                                         </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {loadingChart ? (
-                                            Array.from({ length: 5 }).map((_, i) => (
-                                                <TableRow key={i}>
-                                                    <TableCell colSpan={8}><Skeleton className="h-8 w-full" /></TableCell>
-                                                </TableRow>
-                                            ))
-                                        ) : statRows.length === 0 ? (
-                                            <TableRow>
-                                                <TableCell colSpan={8} className="h-32 text-center text-muted-foreground font-medium">
-                                                    Belum ada data nilai yang diinputkan
-                                                </TableCell>
-                                            </TableRow>
-                                        ) : (
-                                            statRows.map((item, index) => (
-                                                <TableRow key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
-                                                    <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
-                                                    <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.fullName}</TableCell>
-                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
-                                                    <TableCell className="text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nama_guru}</TableCell>
-                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.jumlah}</TableCell>
-                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.tertinggi !== null ? item.tertinggi.toFixed(1) : '-'}</TableCell>
-                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.terendah !== null ? item.terendah.toFixed(1) : '-'}</TableCell>
-                                                    <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">{item.rata !== null ? item.rata.toFixed(1) : '-'}</TableCell>
-                                                </TableRow>
-                                            ))
-                                        )}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-
-                <TabsContent value="per-mapel" className="space-y-3 mt-6">
-                    <Card className="rounded-sm shadow-sm border border-input bg-white">
-                        <CardContent className="py-3 px-4">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="class-select-mapel" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                                        <Layers className="h-3 w-3 text-foreground" /> Pilih Rombongan Belajar
-                                    </Label>
-                                    <Select
-                                        value={selectedClassId}
-                                        onValueChange={setSelectedClassId}
-                                    >
-                                        <SelectTrigger id="class-select-mapel" className="h-11 bg-background border-input font-medium text-sm">
-                                            <SelectValue placeholder="Pilih kelas..." />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {classes.map((cls) => (
-                                                <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                                    {cls.nm_kelas}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-
-                                <div className="space-y-1.5">
-                                    <Label htmlFor="subject-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                                        <BookOpen className="h-3.5 w-3.5 text-foreground" /> Pilih Mata Pelajaran
-                                    </Label>
-                                    <Select
-                                        value={selectedSubjectId}
-                                        onValueChange={setSelectedSubjectId}
-                                        disabled={loadingStudents}
-                                    >
-                                        <SelectTrigger id="subject-select" className="h-11 bg-background border-input font-medium text-sm">
-                                            <SelectValue placeholder={loadingStudents ? "Memuat mapel..." : "Pilih mapel..."} />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            {subjects.map((sub) => (
-                                                <SelectItem key={sub.mata_pelajaran_id} value={sub.mata_pelajaran_id} className="text-xs font-medium">
-                                                    {sub.nm_mapel}
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                        <Card 
-                            className={cn(
-"border transition-all cursor-pointer",
-                                mapelFilter === 'all' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
-                            )}
-                            onClick={() => setMapelFilter('all')}
-                        >
-                            <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'all' ? "text-muted-foreground" : "text-muted-foreground")}>Total Siswa</p>
-                                <p className="text-lg font-semibold">{analysisMapel.length}</p>
-                            </CardContent>
-                        </Card>
-                        <Card 
-                            className={cn(
-"border transition-all cursor-pointer",
-                                mapelFilter === 'down' ? "bg-destructive/10 ring-2 ring-destructive ring-offset-1" : "bg-card"
-                            )}
-                            onClick={() => setMapelFilter('down')}
-                        >
-                            <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'down' ? "text-destructive-foreground" : "text-destructive")}>Siswa Menurun</p>
-                                <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta < 0).length}</p>
-                            </CardContent>
-                        </Card>
-                        <Card 
-                            className={cn(
-"border transition-all cursor-pointer",
-                                mapelFilter === 'up' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
-                            )}
-                            onClick={() => setMapelFilter('up')}
-                        >
-                            <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'up' ? "text-primary-foreground" : "text-primary")}>Siswa Meningkat</p>
-                                <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta !== null && s.delta > 0).length}</p>
-                            </CardContent>
-                        </Card>
-                        <Card 
-                            className={cn(
-"border transition-all cursor-pointer",
-                                mapelFilter === 'stable' ? "bg-muted ring-2 ring-ring ring-offset-1" : "bg-card"
-                            )}
-                            onClick={() => setMapelFilter('stable')}
-                        >
-                            <CardContent className="pt-4 px-4 pb-4">
-                                <p className={cn("text-[11px] font-medium tracking-normal", mapelFilter === 'stable' ? "text-foreground" : "text-foreground")}>Siswa Stabil</p>
-                                <p className="text-lg font-semibold">{analysisMapel.filter(s => s.delta === 0).length}</p>
-                            </CardContent>
-                        </Card>
+                                    ))
+                                )}
+                            </TableBody>
+                        </Table>
                     </div>
-
-                    <Card className="rounded-md border bg-card overflow-hidden">
-                        <CardHeader className="border-b bg-muted/50 py-2">
-                            <CardTitle className="text-sm font-medium tracking-normal flex items-center gap-2 font-semibold">
-                                <BarChart3 className="h-4 w-4" />
-                                <div className="flex flex-col">
-                                    <span>Monitoring Per Siswa: {subjects.find(s => s.mata_pelajaran_id === selectedSubjectId)?.nm_mapel || ''}</span>
-                                    {analysisTeacher && (
-                                        <span className="text-[11px] font-medium opacity-80 mt-0.5 capitalize">Guru: {analysisTeacher.toLowerCase()}</span>
-                                    )}
-                                </div>
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="p-0">
-                            <div className="overflow-x-auto p-4">
-                                <Table className="border rounded-md">
-                                    <TableHeader className="bg-muted/50">
-                                        <TableRow className="hover:bg-transparent border-none">
-                                            <TableHead className="w-[50px] text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">No</TableHead>
-                                            <TableHead className="font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">Nama Siswa</TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">
-                                                {analysisSemesters?.previous?.name || 'Semester Lalu'}
-                                            </TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">
-                                                {analysisSemesters?.current?.name || 'Semester Sekarang'}
-                                            </TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 border-r border-border font-semibold">Selisih</TableHead>
-                                            <TableHead className="text-center font-medium text-muted-foreground text-[11px] py-1.5 font-semibold w-[120px]">Status</TableHead>
-                                        </TableRow>
-                                    </TableHeader>
-                                    <TableBody>
-                                        {loadingMapel ? (
-                                            Array.from({ length: 5 }).map((_, i) => (
-                                                <TableRow key={i}>
-                                                    <TableCell><Skeleton className="h-4 w-4 mx-auto" /></TableCell>
-                                                    <TableCell><Skeleton className="h-4 w-full" /></TableCell>
-                                                    <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
-                                                    <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
-                                                    <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
-                                                    <TableCell><Skeleton className="h-4 w-24 mx-auto" /></TableCell>
-                                                </TableRow>
-                                            ))
-                                        ) : (
-                                            (() => {
-                                                const filteredData = analysisMapel.filter(item => {
-                                                    if (mapelFilter === 'all') return true;
-                                                    if (mapelFilter === 'down') return item.delta !== null && item.delta < 0;
-                                                    if (mapelFilter === 'up') return item.delta !== null && item.delta > 0;
-                                                    if (mapelFilter === 'stable') return item.delta === 0;
-                                                    return true;
-                                                });
-
-                                                if (filteredData.length === 0) {
-                                                    return (
-                                                        <TableRow>
-                                                            <TableCell colSpan={6} className="h-40 text-center text-muted-foreground italic font-medium">
-                                                                Pilih mata pelajaran atau sesuaikan filter untuk melihat analisis.
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    );
-                                                }
-
-                                                return filteredData.map((item, index) => (
-                                                    <TableRow key={item.peserta_didik_id} className="hover:bg-background transition-colors border-b-border">
-                                                        <TableCell className="text-center font-medium text-muted-foreground py-1.5 text-[11px]">{index + 1}</TableCell>
-                                                        <TableCell className="font-medium text-foreground py-1.5 text-[11px]">{item.nm_siswa}</TableCell>
-                                                        <TableCell className="text-center font-medium text-muted-foreground py-1.5 text-[11px]">{item.nilai_prev ?? '-'}</TableCell>
-                                                        <TableCell className="text-center font-medium text-foreground py-1.5 text-[11px]">{item.nilai_cur ?? '-'}</TableCell>
-                                                        <TableCell className={cn(
-"text-center font-semibold py-1.5 text-[11px]",
-                                                            item.delta === null ? "text-muted-foreground" :
-                                                            item.delta < 0 ? "text-destructive" : 
-                                                            item.delta > 0 ? "text-primary" : "text-muted-foreground"
-                                                        )}>
-                                                            {item.delta !== null ? (item.delta > 0 ? `+${item.delta}` : item.delta) : '-'}
-                                                        </TableCell>
-                                                        <TableCell className="text-center py-1.5">
-                                                            {item.delta === null ? (
-                                                                <Badge variant="outline" className="text-muted-foreground opacity-50 text-[11px] h-5 px-1.5">N/A</Badge>
-                                                            ) : item.delta < 0 ? (
-                                                                <Badge className="bg-destructive/10 text-destructive border-destructive/40 shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
-                                                                    <ArrowDownRight className="h-2.5 w-2.5" /> Turun
-                                                                </Badge>
-                                                            ) : item.delta > 0 ? (
-                                                                <Badge className="bg-muted text-primary border-border shadow-none gap-1 font-medium text-[11px] h-5 px-1.5">
-                                                                    <ArrowUpRight className="h-2.5 w-2.5" /> Naik
-                                                                </Badge>
-                                                            ) : (
-                                                                <Badge variant="outline" className="text-muted-foreground font-medium border-input text-[11px] h-5 px-1.5">Stabil</Badge>
-                                                            )}
-                                                        </TableCell>
-                                                    </TableRow>
-                                                ));
-                                            })()
-                                        )}
-                                    </TableBody>
-                                </Table>
-                            </div>
-                        </CardContent>
-                    </Card>
-
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground italic p-4 bg-background rounded-md border border-border">
-                        <Info className="h-4 w-4 text-muted-foreground" />
-                        <span>
-                            Analisis per mata pelajaran membandingkan nilai akhir pengetahuan siswa antara dua semester terakhir.
-                        </span>
-                    </div>
-                </TabsContent>
-            </Tabs>
+                </CardContent>
+            </Card>
         </div>
     );
 }
