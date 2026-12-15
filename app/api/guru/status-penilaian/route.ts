@@ -119,9 +119,10 @@ export async function GET(request: NextRequest) {
 
         // 4. Get student count in class
         const studentCountResult = await sql`
-            SELECT COUNT(peserta_didik_id) as total
-            FROM tabel_anggotakelas
-            WHERE rombongan_belajar_id = ${rombongan_belajar_id}
+            SELECT COUNT(s.peserta_didik_id) as total
+            FROM tabel_anggotakelas ak
+            JOIN tabel_siswa s ON s.peserta_didik_id = ak.peserta_didik_id
+            WHERE ak.rombongan_belajar_id = ${rombongan_belajar_id}
         `;
         const totalSiswa = parseInt(studentCountResult[0].total) || 0;
 
