@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
 
     const semesterRows = await retryQuery(async () => {
       return await sql`
-        SELECT semester_id, nama_semester
+        SELECT semester_id, nama_semester, tahun_ajaran_id
         FROM semester
         ORDER BY semester_id
         LIMIT 6
@@ -61,11 +61,35 @@ export async function GET(request: NextRequest) {
       `;
     });
 
-    const semesters = semesterRows.map((s: any, i: number) => ({
-      id: s.semester_id,
-      nama: s.nama_semester,
-      label: `Smt ${i + 1}`,
-    }));
+    // Nomor semester harus mengikuti tingkat kelas, bukan urutan tabel semester:
+    // kelas X mulai Smt 1, XI Smt 3, XII Smt 5 (tahun ajaran sebelumnya = 2 smt lebih awal).
+    const kelasSmtRows = await retryQuery(async () => {
+      return await sql`
+        SELECT k.tingkat_pendidikan_id, s.tahun_ajaran_id, s.nama_semester
+        FROM tabel_kelas k
+        JOIN semester s ON s.semester_id = k.semester_id
+        WHERE k.rombongan_belajar_id = ${rombongan_belajar_id}
+        LIMIT 1
+      `;
+    });
+
+    const isGanjil = (nama: string) => /ganjil/i.test(nama || '') ? 1 : 2;
+    const current = kelasSmtRows[0];
+    const tingkat = Number(current?.tingkat_pendidikan_id) || 10;
+    const smtNow = (tingkat - 10) * 2 + isGanjil(current?.nama_semester);
+    const tahunNow = Number(current?.tahun_ajaran_id) || 0;
+
+    const slots: { label: string; semester_id: string | null; nama: string | null }[] = Array.from(
+      { length: 6 },
+      (_, i) => ({ label: `Smt ${i + 1}`, semester_id: null, nama: null })
+    );
+
+    semesterRows.forEach((s: any) => {
+      const nomor = smtNow - 2 * (tahunNow - Number(s.tahun_ajaran_id)) - (isGanjil(current?.nama_semester) - isGanjil(s.nama_semester));
+      if (nomor >= 1 && nomor <= 6) {
+        slots[nomor - 1] = { label: `Smt ${nomor}`, semester_id: s.semester_id, nama: s.nama_semester };
+      }
+    });
 
     const nilaiMap: Record<string, Record<string, { rata: number; mapel: number }>> = {};
     nilaiRows.forEach((r: any) => {
@@ -90,7 +114,7 @@ export async function GET(request: NextRequest) {
       deskripsi: Array.from(deskripsiMap[s.peserta_didik_id] || []),
     }));
 
-    return NextResponse.json({ success: true, semesters, students });
+    return NextResponse.json({ success: true, slots, students });
   } catch (error) {
     console.error('Ketuntasan rapor error:', error);
     return NextResponse.json({ error: 'Gagal memuat data ketuntasan rapor' }, { status: 500 });

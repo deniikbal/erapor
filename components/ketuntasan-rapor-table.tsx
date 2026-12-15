@@ -33,10 +33,10 @@ export interface ClassInfo {
     nm_kelas: string;
 }
 
-interface SemesterInfo {
-    id: string;
-    nama: string;
+interface SlotInfo {
     label: string;
+    semester_id: string | null;
+    nama: string | null;
 }
 
 interface StudentRow {
@@ -51,7 +51,7 @@ interface StudentRow {
 
 export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     const [selectedClassId, setSelectedClassId] = useState<string>('');
-    const [semesters, setSemesters] = useState<SemesterInfo[]>([]);
+    const [slots, setSlots] = useState<SlotInfo[]>([]);
     const [students, setStudents] = useState<StudentRow[]>([]);
     const [loading, setLoading] = useState(false);
     const [modalStudent, setModalStudent] = useState<StudentRow | null>(null);
@@ -74,10 +74,10 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             const res = await fetch(`/api/perkembangan-nilai/ketuntasan?rombongan_belajar_id=${selectedClassId}`);
             const data = await res.json();
             if (!res.ok || data.error) throw new Error(data.error || 'Gagal memuat data');
-            setSemesters(data.semesters || []);
+            setSlots(data.slots || []);
             setStudents(data.students || []);
         } catch {
-            setSemesters([]);
+            setSlots([]);
             setStudents([]);
         } finally {
             setLoading(false);
@@ -255,7 +255,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                 ) : (
                                     modalRows.map((row, index) => {
                                         const values = [1, 2, 3, 4, 5, 6]
-                                            .map((n) => row[semesters[n - 1]?.id])
+                                            .map((n) => row[slots[n - 1]?.semester_id || ''])
                                             .filter((v) => v !== undefined && v !== null) as number[];
                                         const rata = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
                                         return (
@@ -263,7 +263,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                                 <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-[11px]">{index + 1}</TableCell>
                                                 <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-[11px]">{row.fullName || row.subject}</TableCell>
                                                 {[1, 2, 3, 4, 5, 6].map((n) => {
-                                                    const v = row[semesters[n - 1]?.id];
+                                                    const v = row[slots[n - 1]?.semester_id || ''];
                                                     return (
                                                         <TableCell key={n} className={`text-center border-r border-border py-1.5 text-[11px] font-medium ${v === undefined || v === null ? 'bg-destructive/10 text-muted-foreground' : 'text-foreground'}`}>
                                                             {v === undefined || v === null ? '-' : Number(v).toFixed(1)}
@@ -322,7 +322,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                             <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-[11px]">{index + 1}</TableCell>
                                             <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-[11px]">{row.nm_mapel}</TableCell>
                                             {[1, 2, 3, 4, 5, 6].map((n) => {
-                                                const teks = row.bySem[semesters[n - 1]?.id];
+                                                const teks = row.bySem[slots[n - 1]?.semester_id || ''];
                                                 return (
                                                     <TableCell
                                                         key={n}
