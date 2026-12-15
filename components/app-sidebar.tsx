@@ -20,7 +20,9 @@ import {
     LogOut,
     ChevronRight,
     TrendingUp,
+    Medal,
     Activity,
+    History,
     Users,
     Coffee,
     DatabaseBackup,
@@ -93,6 +95,17 @@ const menuItems: MenuItem[] = [
         ],
     },
     {
+        title: 'Perkembangan Nilai',
+        icon: Activity,
+        allowedLevels: ['Guru'],
+        submenu: [
+            { title: 'Peringkat Siswa', href: '/dashboard/guru/peringkat', icon: Medal },
+            { title: 'Rekap Semester Lalu', href: '/dashboard/guru/rekap-nilai-lalu', icon: History },
+            { title: 'Peringkat Semester Lalu', href: '/dashboard/guru/peringkat-lalu', icon: Medal },
+            { title: 'Kenaikan Kelas', href: '/dashboard/guru/kenaikan-kelas', icon: GraduationCap },
+        ],
+    },
+    {
         title: 'Cetak Nilai',
         icon: Printer,
         allowedLevels: ['Guru'],
@@ -135,6 +148,17 @@ const menuItems: MenuItem[] = [
         submenu: [
             { title: 'Perkembangan Nilai', href: '/dashboard/admin/perkembangan-nilai/status', icon: Table },
             { title: 'Grafik', href: '/dashboard/admin/perkembangan-nilai/grafik', icon: TrendingUp },
+        ],
+    },
+    {
+        title: 'Perkembangan Nilai',
+        icon: Activity,
+        allowedLevels: ['Admin'],
+        submenu: [
+            { title: 'Peringkat Kelas', href: '/dashboard/admin/perkembangan-nilai/peringkat', icon: Medal },
+            { title: 'Cek Catatan Wali', href: '/dashboard/admin/catatan-wali', icon: FileText },
+            { title: 'Rekap Semester Lalu', href: '/dashboard/admin/rekap-nilai-lalu', icon: History },
+            { title: 'Peringkat Semester Lalu', href: '/dashboard/admin/perkembangan-nilai/peringkat-lalu', icon: Medal },
         ],
     },
     {
