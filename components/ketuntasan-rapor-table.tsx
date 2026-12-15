@@ -101,7 +101,7 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
         }
     };
 
-    const colCount = 5 + semesters.length * 2;
+    const colCount = 6;
 
     return (
         <div className="space-y-3">
@@ -129,32 +129,19 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
 
             <Card className="rounded-md border bg-card overflow-hidden">
                 <CardHeader className="bg-background border-b py-3 px-4">
-                    <CardTitle className="text-sm font-medium text-foreground">Ketuntasan & Deskripsi Rapor</CardTitle>
+                    <CardTitle className="text-sm font-medium text-foreground">Ketuntasan Rapor</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0 px-4 pb-4">
                     <div className="overflow-x-auto mt-4">
                         <Table className="border rounded-md">
                             <TableHeader className="bg-muted/50">
                                 <TableRow className="hover:bg-transparent border-none">
-                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]" rowSpan={2}>No</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Nama Siswa</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>NISN</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>NIS</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Rombel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-r border-border" colSpan={semesters.length || 1}>
-                                        <div className="py-1 text-[11px] font-semibold">Ketuntasan Rapor</div>
-                                    </TableHead>
-                                    <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={semesters.length || 1}>
-                                        <div className="py-1 text-[11px] font-semibold">Deskripsi Rapor</div>
-                                    </TableHead>
-                                </TableRow>
-                                <TableRow className="hover:bg-transparent border-none bg-muted/50">
-                                    {(semesters.length ? semesters : [{ id: '-', label: '-' }]).map((sem) => (
-                                        <TableHead key={`n-${sem.id}`} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">{sem.label}</TableHead>
-                                    ))}
-                                    {(semesters.length ? semesters : [{ id: '-', label: '-' }]).map((sem) => (
-                                        <TableHead key={`d-${sem.id}`} className="text-muted-foreground font-medium border-r border-border last:border-r-0 text-center text-[11px] py-1">{sem.label}</TableHead>
-                                    ))}
+                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]">No</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Nama Siswa</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NISN</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NIS</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Rombel</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium text-center py-1 text-[11px]">Ketuntasan Rapor</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -174,41 +161,19 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     students.map((item, index) => (
                                         <TableRow key={item.peserta_didik_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
                                             <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
-                                            <TableCell className="border-r border-border py-1.5 text-xs leading-tight">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => openStudent(item)}
-                                                    className="font-medium text-foreground text-left underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                                                >
-                                                    {item.nm_siswa}
-                                                </button>
-                                            </TableCell>
+                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.nm_siswa}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nisn || '-'}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nis || '-'}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
-                                            {semesters.map((sem) => {
-                                                const nilai = item.nilai[sem.id];
-                                                return (
-                                                    <TableCell
-                                                        key={`n-${sem.id}`}
-                                                        className={`text-center border-r border-border py-1.5 text-[11px] font-medium ${nilai ? 'text-foreground' : 'bg-destructive/10 text-muted-foreground'}`}
-                                                        title={nilai ? `${nilai.mapel} mapel` : 'Belum ada nilai'}
-                                                    >
-                                                        {nilai ? nilai.rata.toFixed(1) : '-'}
-                                                    </TableCell>
-                                                );
-                                            })}
-                                            {semesters.map((sem) => {
-                                                const ada = item.deskripsi.includes(sem.id);
-                                                return (
-                                                    <TableCell
-                                                        key={`d-${sem.id}`}
-                                                        className={`text-center border-r border-border last:border-r-0 py-1.5 text-[11px] font-medium ${ada ? 'text-primary' : 'bg-destructive/10 text-muted-foreground'}`}
-                                                    >
-                                                        {ada ? '✓' : '-'}
-                                                    </TableCell>
-                                                );
-                                            })}
+                                            <TableCell className="text-center py-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openStudent(item)}
+                                                    className="h-8 rounded-md border border-input bg-background px-3 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                >
+                                                    Lihat Nilai
+                                                </button>
+                                            </TableCell>
                                         </TableRow>
                                     ))
                                 )}
