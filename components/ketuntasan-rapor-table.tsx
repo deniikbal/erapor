@@ -57,6 +57,9 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
     const [modalStudent, setModalStudent] = useState<StudentRow | null>(null);
     const [modalRows, setModalRows] = useState<any[]>([]);
     const [modalLoading, setModalLoading] = useState(false);
+    const [deskripsiStudent, setDeskripsiStudent] = useState<StudentRow | null>(null);
+    const [deskripsiRows, setDeskripsiRows] = useState<{ nm_mapel: string; bySem: Record<string, string> }[]>([]);
+    const [deskripsiLoading, setDeskripsiLoading] = useState(false);
 
     useEffect(() => {
         if (!selectedClassId && classes.length > 0) {
@@ -101,7 +104,29 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
         }
     };
 
-    const colCount = 6;
+    const openDeskripsi = async (student: StudentRow) => {
+        setDeskripsiStudent(student);
+        setDeskripsiRows([]);
+        setDeskripsiLoading(true);
+        try {
+            const res = await fetch(`/api/perkembangan-nilai/deskripsi?peserta_didik_id=${student.peserta_didik_id}`);
+            const data = await res.json();
+            if (!res.ok || data.error) throw new Error(data.error || 'Gagal memuat deskripsi');
+
+            const byMapel: Record<string, { nm_mapel: string; bySem: Record<string, string> }> = {};
+            (data.rows || []).forEach((r: any) => {
+                const entry = (byMapel[r.mata_pelajaran_id] ||= { nm_mapel: r.nm_mapel, bySem: {} });
+                entry.bySem[r.semester_id] = r.deskripsi;
+            });
+            setDeskripsiRows(Object.values(byMapel));
+        } catch {
+            setDeskripsiRows([]);
+        } finally {
+            setDeskripsiLoading(false);
+        }
+    };
+
+    const colCount = 7;
 
     return (
         <div className="space-y-3">
@@ -141,7 +166,8 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                     <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NISN</TableHead>
                                     <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">NIS</TableHead>
                                     <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Rombel</TableHead>
-                                    <TableHead className="text-muted-foreground font-medium text-center py-1 text-[11px]">Ketuntasan Rapor</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium text-center border-r border-border py-1 text-[11px]">Ketuntasan Rapor</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium text-center py-1 text-[11px]">Deskripsi Rapor</TableHead>
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
@@ -165,13 +191,22 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nisn || '-'}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nis || '-'}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
-                                            <TableCell className="text-center py-1.5">
+                                            <TableCell className="text-center border-r border-border py-1.5">
                                                 <button
                                                     type="button"
                                                     onClick={() => openStudent(item)}
                                                     className="h-8 rounded-md border border-input bg-background px-3 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                                 >
                                                     Lihat Nilai
+                                                </button>
+                                            </TableCell>
+                                            <TableCell className="text-center py-1.5">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openDeskripsi(item)}
+                                                    className="h-8 rounded-md border border-input bg-background px-3 text-[11px] font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                                >
+                                                    Lihat Deskripsi
                                                 </button>
                                             </TableCell>
                                         </TableRow>
@@ -241,6 +276,64 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                                             </TableRow>
                                         );
                                     })
+                                )}
+                            </TableBody>
+                        </Table>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={!!deskripsiStudent} onOpenChange={(open) => !open && setDeskripsiStudent(null)}>
+                <DialogContent className="max-w-5xl">
+                    <DialogHeader>
+                        <DialogTitle className="text-sm font-semibold">Deskripsi Rapor: {deskripsiStudent?.nm_siswa}</DialogTitle>
+                        <DialogDescription className="text-[11px]">
+                            {deskripsiStudent?.nm_kelas} • NIS {deskripsiStudent?.nis || '-'} • NISN {deskripsiStudent?.nisn || '-'}
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    <div className="max-h-[65vh] overflow-auto">
+                        <Table className="border rounded-md">
+                            <TableHeader className="bg-muted/50">
+                                <TableRow className="hover:bg-transparent border-none">
+                                    <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]">No</TableHead>
+                                    <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]">Nama Mapel</TableHead>
+                                    {[1, 2, 3, 4, 5, 6].map((n) => (
+                                        <TableHead key={n} className="text-muted-foreground font-medium border-r border-border last:border-r-0 text-center text-[11px] py-1">Smt {n}</TableHead>
+                                    ))}
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {deskripsiLoading ? (
+                                    Array.from({ length: 5 }).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell colSpan={8}><Skeleton className="h-6 w-full" /></TableCell>
+                                        </TableRow>
+                                    ))
+                                ) : deskripsiRows.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={8} className="h-24 text-center text-muted-foreground font-medium">
+                                            Belum ada deskripsi
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    deskripsiRows.map((row, index) => (
+                                        <TableRow key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
+                                            <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-[11px]">{index + 1}</TableCell>
+                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-[11px]">{row.nm_mapel}</TableCell>
+                                            {[1, 2, 3, 4, 5, 6].map((n) => {
+                                                const teks = row.bySem[semesters[n - 1]?.id];
+                                                return (
+                                                    <TableCell
+                                                        key={n}
+                                                        className={`align-top border-r border-border last:border-r-0 py-1.5 text-[11px] leading-snug ${teks ? 'text-foreground' : 'bg-destructive/10 text-muted-foreground'}`}
+                                                    >
+                                                        {teks || '-'}
+                                                    </TableCell>
+                                                );
+                                            })}
+                                        </TableRow>
+                                    ))
                                 )}
                             </TableBody>
                         </Table>
