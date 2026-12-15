@@ -43,7 +43,6 @@ import {
 import { 
     TrendingUp, 
     TrendingDown,
-    Minus,
     User, 
     Users, 
     LineChart as LucideLineChart,
@@ -223,6 +222,24 @@ export default function AdminGrafikPerkembanganPage() {
     const activeStudentName = useMemo(() => {
         return students.find(s => s.peserta_didik_id === selectedStudentId)?.nm_siswa || '';
     }, [students, selectedStudentId]);
+
+    // Ringkasan per mapel dari nilai lintas semester yang sudah dimuat grafik.
+    const statRows = useMemo(() => chartData.map((item) => {
+        const vals = semesters
+            .map((s) => item[s.id])
+            .filter((v: any) => v !== undefined && v !== null)
+            .map(Number);
+        const total = vals.reduce((a, b) => a + b, 0);
+        return {
+            fullName: item.fullName || item.subject,
+            nm_kelas: item.nm_kelas || '-',
+            nama_guru: item.nama_guru || '-',
+            jumlah: vals.length,
+            tertinggi: vals.length ? Math.max(...vals) : null,
+            terendah: vals.length ? Math.min(...vals) : null,
+            rata: vals.length ? total / vals.length : null,
+        };
+    }), [chartData, semesters]);
 
     if (loading) {
         return (
@@ -410,80 +427,43 @@ export default function AdminGrafikPerkembanganPage() {
                                     <TableHeader className="bg-muted/50">
                                         <TableRow className="hover:bg-transparent border-none">
                                             <TableHead className="text-muted-foreground font-medium w-[40px] border-r border-border text-center py-1 text-[11px]" rowSpan={2}>No</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Mata Pelajaran</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={semesters.length + 2}>
-                                                <div className="py-1 text-[11px] font-semibold">Statistik Nilai Per Semester</div>
+                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Nama Mapel</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Rombel</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium border-r border-border py-1 text-[11px]" rowSpan={2}>Guru Mapel</TableHead>
+                                            <TableHead className="text-muted-foreground font-medium p-0 text-center border-b border-border" colSpan={4}>
+                                                <div className="py-1 text-[11px] font-semibold">Statistik Nilai Rapor</div>
                                             </TableHead>
                                         </TableRow>
                                         <TableRow className="hover:bg-transparent border-none bg-muted/50">
-                                            {semesters.map((sem) => (
-                                                <TableHead key={sem.id} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">
-                                                    {sem.name.replace('Semester ', 'Smt. ')}
-                                                </TableHead>
+                                            {['Jumlah Data', 'Nilai Tertinggi', 'Nilai Terendah', 'Rata-Rata Nilai'].map((h) => (
+                                                <TableHead key={h} className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1 last:border-r-0">{h}</TableHead>
                                             ))}
-                                            <TableHead className="text-muted-foreground font-medium border-r border-border text-center text-[11px] py-1">Rata-Rata</TableHead>
-                                            <TableHead className="text-muted-foreground font-medium text-center text-[11px] py-1">Tren</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {loadingChart ? (
                                             Array.from({ length: 5 }).map((_, i) => (
                                                 <TableRow key={i}>
-                                                    <TableCell colSpan={semesters.length + 4}><Skeleton className="h-8 w-full" /></TableCell>
+                                                    <TableCell colSpan={8}><Skeleton className="h-8 w-full" /></TableCell>
                                                 </TableRow>
                                             ))
-                                        ) : chartData.length === 0 ? (
+                                        ) : statRows.length === 0 ? (
                                             <TableRow>
-                                                <TableCell colSpan={semesters.length + 4} className="h-32 text-center text-muted-foreground font-medium">
+                                                <TableCell colSpan={8} className="h-32 text-center text-muted-foreground font-medium">
                                                     Belum ada data nilai yang diinputkan
                                                 </TableCell>
                                             </TableRow>
                                         ) : (
-                                            chartData.map((item, index) => (
+                                            statRows.map((item, index) => (
                                                 <TableRow key={index} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
                                                     <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
-                                                    <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.fullName || item.subject}</TableCell>
-                                                    {semesters.map((sem) => (
-                                                        <TableCell key={sem.id} className="text-center border-r border-border py-1.5 text-[11px] font-medium">
-                                                            {item[sem.id] !== undefined ? (
-                                                                <span className={item[sem.id] < 75 ? 'text-destructive font-medium' : 'text-foreground'}>
-                                                                    {Number(item[sem.id]).toFixed(1)}
-                                                                </span>
-                                                            ) : '-'}
-                                                        </TableCell>
-                                                    ))}
-                                                    <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px] border-r">
-                                                        {item.average > 0 ? Number(item.average).toFixed(1) : '-'}
-                                                    </TableCell>
-                                                    <TableCell className="text-center py-1.5 text-[11px]">
-                                                        {(() => {
-                                                            if (semesters.length < 2) return <span className="text-muted-foreground">-</span>;
-                                                            
-                                                            const lastSemId = semesters[semesters.length - 1].id;
-                                                            const prevSemId = semesters[semesters.length - 2].id;
-                                                            
-                                                            const lastVal = item[lastSemId];
-                                                            const prevVal = item[prevSemId];
-                                                            
-                                                            if (lastVal === undefined || prevVal === undefined) return <span className="text-muted-foreground">-</span>;
-                                                            
-                                                            const diff = lastVal - prevVal;
-                                                            
-                                                            if (diff > 0) return (
-                                                                <div className="flex items-center justify-center gap-0.5 text-primary font-medium">
-                                                                    <ArrowUpRight className="h-3 w-3" />
-                                                                    <span>+{diff.toFixed(1)}</span>
-                                                                </div>
-                                                            );
-                                                            if (diff < 0) return (
-                                                                <div className="flex items-center justify-center gap-0.5 text-destructive font-medium">
-                                                                    <ArrowDownRight className="h-3 w-3" />
-                                                                    <span>{diff.toFixed(1)}</span>
-                                                                </div>
-                                                            );
-                                                            return <Minus className="h-3 w-3 mx-auto text-muted-foreground" />;
-                                                        })()}
-                                                    </TableCell>
+                                                    <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.fullName}</TableCell>
+                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
+                                                    <TableCell className="text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nama_guru}</TableCell>
+                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.jumlah}</TableCell>
+                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.tertinggi !== null ? item.tertinggi.toFixed(1) : '-'}</TableCell>
+                                                    <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.terendah !== null ? item.terendah.toFixed(1) : '-'}</TableCell>
+                                                    <TableCell className="text-center font-semibold text-foreground bg-muted/50 py-1.5 text-[11px]">{item.rata !== null ? item.rata.toFixed(1) : '-'}</TableCell>
                                                 </TableRow>
                                             ))
                                         )}

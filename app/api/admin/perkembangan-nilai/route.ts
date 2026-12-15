@@ -157,12 +157,25 @@ export async function GET(request: NextRequest) {
             tm.nm_ringkas as nm_mapel_pendek,
             n.semester_id,
             s.nama_semester,
-            n.nilai_peng as nilai
+            n.nilai_peng as nilai,
+            k.nm_kelas,
+            g.nama as nama_guru
           FROM tabel_nilaiakhir n
           JOIN tabel_anggotakelas ak ON n.anggota_rombel_id = ak.anggota_rombel_id
           JOIN semester s ON n.semester_id = s.semester_id
           JOIN tabel_map_mapelk2013 m ON n.mata_pelajaran_id = m.mata_pelajaran_id
           LEFT JOIN tabel_mapel tm ON m.mata_pelajaran_id = tm.mata_pelajaran_id
+          LEFT JOIN tabel_kelas k ON k.rombongan_belajar_id = ak.rombongan_belajar_id
+          LEFT JOIN LATERAL (
+            SELECT p.nama
+            FROM tabel_pembelajaran tp
+            JOIN tabel_ptk_terdaftar td ON td.ptk_terdaftar_id = tp.ptk_terdaftar_id
+            JOIN tabel_ptk p ON p.ptk_id = td.ptk_id
+            WHERE tp.mata_pelajaran_id = n.mata_pelajaran_id
+              AND tp.semester_id = n.semester_id
+              AND tp.rombongan_belajar_id = ak.rombongan_belajar_id
+            LIMIT 1
+          ) g ON true
           WHERE ak.peserta_didik_id = ${peserta_didik_id}
           ORDER BY s.semester_id ASC, m.urut_rapor
         `;
@@ -181,7 +194,13 @@ export async function GET(request: NextRequest) {
           subjectsMap[subjectId] = {
             subject: row.nm_mapel_pendek || row.nm_mapel,
             fullName: row.nm_mapel,
+            nm_kelas: row.nm_kelas,
+            nama_guru: row.nama_guru,
           };
+        } else {
+          // Rombel/guru bisa berbeda per semester; pakai nilai terakhir yang terisi.
+          if (row.nm_kelas) subjectsMap[subjectId].nm_kelas = row.nm_kelas;
+          if (row.nama_guru) subjectsMap[subjectId].nama_guru = row.nama_guru;
         }
         if (subjectsMap[subjectId][row.semester_id] === undefined) {
           subjectsMap[subjectId][row.semester_id] = Number(row.nilai);
