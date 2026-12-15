@@ -27,6 +27,15 @@ import {
     DialogDescription,
 } from '@/components/ui/dialog';
 import { Layers } from 'lucide-react';
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer,
+} from 'recharts';
 
 export interface ClassInfo {
     rombongan_belajar_id: string;
@@ -125,6 +134,22 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
             setDeskripsiLoading(false);
         }
     };
+
+    // Rerata nilai seluruh mapel per semester -> tren perkembangan siswa.
+    const rerataTrend = [1, 2, 3, 4, 5, 6]
+        .map((n) => {
+            const semesterId = slots[n - 1]?.semester_id;
+            if (!semesterId) return null;
+            const vals = modalRows
+                .map((row) => row[semesterId])
+                .filter((v) => v !== undefined && v !== null) as number[];
+            if (vals.length === 0) return null;
+            return {
+                name: `Smt ${n}`,
+                rerata: Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)),
+            };
+        })
+        .filter(Boolean) as { name: string; rerata: number }[];
 
     const colCount = 7;
 
@@ -226,6 +251,34 @@ export function KetuntasanRaporTable({ classes }: { classes: ClassInfo[] }) {
                             {modalStudent?.nm_kelas} • NIS {modalStudent?.nis || '-'} • NISN {modalStudent?.nisn || '-'}
                         </DialogDescription>
                     </DialogHeader>
+
+                    {!modalLoading && rerataTrend.length > 0 && (
+                        <div className="rounded-md border border-border bg-white p-2">
+                            <p className="text-[11px] font-semibold text-foreground px-1 pb-1">Grafik Perkembangan Rerata Nilai Rapor</p>
+                            <div className="h-[180px] w-full">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <LineChart data={rerataTrend} margin={{ top: 10, right: 16, bottom: 0, left: -10 }}>
+                                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                                        <XAxis dataKey="name" tick={{ fontSize: 10, fontWeight: 600 }} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                                        <YAxis domain={[0, 100]} ticks={[0, 20, 40, 60, 80, 100]} tick={{ fontSize: 10 }} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                                        <Tooltip
+                                            formatter={(value: any) => [Number(value).toFixed(2), 'Rerata']}
+                                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', fontSize: '12px' }}
+                                        />
+                                        <Line
+                                            type="monotone"
+                                            dataKey="rerata"
+                                            name="Rerata"
+                                            stroke="hsl(var(--primary))"
+                                            strokeWidth={3}
+                                            dot={{ fill: 'hsl(var(--primary))', r: 4 }}
+                                            activeDot={{ r: 6 }}
+                                        />
+                                    </LineChart>
+                                </ResponsiveContainer>
+                            </div>
+                        </div>
+                    )}
 
                     <div className="max-h-[60vh] overflow-auto">
                         <Table className="border rounded-md">
