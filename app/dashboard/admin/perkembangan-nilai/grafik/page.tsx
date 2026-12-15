@@ -40,6 +40,7 @@ interface ClassInfo {
 interface MapelStat {
     mata_pelajaran_id: string;
     nm_mapel: string;
+    nm_mapel_full: string;
     nm_kelas: string;
     nama_guru: string;
     jumlah: number;
@@ -265,7 +266,12 @@ export default function AdminGrafikPerkembanganPage() {
                                     mapel.map((item, index) => (
                                         <TableRow key={item.mata_pelajaran_id} className={index % 2 === 0 ? 'bg-white' : 'bg-background/50'}>
                                             <TableCell className="text-center font-medium text-foreground border-r border-border py-1.5 text-xs">{index + 1}</TableCell>
-                                            <TableCell className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight">{item.nm_mapel}</TableCell>
+                                            <TableCell
+                                                className="font-medium text-foreground border-r border-border py-1.5 text-xs leading-tight"
+                                                title={item.nm_mapel_full}
+                                            >
+                                                {item.nm_mapel}
+                                            </TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nm_kelas}</TableCell>
                                             <TableCell className="text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.nama_guru}</TableCell>
                                             <TableCell className="text-center text-foreground border-r border-border py-1.5 text-[11px] font-medium">{item.jumlah}</TableCell>

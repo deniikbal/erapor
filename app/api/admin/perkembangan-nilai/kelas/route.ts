@@ -74,10 +74,12 @@ export async function GET(request: NextRequest) {
 
     const allSubjects = await retryQuery(async () => {
       return await sql`
-        SELECT mata_pelajaran_id, nm_lokal, klp_mpl
-        FROM tabel_map_mapelk2013
-        WHERE tingkat_pendidikan_id = ${tingkat}
-        ORDER BY urut_rapor
+        SELECT m.mata_pelajaran_id, m.nm_lokal, m.klp_mpl,
+               COALESCE(NULLIF(tm.nm_ringkas, ''), m.nm_lokal) as nm_ringkas
+        FROM tabel_map_mapelk2013 m
+        LEFT JOIN tabel_mapel tm ON tm.mata_pelajaran_id = m.mata_pelajaran_id
+        WHERE m.tingkat_pendidikan_id = ${tingkat}
+        ORDER BY m.urut_rapor
       `;
     });
 
@@ -128,7 +130,8 @@ export async function GET(request: NextRequest) {
       const row = stats[0] || {};
       return {
         mata_pelajaran_id: s.mata_pelajaran_id,
-        nm_mapel: s.nm_lokal,
+        nm_mapel: s.nm_ringkas,
+        nm_mapel_full: s.nm_lokal,
         nm_kelas: kelas.nm_kelas,
         nama_guru: teacher[0]?.nama || '-',
         jumlah: Number(row.jumlah) || 0,
@@ -138,7 +141,13 @@ export async function GET(request: NextRequest) {
       };
     }));
 
-    return NextResponse.json({ success: true, mapel });
+    // Singkatan kembar (mis. BI untuk Indonesia & Inggris, S untuk Sejarah & Sosiologi)
+    // tidak bisa dibedakan -> pakai nama lengkap untuk yang bentrok.
+    const counts: Record<string, number> = {};
+    mapel.forEach(m => { counts[m.nm_mapel] = (counts[m.nm_mapel] || 0) + 1; });
+    const result = mapel.map(m => (counts[m.nm_mapel] > 1 ? { ...m, nm_mapel: m.nm_mapel_full } : m));
+
+    return NextResponse.json({ success: true, mapel: result });
   } catch (error) {
     console.error('Perkembangan nilai per kelas error:', error);
     return NextResponse.json({ error: 'Gagal memuat statistik nilai kelas' }, { status: 500 });
