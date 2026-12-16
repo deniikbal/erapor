@@ -351,14 +351,14 @@ export default function PeringkatKelasPage() {
                 </div>
 
                 <div className="p-3">
-                    <div className="max-h-[70vh] overflow-auto rounded-md border border-foreground/25">
+                    <div className="overflow-x-auto rounded-md border border-foreground/25">
                         <Table className="border-collapse [&_tr]:border-foreground/25">
-                            <TableHeader className="sticky top-0 z-10 bg-table-header [&_th]:text-table-header-foreground">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
                                 <TableRow className="hover:bg-transparent">
-                                    <TableHead className="sticky left-0 z-20 w-[62px] border-r border-foreground/25 bg-table-header text-center">
+                                    <TableHead className="sticky left-0 z-10 w-[62px] border-r border-foreground/25 bg-table-header text-center">
                                         Rank
                                     </TableHead>
-                                    <TableHead className="sticky left-[62px] z-20 min-w-[200px] border-r border-foreground/25 bg-table-header">
+                                    <TableHead className="sticky left-[62px] z-10 min-w-[200px] border-r border-foreground/25 bg-table-header">
                                         Nama Siswa
                                     </TableHead>
                                     <TableHead className="w-[112px] min-w-[112px] whitespace-nowrap border-r border-foreground/25 px-2 text-center">NISN</TableHead>
