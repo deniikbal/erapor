@@ -5,9 +5,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
-import { Info, Medal } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth-client';
 
 interface ClassInfo {
@@ -41,7 +40,7 @@ export default function PeringkatLaluPage() {
             try {
                 const currentUser = await getCurrentUser();
                 if (!currentUser?.ptk_id) {
-                    throw new Error('Akun guru tidak terhubung ke data PTK');
+                    throw new Error('Akun guru tidak terhubung ke data PTK. Hubungi administrator sekolah.');
                 }
                 setPtkId(currentUser.ptk_id);
                 const res = await fetch(`/api/guru/peringkat-lalu?ptk_id=${currentUser.ptk_id}`);
@@ -50,137 +49,149 @@ export default function PeringkatLaluPage() {
                 setClasses(data.classes || []);
                 setPrevSemester(data.prevSemester?.nama || '');
             } catch (err: any) {
-                setError(err.message || 'Gagal memuat data');
+                setError(err.message || 'Data kelas gagal dimuat. Periksa koneksi lalu muat ulang halaman.');
             } finally {
                 setLoading(false);
             }
         })();
     }, []);
 
+    const fetchRekap = async (classId: string) => {
+        setLoadingData(true);
+        setError('');
+        try {
+            const res = await fetch(`/api/guru/peringkat-lalu?ptk_id=${ptkId}&rombongan_belajar_id=${classId}`);
+            const data = await res.json();
+            if (data.error) throw new Error(data.error);
+            setRekap(data.rekap || []);
+        } catch (err: any) {
+            setError(err.message || 'Peringkat gagal dimuat. Pilih kelas lain atau muat ulang halaman.');
+        } finally {
+            setLoadingData(false);
+        }
+    };
+
     useEffect(() => {
         if (!selectedClassId) {
             setRekap([]);
             return;
         }
-        (async () => {
-            setLoadingData(true);
-            setError('');
-            try {
-                const res = await fetch(`/api/guru/peringkat-lalu?ptk_id=${ptkId}&rombongan_belajar_id=${selectedClassId}`);
-                const data = await res.json();
-                if (data.error) throw new Error(data.error);
-                setRekap(data.rekap || []);
-            } catch (err: any) {
-                setError(err.message || 'Gagal memuat peringkat');
-            } finally {
-                setLoadingData(false);
-            }
-        })();
+        fetchRekap(selectedClassId);
     }, [selectedClassId]);
 
     if (loading) {
         return (
             <div className="space-y-3 pb-4">
                 <Skeleton className="h-6 w-64" />
-                <Skeleton className="h-8 w-72" />
-                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-16 w-full rounded-md" />
+                <Skeleton className="h-48 w-full rounded-md" />
             </div>
         );
     }
 
     return (
         <div className="space-y-3 pb-4">
-            <div>
-                <p className="text-[11px] tracking-wide text-muted-foreground">Perkembangan Nilai</p>
-                <h1 className="text-base font-semibold">Peringkat Semester Lalu</h1>
+            <div className="flex flex-col gap-1">
+                <h1 className="text-xl font-semibold">Peringkat Semester Lalu</h1>
+                <p className="max-w-2xl text-xs text-foreground/80">
+                    Peringkat siswa di kelas lamanya pada {prevSemester || 'semester sebelumnya'}, dihitung dari rerata nilai pengetahuan semua mata pelajaran. Siswa baru tanpa data semester lalu ditandai -.
+                </p>
             </div>
 
-            <Alert className="border-border bg-muted/50 px-3 py-2">
-                <Info className="h-4 w-4 text-muted-foreground" />
-                <AlertDescription className="text-[11px] text-muted-foreground">
-                    Menampilkan peringkat siswa di <span className="font-medium text-foreground">kelas lamanya</span> pada{' '}
-                    <span className="font-medium text-foreground">{prevSemester || 'semester sebelumnya'}</span>, dihitung
-                    dari rerata nilai pengetahuan semua mata pelajaran. Siswa baru tanpa data semester lalu ditandai —.
-                </AlertDescription>
-            </Alert>
-
             {error && (
-                <Alert variant="destructive" className="rounded-md px-3 py-2">
-                    <AlertDescription className="text-[11px]">{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                    <button
+                        type="button"
+                        onClick={() => { setError(''); if (selectedClassId && ptkId) fetchRekap(selectedClassId); else window.location.reload(); }}
+                        className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+                    >
+                        Coba lagi
+                    </button>
+                </div>
             )}
 
-            <div className="rounded-md border bg-card overflow-hidden">
-                <div className="flex flex-col gap-2 border-b bg-muted/50 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
-                    <h2 className="flex items-center gap-1.5 text-xs font-medium">
-                        <Medal className="h-3.5 w-3.5 text-muted-foreground" />
-                        Peringkat Kelas Lama
-                    </h2>
-                    <div className="flex items-center gap-2">
-                        <Label className="text-[11px] text-muted-foreground">Kelas Wali</Label>
-                        <Select value={selectedClassId} onValueChange={setSelectedClassId}>
-                            <SelectTrigger className="w-40 text-xs">
-                                <SelectValue placeholder="Pilih kelas" />
+            <div className="overflow-hidden rounded-md border border-foreground/30 bg-card">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <h2 className="text-sm font-semibold">Peringkat Kelas Lama</h2>
+                    <p className="text-[11px] font-medium tabular-nums">{rekap.length} siswa</p>
+                </div>
+
+                <div className="p-3">
+                    <div className="mb-3 flex max-w-xs flex-col gap-1">
+                        <Label htmlFor="kelas-wali" className="text-xs font-medium text-foreground/80">
+                            Pilih Kelas Wali
+                        </Label>
+                        <Select value={selectedClassId} onValueChange={setSelectedClassId} disabled={loadingData}>
+                            <SelectTrigger id="kelas-wali" aria-label="Pilih kelas wali">
+                                <SelectValue placeholder="Pilih kelas..." />
                             </SelectTrigger>
                             <SelectContent>
                                 {classes.map((c) => (
-                                    <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id}>
+                                    <SelectItem key={c.rombongan_belajar_id} value={c.rombongan_belajar_id} className="text-xs">
                                         {c.nm_kelas}
                                     </SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
                     </div>
-                </div>
 
-                {loadingData ? (
-                    <div className="p-3 space-y-2">
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-full" />
-                        <Skeleton className="h-6 w-full" />
-                    </div>
-                ) : rekap.length > 0 ? (
-                    <Table>
-                        <TableHeader className="bg-muted/50">
-                            <TableRow className="hover:bg-transparent">
-                                <TableHead className="w-[44px] text-center">No</TableHead>
-                                <TableHead>Nama Siswa</TableHead>
-                                <TableHead>NIS</TableHead>
-                                <TableHead>Kelas Lama</TableHead>
-                                <TableHead className="text-center">Rerata</TableHead>
-                                <TableHead className="text-center">Peringkat</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {rekap.map((s, i) => (
-                                <TableRow key={s.peserta_didik_id} className="hover:bg-muted/50">
-                                    <TableCell className="text-center tabular-nums text-muted-foreground">{i + 1}</TableCell>
-                                    <TableCell className="text-xs font-medium">{s.nm_siswa}</TableCell>
-                                    <TableCell className="text-[11px] tabular-nums text-muted-foreground">{s.nis || '—'}</TableCell>
-                                    <TableCell className="text-[11px] text-muted-foreground">{s.kelas_lama || '—'}</TableCell>
-                                    <TableCell className="text-center text-[11px] tabular-nums">
-                                        {s.rerata_peng ?? '—'}
-                                    </TableCell>
-                                    <TableCell className="text-center">
-                                        {s.peringkat ? (
-                                            <Badge className="bg-primary text-primary-foreground px-1.5 py-0 text-[11px] tabular-nums">
-                                                {s.peringkat} / {s.jumlah_siswa}
-                                            </Badge>
-                                        ) : (
-                                            <span className="text-[11px] text-muted-foreground">—</span>
-                                        )}
-                                    </TableCell>
+                    <div className="overflow-x-auto rounded-md border border-foreground/25">
+                        <Table className="[&_tr]:border-foreground/25">
+                            <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="w-[44px] text-center">No</TableHead>
+                                    <TableHead>Nama Siswa</TableHead>
+                                    <TableHead>NIS</TableHead>
+                                    <TableHead>Kelas Lama</TableHead>
+                                    <TableHead className="text-center">Rerata</TableHead>
+                                    <TableHead className="text-center">Peringkat</TableHead>
                                 </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                ) : (
-                    <div className="py-8 text-center text-xs text-muted-foreground">
-                        {selectedClassId
-                            ? 'Tidak ada data siswa pada kelas ini.'
-                            : 'Pilih kelas wali untuk melihat peringkat semester lalu.'}
+                            </TableHeader>
+                            <TableBody>
+                                {loadingData ? (
+                                    Array.from({ length: 5 }).map((_, i) => (
+                                        <TableRow key={i}>
+                                            <TableCell colSpan={6} className="py-1.5">
+                                                <Skeleton className="h-4 w-full" />
+                                            </TableCell>
+                                        </TableRow>
+                                    ))
+                                ) : rekap.length === 0 ? (
+                                    <TableRow>
+                                        <TableCell colSpan={6} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            {selectedClassId
+                                                ? 'Belum ada data peringkat untuk kelas ini. Pastikan nilai semester lalu sudah masuk di e-Rapor.'
+                                                : 'Pilih kelas wali terlebih dahulu untuk melihat peringkat semester lalu.'}
+                                        </TableCell>
+                                    </TableRow>
+                                ) : (
+                                    rekap.map((s, i) => (
+                                        <TableRow key={s.peserta_didik_id} className="hover:bg-muted/50">
+                                            <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{i + 1}</TableCell>
+                                            <TableCell className="py-1.5 text-xs font-medium">{s.nm_siswa}</TableCell>
+                                            <TableCell className="py-1.5 text-[11px] font-mono tabular-nums text-foreground/80">{s.nis || '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-[11px] text-foreground/80">{s.kelas_lama || '-'}</TableCell>
+                                            <TableCell className="py-1.5 text-center text-xs font-semibold tabular-nums">
+                                                {s.rerata_peng ?? '-'}
+                                            </TableCell>
+                                            <TableCell className="py-1.5 text-center">
+                                                {s.peringkat ? (
+                                                    <Badge className="h-5 border-transparent bg-primary/10 px-2 py-0 text-[11px] font-medium tabular-nums text-primary hover:bg-primary/10">
+                                                        {s.peringkat} / {s.jumlah_siswa}
+                                                    </Badge>
+                                                ) : (
+                                                    <span className="text-[11px] text-foreground/80">-</span>
+                                                )}
+                                            </TableCell>
+                                        </TableRow>
+                                    ))
+                                )}
+                            </TableBody>
+                        </Table>
                     </div>
-                )}
+                </div>
             </div>
         </div>
     );

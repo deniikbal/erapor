@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,10 +12,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Siswa, User, MarginSettings } from '@/lib/db';
-import { FileText, Settings as SettingsIcon, Loader2, Download, DownloadCloud } from 'lucide-react';
+import type { Siswa, User } from '@/lib/db';
+import { Loader2, Download, DownloadCloud, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { getCurrentUser } from '@/lib/auth-client';
 import { jsPDF } from 'jspdf';
@@ -25,7 +23,9 @@ import { generateSchoolInfoPage } from '@/lib/pdf/schoolInfoPage';
 import { generateIdentityPage } from '@/lib/pdf/identityPage';
 import { generateKeteranganPindahPage } from '@/lib/pdf/keteranganPindahPage';
 import { generateKeteranganMasukPage } from '@/lib/pdf/keteranganMasukPage';
-import { downloadBulkPDFs, generateSinglePDFWithAllStudents } from '@/lib/pdf/bulkPDFGenerator';
+import { generateSinglePDFWithAllStudents } from '@/lib/pdf/bulkPDFGenerator';
+
+const ITEMS_PER_PAGE = 10;
 
 export default function PelengkapRaportPage() {
   const [siswaList, setSiswaList] = useState<Siswa[]>([]);
@@ -38,7 +38,6 @@ export default function PelengkapRaportPage() {
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage] = useState(10);
 
   // Margin settings state
   const [marginSettings, setMarginSettings] = useState({
@@ -50,10 +49,10 @@ export default function PelengkapRaportPage() {
   const [savingMargin, setSavingMargin] = useState(false);
 
   // Pagination calculations
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const indexOfLastItem = currentPage * ITEMS_PER_PAGE;
+  const indexOfFirstItem = indexOfLastItem - ITEMS_PER_PAGE;
   const currentItems = siswaList.slice(indexOfFirstItem, indexOfLastItem);
-  const totalPages = Math.ceil(siswaList.length / itemsPerPage);
+  const totalPages = Math.ceil(siswaList.length / ITEMS_PER_PAGE);
 
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
   const nextPage = () => setCurrentPage(prev => Math.min(prev + 1, totalPages));
@@ -63,19 +62,19 @@ export default function PelengkapRaportPage() {
     const initUser = async () => {
       const user = await getCurrentUser();
       if (!user) {
-        setError('User tidak ditemukan. Silakan login kembali.');
+        setError('Sesi login tidak ditemukan. Masuk kembali untuk melanjutkan.');
         setLoading(false);
         return;
       }
 
       if (user.level !== 'Guru') {
-        setError('Hanya guru yang dapat mengakses halaman ini');
+        setError('Halaman ini hanya untuk guru. Masuk dengan akun guru.');
         setLoading(false);
         return;
       }
 
       if (!user.ptk_id) {
-        setError('PTK ID tidak ditemukan. Silakan hubungi administrator.');
+        setError('Data guru Anda belum lengkap. Hubungi administrator sekolah.');
         setLoading(false);
         return;
       }
@@ -94,13 +93,13 @@ export default function PelengkapRaportPage() {
       const data = await response.json();
 
       if (!response.ok || data.error) {
-        setError(data.error || 'Gagal mengambil data siswa');
+        setError(data.error || 'Data siswa gagal dimuat. Periksa koneksi lalu coba lagi.');
         return;
       }
 
       setSiswaList(data.siswa || []);
     } catch (err) {
-      setError('Terjadi kesalahan saat mengambil data');
+      setError('Data siswa gagal dimuat. Periksa koneksi lalu coba lagi.');
     } finally {
       setLoading(false);
     }
@@ -165,8 +164,6 @@ export default function PelengkapRaportPage() {
       const logoResponse = await fetch('/api/logo');
       const logoData = await logoResponse.json();
 
-      console.log('Logo data received:', logoData);
-
       // Logo paths are stored as file paths (e.g., "logos/filename.png")
       // Need to prepend with base URL
       const logos = {
@@ -177,8 +174,6 @@ export default function PelengkapRaportPage() {
           ? `/${logoData.logo.logo_sek}`
           : null
       };
-
-      console.log('Logo URLs:', logos);
 
       // Fetch school data
       const sekolahResponse = await fetch('/api/sekolah');
@@ -240,7 +235,7 @@ export default function PelengkapRaportPage() {
 
   const handleGenerateBulkPDFs = async () => {
     if (siswaList.length === 0) {
-      toast.error('Tidak ada siswa untuk di-generate');
+      toast.error('Belum ada siswa yang bisa dicetak');
       return;
     }
 
@@ -254,8 +249,6 @@ export default function PelengkapRaportPage() {
       const logoResponse = await fetch('/api/logo');
       const logoData = await logoResponse.json();
 
-      console.log('Logo data received:', logoData);
-
       // Logo paths are stored as file paths (e.g., "logos/filename.png")
       // Need to prepend with base URL
       const logos = {
@@ -266,8 +259,6 @@ export default function PelengkapRaportPage() {
           ? `/${logoData.logo.logo_sek}`
           : null
       };
-
-      console.log('Logo URLs:', logos);
 
       // Fetch school data
       const sekolahResponse = await fetch('/api/sekolah');
@@ -301,206 +292,183 @@ export default function PelengkapRaportPage() {
 
   if (loading) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-base font-semibold">Pelengkap Raport</h1>
-          <p className="text-muted-foreground">Generate PDF identitas siswa</p>
-        </div>
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-6 w-48" />
-          </CardHeader>
-          <CardContent>
-            <Skeleton className="h-64 w-full" />
-          </CardContent>
-        </Card>
+      <div className="space-y-3 pb-4">
+        <Skeleton className="h-6 w-56" />
+        <Skeleton className="h-40 w-full rounded-md" />
+        <Skeleton className="h-96 w-full rounded-md" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="space-y-3">
-        <div>
-          <h1 className="text-base font-semibold">Pelengkap Raport</h1>
-          <p className="text-muted-foreground">Generate PDF identitas siswa</p>
+      <div className="space-y-3 pb-4">
+        <h1 className="text-xl font-semibold">Pelengkap Raport</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+          <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+          <span className="text-xs text-destructive">{error}</span>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+          >
+            Coba lagi
+          </button>
         </div>
-        <Alert variant="destructive">
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
-      <div className="flex flex-col gap-1.5 pl-1">
-        <h1 className="text-base font-semibold">
-          Pelengkap Raport
-        </h1>
-        <p className="text-[13px] text-muted-foreground font-medium italic">
-          Koleksi dokumen identitas siswa untuk kebutuhan raport ({siswaList.length} siswa terdeteksi).
+    <div className="space-y-3 pb-4">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-semibold">Pelengkap Raport</h1>
+        <p className="text-xs text-foreground/80">
+          Dokumen identitas siswa untuk kebutuhan raport ({siswaList.length} siswa).
         </p>
       </div>
 
-      {/* Margin Settings Card */}
-      <Card className="rounded-md border bg-card">
-        <CardHeader className="py-3 px-4 border-b border-input">
-          <div className="flex items-center gap-2">
-            <SettingsIcon className="h-4 w-4 text-foreground" />
-            <CardTitle className="text-sm font-semibold text-foreground ">Pengaturan Margin PDF</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="py-3 px-4">
-          <div className="grid gap-4 md:grid-cols-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="margin_top" className="text-[11px] font-bold text-muted-foreground ">Margin Atas (mm)</Label>
+      {/* Pengaturan Margin PDF */}
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <h2 className="text-sm font-semibold">Pengaturan Margin PDF</h2>
+          <p className="text-[11px] font-medium">Milimeter</p>
+        </div>
+        <div className="p-3">
+          <div className="grid gap-3 md:grid-cols-4">
+            <div className="space-y-1">
+              <Label htmlFor="margin_top" className="text-xs font-medium text-foreground/80">Margin Atas</Label>
               <Input
                 id="margin_top"
                 type="number"
                 step="0.1"
-                className="text-xs font-bold border-input bg-background focus:ring-ring"
+                className="tabular-nums"
                 value={marginSettings.margin_top}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_top: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="margin_bottom" className="text-[11px] font-bold text-muted-foreground ">Margin Bawah (mm)</Label>
+            <div className="space-y-1">
+              <Label htmlFor="margin_bottom" className="text-xs font-medium text-foreground/80">Margin Bawah</Label>
               <Input
                 id="margin_bottom"
                 type="number"
                 step="0.1"
-                className="text-xs font-bold border-input bg-background focus:ring-ring"
+                className="tabular-nums"
                 value={marginSettings.margin_bottom}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_bottom: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="margin_left" className="text-[11px] font-bold text-muted-foreground ">Margin Kiri (mm)</Label>
+            <div className="space-y-1">
+              <Label htmlFor="margin_left" className="text-xs font-medium text-foreground/80">Margin Kiri</Label>
               <Input
                 id="margin_left"
                 type="number"
                 step="0.1"
-                className="text-xs font-bold border-input bg-background focus:ring-ring"
+                className="tabular-nums"
                 value={marginSettings.margin_left}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_left: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="margin_right" className="text-[11px] font-bold text-muted-foreground ">Margin Kanan (mm)</Label>
+            <div className="space-y-1">
+              <Label htmlFor="margin_right" className="text-xs font-medium text-foreground/80">Margin Kanan</Label>
               <Input
                 id="margin_right"
                 type="number"
                 step="0.1"
-                className="text-xs font-bold border-input bg-background focus:ring-ring"
+                className="tabular-nums"
                 value={marginSettings.margin_right}
                 onChange={(e) => setMarginSettings({ ...marginSettings, margin_right: parseFloat(e.target.value) || 0 })}
                 disabled={savingMargin}
               />
             </div>
           </div>
-          <div className="mt-3 flex justify-end px-1">
-            <Button onClick={handleSaveMargin} disabled={savingMargin} size="sm" className="bg-primary hover:bg-primary/90 px-4 text-[11px] font-bold tracking-normal">
+          <div className="mt-3 flex justify-end">
+            <Button onClick={handleSaveMargin} disabled={savingMargin}>
               {savingMargin ? (
                 <>
-                  <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   Menyimpan...
                 </>
               ) : (
-                'Simpan Konfigurasi Margin'
+                'Simpan margin'
               )}
             </Button>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      {/* Student List Card */}
-      <Card className="rounded-md border bg-card overflow-hidden">
-        <CardHeader className="py-3 px-4 border-b border-input">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-foreground" />
-                <CardTitle className="text-sm font-semibold text-foreground ">Daftar Siswa</CardTitle>
-              </div>
-              <p className="text-[11px] text-muted-foreground font-medium">Klik tombol cetak untuk mengunduh identitas siswa.</p>
-            </div>
-
-            {/* Bulk Generate Button */}
-            <div className="flex flex-col items-start sm:items-end gap-1.5 w-full sm:w-auto">
-              <Button
-                onClick={handleGenerateBulkPDFs}
-                size="sm"
-                className="bg-primary hover:bg-primary/90 w-full sm:w-auto h-8 text-[11px] font-bold tracking-normal"
-                disabled={generatingBulk || siswaList.length === 0}
-              >
-                {generatingBulk ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
-                    Membuat ({bulkProgress.current}/{bulkProgress.total})
-                  </>
-                ) : (
-                  <>
-                    <DownloadCloud className="h-3.5 w-3.5 mr-2" />
-                    Cetak Massal
-                  </>
-                )}
-              </Button>
-              {generatingBulk && bulkProgress.total > 0 && (
-                <div className="text-[11px] text-foreground font-bold bg-card px-2 py-0.5 rounded truncate max-w-[200px]">
-                  {bulkProgress.currentStudent}
-                </div>
-              )}
-            </div>
+      {/* Daftar Siswa */}
+      <div className="rounded-md border border-foreground/30 bg-card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold">Daftar Siswa</h2>
+            {generatingBulk && bulkProgress.total > 0 && (
+              <span className="text-[11px] font-medium tabular-nums">
+                {bulkProgress.current}/{bulkProgress.total} {bulkProgress.currentStudent}
+              </span>
+            )}
           </div>
-        </CardHeader>
-        <CardContent className="p-0 px-4 pb-4">
-          {/* Desktop Table - Hidden on mobile */}
-          <div className="hidden md:block">
-            <Table>
-              <TableHeader className="bg-muted/50">
-                <TableRow className="hover:bg-transparent border-none">
-                   <TableHead className="w-[50px] text-muted-foreground font-semibold text-[11px] text-center h-10 ">No</TableHead>
-                   <TableHead className="text-muted-foreground font-semibold text-[11px] h-10 ">Nama Lengkap Siswa</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10 ">NIS</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10 ">Kelas</TableHead>
-                   <TableHead className="text-center text-muted-foreground font-semibold text-[11px] h-10">Unduh PDF</TableHead>
+          <div className="flex items-center gap-2">
+            <p className="text-[11px] font-medium tabular-nums">{siswaList.length} siswa</p>
+            <Button
+              onClick={handleGenerateBulkPDFs}
+              disabled={generatingBulk || siswaList.length === 0}
+              aria-label="Cetak massal PDF pelengkap semua siswa"
+              title="Cetak massal"
+              className="h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+            >
+              {generatingBulk ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <DownloadCloud className="h-4 w-4" aria-hidden="true" />
+              )}
+            </Button>
+          </div>
+        </div>
+
+        <div className="p-3">
+          <div className="overflow-x-auto rounded-md border border-foreground/25">
+            <Table className="[&_tr]:border-foreground/25">
+              <TableHeader className="bg-table-header [&_th]:text-table-header-foreground">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="w-[44px] text-center">No</TableHead>
+                  <TableHead>Nama Lengkap Siswa</TableHead>
+                  <TableHead className="w-[110px] text-center">NIS</TableHead>
+                  <TableHead className="w-[110px] text-center">Kelas</TableHead>
+                  <TableHead className="w-[120px] whitespace-nowrap text-right pr-3">Unduh PDF</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {currentItems.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="h-24 text-center text-muted-foreground font-medium italic">
-                      Data siswa tidak ditemukan dalam rombel ini.
+                    <TableCell colSpan={5} className="h-32 text-center text-xs font-medium text-foreground/80">
+                      Belum ada siswa pada rombel ini. Hubungi administrator bila daftar seharusnya sudah terisi.
                     </TableCell>
                   </TableRow>
                 ) : (
                   currentItems.map((siswa, index) => (
-                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-background transition-colors border-b border-border">
-                      <TableCell className="text-center font-bold text-muted-foreground text-[11px] py-1.5">{indexOfFirstItem + index + 1}</TableCell>
-                      <TableCell className="font-bold text-foreground text-[11px] py-1.5 tracking-wide">{siswa.nm_siswa}</TableCell>
-                      <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nis}</TableCell>
-                      <TableCell className="text-center text-muted-foreground font-medium text-[11px] py-1.5">{siswa.nm_kelas || '-'}</TableCell>
-                      <TableCell className="text-center py-1.5">
+                    <TableRow key={siswa.peserta_didik_id} className="hover:bg-muted/50">
+                      <TableCell className="py-1.5 text-center text-[11px] tabular-nums text-foreground/80">{indexOfFirstItem + index + 1}</TableCell>
+                      <TableCell className="py-1.5 text-xs font-medium">{siswa.nm_siswa}</TableCell>
+                      <TableCell className="py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">{siswa.nis}</TableCell>
+                      <TableCell className="py-1.5 text-center text-[11px] text-foreground/80">{siswa.nm_kelas || '-'}</TableCell>
+                      <TableCell className="py-1.5 text-right pr-3">
                         <Button
                           onClick={() => handleGeneratePDF(siswa)}
                           size="sm"
-                          className="bg-destructive hover:bg-destructive/90 px-3 text-[11px] font-bold "
+                          variant="destructive"
                           disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
+                          aria-label={`Unduh PDF pelengkap ${siswa.nm_siswa}`}
+                          title="Unduh PDF pelengkap"
+                          className="h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                         >
                           {generatingPdf === siswa.peserta_didik_id ? (
-                            <>
-                              <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                              ...
-                            </>
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                           ) : (
-                            <>
-                              <Download className="h-3 w-3 mr-1" />
-                              Pelengkap
-                            </>
+                            <Download className="h-4 w-4" aria-hidden="true" />
                           )}
                         </Button>
                       </TableCell>
@@ -511,58 +479,11 @@ export default function PelengkapRaportPage() {
             </Table>
           </div>
 
-          {/* Mobile Card View - Hidden on desktop */}
-          <div className="md:hidden space-y-4">
-            {currentItems.length === 0 ? (
-              <Card>
-                <CardContent className="flex items-center justify-center py-8">
-                  <p className="text-sm text-muted-foreground">Tidak ada data siswa</p>
-                </CardContent>
-              </Card>
-            ) : (
-              currentItems.map((siswa, index) => (
-                <Card key={siswa.peserta_didik_id} className="overflow-hidden">
-                  <CardContent className="p-4">
-                    <div className="flex items-start gap-3 mb-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-foreground font-semibold flex-shrink-0">
-                        {indexOfFirstItem + index + 1}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-semibold text-base truncate">{siswa.nm_siswa}</h3>
-                        <p className="text-sm text-muted-foreground">NIS: {siswa.nis}</p>
-                        <p className="text-sm text-muted-foreground">Kelas: {siswa.nm_kelas || '-'}</p>
-                      </div>
-                    </div>
-                    <Button
-                      onClick={() => handleGeneratePDF(siswa)}
-                      size="sm"
-                      variant="default"
-                      className="w-full bg-destructive hover:bg-destructive"
-                      disabled={generatingPdf === siswa.peserta_didik_id || generatingBulk}
-                    >
-                      {generatingPdf === siswa.peserta_didik_id ? (
-                        <>
-                          <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                          Membuat PDF...
-                        </>
-                      ) : (
-                        <>
-                          <Download className="h-3 w-3 mr-1" />
-                          Cetak PDF
-                        </>
-                      )}
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))
-            )}
-          </div>
-
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mt-3 border-t pt-3">
-              <div className="text-[11px] text-muted-foreground text-center sm:text-left">
-                {indexOfFirstItem + 1}–{Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} siswa
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+              <div className="text-xs font-medium text-foreground/80">
+                Menampilkan {indexOfFirstItem + 1} - {Math.min(indexOfLastItem, siswaList.length)} dari {siswaList.length} data
               </div>
               <div className="flex items-center gap-1">
                 <Button
@@ -570,37 +491,38 @@ export default function PelengkapRaportPage() {
                   size="sm"
                   onClick={prevPage}
                   disabled={currentPage === 1}
-                  className="text-[11px]"
+                  aria-label="Halaman sebelumnya"
+                  title="Halaman sebelumnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                 >
-                  Sebelumnya
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </Button>
 
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                    let pageNum: number;
-                    if (totalPages <= 5) {
-                      pageNum = i + 1;
-                    } else if (currentPage <= 3) {
-                      pageNum = i + 1;
-                    } else if (currentPage >= totalPages - 2) {
-                      pageNum = totalPages - 4 + i;
-                    } else {
-                      pageNum = currentPage - 2 + i;
+                <div className="flex gap-1">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+                    if (
+                      pageNum === 1 ||
+                      pageNum === totalPages ||
+                      (pageNum >= currentPage - 1 && pageNum <= currentPage + 1)
+                    ) {
+                      const isCurrent = currentPage === pageNum;
+                      return (
+                        <Button
+                          key={pageNum}
+                          variant={isCurrent ? 'default' : 'outline'}
+                          size="sm"
+                          onClick={() => paginate(pageNum)}
+                          aria-current={isCurrent ? 'page' : undefined}
+                          aria-label={`Halaman ${pageNum}`}
+                          className="h-8 w-8 p-0 text-[11px] tabular-nums [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
+                        >
+                          {pageNum}
+                        </Button>
+                      );
+                    } else if (pageNum === currentPage - 2 || pageNum === currentPage + 2) {
+                      return <span key={pageNum} className="px-1 text-xs text-foreground/80">...</span>;
                     }
-
-                    const isMobileHidden = i > 0 && i < 4 && totalPages > 3;
-
-                    return (
-                      <Button
-                        key={pageNum}
-                        variant={currentPage === pageNum ? 'default' : 'outline'}
-                        size="sm"
-                        onClick={() => paginate(pageNum)}
-                        className={`h-11 w-7 p-0 text-[11px] ${isMobileHidden ? 'hidden sm:inline-flex' : ''}`}
-                      >
-                        {pageNum}
-                      </Button>
-                    );
+                    return null;
                   })}
                 </div>
 
@@ -609,16 +531,17 @@ export default function PelengkapRaportPage() {
                   size="sm"
                   onClick={nextPage}
                   disabled={currentPage === totalPages}
-                  className="text-[11px]"
+                  aria-label="Halaman berikutnya"
+                  title="Halaman berikutnya"
+                  className="h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11"
                 >
-                  Berikutnya
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
               </div>
             </div>
           )}
-        </CardContent>
-      </Card>
-
+        </div>
+      </div>
     </div>
   );
 }

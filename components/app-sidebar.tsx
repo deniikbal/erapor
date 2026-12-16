@@ -205,6 +205,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     const router = useRouter();
     const [user, setUser] = React.useState<User | null>(null);
     const [filteredMenuItems, setFilteredMenuItems] = React.useState<MenuItem[]>([]);
+    const [openMenuTitle, setOpenMenuTitle] = React.useState<string | null>(null);
 
     React.useEffect(() => {
         const loadUser = async () => {
@@ -224,6 +225,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         };
         loadUser();
     }, []);
+
+    React.useEffect(() => {
+        const activeParent = filteredMenuItems.find((item) =>
+            item.submenu?.some((sub) => pathname === sub.href)
+        );
+        setOpenMenuTitle(activeParent ? activeParent.title : null);
+    }, [pathname, filteredMenuItems]);
 
     const handleLogout = () => {
         removeCurrentUser();
@@ -252,7 +260,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                                     <Collapsible
                                         key={item.title}
                                         asChild
-                                        defaultOpen={item.submenu.some((sub) => pathname === sub.href)}
+                                        open={openMenuTitle === item.title}
+                                        onOpenChange={(open) => setOpenMenuTitle(open ? item.title : null)}
                                         className="group/collapsible"
                                     >
                                         <SidebarMenuItem>

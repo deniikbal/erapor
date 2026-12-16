@@ -22,7 +22,7 @@ Sumber tunggal: `app/globals.css` (token shadcn dalam HSL).
 | `--muted` | `40 24% 95%` | Latar label kolom, baris selang-seling |
 | `--muted-foreground` | `33 10% 36%` (`#655D53`) | Teks sekunder. Rasio 6,47:1 di atas putih dan 5,84:1 di atas muted (diukur 2026, checker WCAG) |
 | `--accent` | `36 85% 92%` (kunyit pucat) | Latar hover. Teks petrol di atasnya 8,01:1. Kunyit kuat `32 95% 32%` hanya untuk penanda aktif non-teks dan chart-2, 5,47:1 di atas putih |
-| `--destructive` | `0 72% 45%` | Hanya pesan gagal, tidak untuk dekorasi |
+| `--destructive` | `0 72% 45%` | Pesan gagal, status kurang/belum lengkap berlabel teks, dan tombol unduh PDF baris di `cetak-nilai/*` |
 | `--table-header` / `--table-header-foreground` | `192 45% 85%` / `190 72% 21%` | Fill baris header tabel dengan teksnya. Rasio 6,82:1. Mode gelap: `192 40% 24%` dengan teks putih, 9,35:1 |
 | `--accent-bright` | `36 95% 55%` | Titik penanda aktif di atas panel petrol saja. Non-teks 4,45:1 terhadap petrol |
 | `--border` / `--input` | `36 18% 87%` (netral hangat) | Garis pemisah dan tepi field |
@@ -30,7 +30,7 @@ Sumber tunggal: `app/globals.css` (token shadcn dalam HSL).
 Aturan warna:
 
 - Maksimal 2 warna inti (petrol + netral hangat) dan 1 aksen (kunyit, hanya untuk penanda keadaan aktif dan chart-2). Tidak ada warna tambahan per kategori, per mapel, atau per jenis ujian. Pengecualian: batang grafik nilai per mapel boleh memakai palet `COLORS` delapan hue di halaman grafik, karena tiap batang berdiri sendiri dan sumbu X sudah menyebut nama mapelnya.
-- Warna hanya dipakai untuk menandai keadaan yang tidak bisa ditulis label: gagal, terisi, belum terisi. Warna yang hanya mengulang teks di sebelahnya dihapus.
+- Warna hanya dipakai untuk menandai keadaan yang tidak bisa ditulis label: gagal, terisi, belum terisi, kurang. Pengecualian permintaan pemilik produk: tombol unduh PDF per baris di halaman `cetak-nilai/*` memakai `variant="destructive"` agar mudah dibedakan dari kontrol lain. Warna yang hanya mengulang teks di sebelahnya dihapus.
 - Teks sekunder wajib lolos 4,5:1 terukur: token `muted-foreground` penuh, atau `foreground` dengan alpha minimal `/80`. Alpha di bawah `/80` pada teks dilarang.
 
 ## 3. Yang dilarang
@@ -49,7 +49,7 @@ Aturan warna:
 ## 4. Tipografi
 
 - Keluarga: `Google Sans Flex` (sudah dimuat di `app/layout.tsx`). Alasan: satu keluarga untuk semua peran, angka tabel tetap terbaca, tidak menambah permintaan font baru.
-- Skala: judul halaman 24px semibold, judul bagian 16px semibold, isi 14px, label form 12px semibold, teks bantu 12px.
+- Skala: judul halaman 20px (`text-xl`) atau 24px (`text-2xl`) semibold, judul bagian 14-16px semibold, isi 14px, label form 12px semibold, teks bantu 12px.
 - Bobot: 400 isi, 500 angka penting, 600 judul dan label. Hindari 700 pada paragraf panjang.
 - Tanpa font monospace kecuali untuk menampilkan kode atau NISN/NIP yang harus disejajarkan digitnya.
 
@@ -112,7 +112,7 @@ Bagian ini pola dari halaman Semester yang sudah diterapkan. Terapkan urut: toke
 - Pembungkus kartu: `rounded-md border border-foreground/30 bg-card overflow-hidden`.
 - Tabel panjang (data utama halaman atau lebih dari 30 baris): pembungkus menjadi scroll container. Tambah `max-h-[70vh] overflow-y-auto` pada pembungkus dan `sticky top-0 z-10` pada `TableHeader`. Fill token membuat header tetap buram saat sticky.
 - Tabel: className `[&_tr]:border-foreground/25`.
-- Header: `<TableHeader className="bg-table-header [&_th]:text-table-header-foreground">`. Jangan pakai `bg-muted` untuk header tabel data.
+- Header: `<TableHeader className="bg-table-header [&_th]:text-table-header-foreground">`. Jangan pakai `bg-muted` untuk header tabel data. Kolom aksi sempit (`Aksi`, `Unduh PDF`) diberi `whitespace-nowrap` agar judul kolom tetap satu baris.
 - Sel: `py-1.5`. Teks isi `text-xs`. Angka rata kanan dengan `text-right tabular-nums`. Kode dan NISN `font-mono tabular-nums`. Teks sekunder `text-foreground/80`.
 - Baris aktif atau terpilih: `bg-muted shadow-[inset_3px_0_0_hsl(var(--primary))]` ditambah label teks status. Status tidak boleh warna saja.
 - State di dalam tabel: memuat memakai Skeleton satu baris selebar tabel, kosong dan gagal memakai satu baris `colSpan` penuh dengan kalimat sebab dan langkah berikut (bagian 9).
@@ -136,8 +136,7 @@ Pakai hanya untuk item kronologis maksimal 8 dengan penanda aktif yang penting.
 
 ### 11.4 Tombol ikon baris dan toolbar
 
-- Di dalam baris tabel: `h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`. Ikon `h-4 w-4` dengan `aria-hidden="true"`. `aria-label` menyebut tindakan dan objek, `title` menyebut tindakannya saja. Saat loading, ikon diganti `Loader2` dengan `animate-spin`.
-- Di toolbar halaman: `h-11 w-11 p-0`.
+- Di dalam baris tabel dan toolbar header kartu: `h-8 w-8 p-0 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`. Ikon `h-4 w-4` dengan `aria-hidden="true"`. `aria-label` menyebut tindakan dan objek, `title` menyebut tindakannya saja. Saat loading, ikon diganti `Loader2` dengan `animate-spin`.
 - Di dialog: tetap tombol teks (bagian 7). Jangan jadikan ikon saja.
 
 ### 11.5 Dialog
@@ -151,7 +150,16 @@ Pakai hanya untuk item kronologis maksimal 8 dengan penanda aktif yang penting.
 - `AlertDialog` mengikuti gaya dialog yang sama: `AlertDialogContent` tanpa padding dan gap, `AlertDialogHeader` ber-fill `table-header`, `AlertDialogFooter` strip `bg-muted/60`. Isi pesan di luar header wajib diberi `px-4 py-3`.
 - Form panjang (lebih dari 6 field) memakai panel samping `Sheet` dengan `side="right"`, bukan dialog tengah. `SheetContent` bawaannya `flex flex-col p-0 bg-card border-l border-foreground/30` dengan lebar `sm:max-w-[520px]`. Header dan footer memakai gaya yang sama dengan dialog (`bg-table-header` dan strip `bg-muted/60`), dan bagian isi memakai `flex-1 overflow-y-auto px-4 py-3` sehingga hanya isi yang menggulir.
 
-### 11.6 Checklist penerapan satu halaman
+### 11.6 Halaman monitoring dan status
+
+Dipakai pada halaman pantauan guru/admin (`status-penilaian`, `catatan-wali`, `grafik-perkembangan`):
+
+- **Kartu filter status (maksimal 3-4 kartu)**: gunakan `<button type="button" aria-pressed={active}>` datar (`rounded-md border border-foreground/30 px-3 py-2.5 text-left`), bukan `<Card>` berbayangan. Keadaan aktif memakai `bg-muted shadow-[inset_3px_0_0_hsl(var(--primary))]`. Angka memakai `text-lg font-semibold leading-tight tabular-nums` tanpa warna semantik tambahan.
+- **Toolbar kontrol**: bungkus pemilih kelas dan kotak pencarian dalam satu kartu datar `rounded-md border border-foreground/30 bg-card p-3` dengan `<Label>` terlihat di atas tiap field.
+- **Sel progres dan kelengkapan**: tampilkan rasio `count / total` (`tabular-nums`) bersama label teks status (`Lengkap` vs `Kurang N` yang menyebut jumlah kekurangan). Pastikan `total === 0` tidak dihitung lengkap (`Belum ada siswa`). Bila data pengampu kosong (`-`), tampilkan label teks eksplisit (`Belum ditentukan`).
+- **Hapus kolom redundan**: bila kelas sudah dipilih pada filter tunggal di atas tabel, nama kelas ditaruh di judul kartu tabel (`Kelengkapan Nilai {namaKelas}`), bukan diulang di setiap baris.
+
+### 11.7 Checklist penerapan satu halaman
 
 1. Warna literal di halaman diganti token bagian 2. Bukti: 0 hex hsl literal baru di file halaman.
 2. Header tabel mengikuti 11.1 dan tinggi header 32px.

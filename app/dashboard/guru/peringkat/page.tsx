@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
     Table,
     TableBody,
@@ -17,12 +16,11 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getCurrentUser } from '@/lib/auth-client';
-import { Trophy, Medal, Star, Info, ChevronRight, User } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { getCurrentUser } from '@/lib/auth-client';
+import { Trophy, Medal, Star, User, AlertCircle, Search, Copy, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface ClassInfo {
@@ -45,6 +43,7 @@ interface RankingItem {
     total: number;
     average: number;
     rank: number;
+    subjectCount?: number;
 }
 
 export default function PeringkatKelasPage() {
@@ -53,36 +52,68 @@ export default function PeringkatKelasPage() {
     const [selectedClassId, setSelectedClassId] = useState<string>('');
     const [subjects, setSubjects] = useState<Subject[]>([]);
     const [rankingData, setRankingData] = useState<RankingItem[]>([]);
+    const [searchQuery, setSearchQuery] = useState('');
+    const [limitFilter, setLimitFilter] = useState<'all' | '3' | '5' | '10'>('all');
+    const [copiedId, setCopiedId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [loadingData, setLoadingData] = useState(false);
     const [error, setError] = useState('');
 
-    useEffect(() => {
-        const loadUserAndClasses = async () => {
-            try {
-                const currentUser = await getCurrentUser();
-                setUser(currentUser);
-
-                if (currentUser?.ptk_id) {
-                    const response = await fetch(`/api/guru/peringkat?ptk_id=${currentUser.ptk_id}`);
-                    const data = await response.json();
-
-                    if (data.error) throw new Error(data.error);
-
-                    setClasses(data.classes || []);
-                    if (data.classes?.length > 0) {
-                        setSelectedClassId(data.classes[0].rombongan_belajar_id);
-                    }
-                }
-            } catch (err: any) {
-                setError(err.message || 'Gagal memuat data kelas');
-            } finally {
-                setLoading(false);
+    const handleCopyName = useCallback(async (id: string, name: string) => {
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(name);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = name;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
             }
-        };
-
-        loadUserAndClasses();
+            setCopiedId(id);
+            setTimeout(() => setCopiedId((cur) => (cur === id ? null : cur)), 1200);
+        } catch {
+            // abaikan error copy
+        }
     }, []);
+
+    const loadUserAndClasses = useCallback(async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const currentUser = await getCurrentUser();
+            if (!currentUser) {
+                throw new Error('Sesi login tidak ditemukan. Masuk kembali untuk melanjutkan.');
+            }
+            if (!currentUser.ptk_id) {
+                throw new Error('Data guru Anda belum lengkap. Hubungi administrator sekolah.');
+            }
+            setUser(currentUser);
+
+            const response = await fetch(`/api/guru/peringkat?ptk_id=${currentUser.ptk_id}`);
+            const data = await response.json();
+
+            if (!response.ok || data.error) {
+                throw new Error(data.error || 'Data kelas gagal dimuat. Periksa koneksi lalu coba lagi.');
+            }
+
+            setClasses(data.classes || []);
+            if (data.classes?.length > 0) {
+                setSelectedClassId(data.classes[0].rombongan_belajar_id);
+            }
+        } catch (err: any) {
+            setError(err.message || 'Data kelas gagal dimuat. Periksa koneksi lalu coba lagi.');
+        } finally {
+            setLoading(false);
+        }
+    }, []);
+
+    useEffect(() => {
+        loadUserAndClasses();
+    }, [loadUserAndClasses]);
 
     const fetchRankingData = useCallback(async (classId: string) => {
         if (!user?.ptk_id || !classId) return;
@@ -95,12 +126,14 @@ export default function PeringkatKelasPage() {
             );
             const data = await response.json();
 
-            if (data.error) throw new Error(data.error);
+            if (!response.ok || data.error) {
+                throw new Error(data.error || 'Data peringkat gagal dimuat. Pilih kelas lain atau coba lagi.');
+            }
 
             setSubjects(data.subjects || []);
             setRankingData(data.ranking || []);
         } catch (err: any) {
-            setError(err.message || 'Gagal memuat data peringkat');
+            setError(err.message || 'Data peringkat gagal dimuat. Pilih kelas lain atau coba lagi.');
         } finally {
             setLoadingData(false);
         }
@@ -112,258 +145,357 @@ export default function PeringkatKelasPage() {
         }
     }, [selectedClassId, fetchRankingData]);
 
-    const getRankIcon = (rank: number) => {
-        if (rank === 1) return <Trophy className="h-4 w-4 text-foreground" />;
-        if (rank === 2) return <Medal className="h-4 w-4 text-muted-foreground" />;
-        if (rank === 3) return <Medal className="h-4 w-4 text-foreground" />;
-        return null;
-    };
+    const selectedClassName = useMemo(
+        () => classes.find((c) => c.rombongan_belajar_id === selectedClassId)?.nm_kelas || '',
+        [classes, selectedClassId]
+    );
 
-    const getRankBadge = (rank: number) => {
-        if (rank === 1) return "bg-muted text-foreground border-border";
-        if (rank === 2) return "bg-background text-foreground border-border";
-        if (rank === 3) return "bg-muted text-foreground border-border";
-        return "bg-muted text-foreground border-border";
+    const classAverage = useMemo(() => {
+        if (rankingData.length === 0) return '0.0';
+        const sum = rankingData.reduce((acc, curr) => acc + curr.average, 0);
+        return (sum / rankingData.length).toFixed(1);
+    }, [rankingData]);
+
+    // Kelompok peringkat yang memiliki >= 2 siswa dengan rerata dan total sama
+    const tieGroups = useMemo(() => {
+        const byRank = new Map<number, RankingItem[]>();
+        rankingData.forEach((item) => {
+            const list = byRank.get(item.rank) || [];
+            list.push(item);
+            byRank.set(item.rank, list);
+        });
+        const ties = new Map<number, RankingItem[]>();
+        byRank.forEach((list, rank) => {
+            if (list.length >= 2) ties.set(rank, list);
+        });
+        return ties;
+    }, [rankingData]);
+
+    const displayData = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        const capped =
+            limitFilter === 'all'
+                ? rankingData
+                : rankingData.filter((item) => item.rank <= Number(limitFilter));
+
+        if (!q) return capped;
+        return capped.filter(
+            (item) =>
+                item.nm_siswa.toLowerCase().includes(q) ||
+                (item.nisn && item.nisn.includes(q))
+        );
+    }, [rankingData, limitFilter, searchQuery]);
+
+    const getRankIcon = (rank: number) => {
+        if (rank === 1) return <Trophy className="h-3.5 w-3.5 text-primary" aria-hidden="true" />;
+        if (rank === 2) return <Medal className="h-3.5 w-3.5 text-chart-2" aria-hidden="true" />;
+        if (rank === 3) return <Medal className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />;
+        return null;
     };
 
     if (loading) {
         return (
-            <div className="space-y-3">
-                <Skeleton className="h-10 w-64" />
-                <Card className="rounded-md border bg-card">
-                    <CardHeader>
-                        <Skeleton className="h-6 w-48" />
-                    </CardHeader>
-                    <CardContent>
-                        <Skeleton className="h-64 w-full" />
-                    </CardContent>
-                </Card>
+            <div className="space-y-3 pb-4">
+                <Skeleton className="h-6 w-64" />
+                <Skeleton className="h-20 w-full rounded-md" />
+                <div className="grid grid-cols-1 gap-2 md:grid-cols-4">
+                    {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-16 rounded-md" />)}
+                </div>
+                <Skeleton className="h-96 w-full rounded-md" />
             </div>
         );
     }
 
     return (
-        <div className="space-y-3 w-full max-w-full min-w-0 overflow-x-hidden text-foreground">
-            <div className="flex flex-col gap-1.5 pl-1">
-                <h1 className="text-base font-semibold">Peringkat Siswa (Rangking)
-                </h1>
-                <p className="text-[13px] text-muted-foreground font-medium">
-                    Pantau peringkat dan capaian kolektif siswa berdasarkan total nilai per semester.
+        <div className="min-w-0 max-w-full space-y-3 pb-4">
+            <div className="flex flex-col gap-1">
+                <h1 className="text-xl font-semibold">Peringkat Siswa</h1>
+                <p className="text-xs text-foreground/80">
+                    Peringkat dan sebaran nilai pengetahuan siswa per mata pelajaran di kelas perwalian.
                 </p>
-            </div>
-            <Card className="rounded-sm shadow-sm border border-input bg-white">
-                <CardContent className="py-3 px-4">
-                    <div className="flex flex-col md:flex-row md:items-center gap-4">
-                        <div className="flex items-center gap-2">
-                            <Label htmlFor="class-select" className="text-[11px] text-muted-foreground flex items-center gap-1.5 pl-1">
-                                <ChevronRight className="h-3 w-3 text-foreground" /> Pilih Kelas Perwalian
-                            </Label>
-                        </div>
-                        <div className="flex-1 max-w-sm">
-                            <Select
-                                value={selectedClassId}
-                                onValueChange={setSelectedClassId}
-                                disabled={loadingData}
-                            >
-                                <SelectTrigger id="class-select" className="bg-background border-input font-medium text-sm">
-                                    <SelectValue placeholder="Pilih kelas..." />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {classes.map((cls) => (
-                                        <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs font-medium">
-                                            {cls.nm_kelas}
-                                        </SelectItem>
-                                    ))}
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        {selectedClassId && (
-                           <div className="flex items-center gap-2 text-[11px] text-muted-foreground font-medium bg-background px-3 py-1 rounded-sm border border-border">
-                               <Info className="h-3 w-3 text-muted-foreground" />
-                               <span>E-Rapor menghitung total nilai akhir seluruh mata pelajaran yang sudah terisi.</span>
-                           </div>
-                        )}
-                    </div>
-                </CardContent>
-            </Card>
-
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="pt-4 px-4 pb-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-lg">
-                            <User className="h-5 w-5 text-foreground" />
-                        </div>
-                        <div>
-                            <p className="text-[11px] text-muted-foreground font-medium tracking-normal">Total Siswa</p>
-                            <p className="text-lg font-semibold">{rankingData.length}</p>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="pt-4 px-4 pb-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-sm">
-                            <Star className="h-5 w-5 text-foreground" />
-                        </div>
-                        <div>
-                            <p className="text-[11px] text-foreground font-medium tracking-normal">Rerata Tertinggi</p>
-                            <p className="text-lg font-semibold">
-                                {rankingData.length > 0 ? rankingData[0].average : 0}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card className="border bg-card">
-                    <CardContent className="pt-4 px-4 pb-4 flex items-center gap-3">
-                        <div className="p-2 bg-primary/10 rounded-lg">
-                            <Trophy className="h-5 w-5 text-foreground" />
-                        </div>
-                        <div className="min-w-0">
-                            <p className="text-[11px] text-foreground font-medium tracking-normal">Peringkat 1</p>
-                            <p className="text-sm font-semibold text-foreground truncate ">
-                                {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
-                <Card className="rounded-md border bg-card">
-                    <CardContent className="pt-4 px-4 pb-4 flex items-center gap-3">
-                        <div className="p-2 bg-muted rounded-sm">
-                            <Medal className="h-5 w-5 text-foreground" />
-                        </div>
-                        <div>
-                            <p className="text-[11px] text-foreground font-medium tracking-normal">Capaian Kelas</p>
-                            <p className="text-lg font-semibold">
-                                {rankingData.length > 0 ? (rankingData.reduce((acc, curr) => acc + curr.average, 0) / rankingData.length).toFixed(1) : 0}
-                            </p>
-                        </div>
-                    </CardContent>
-                </Card>
             </div>
 
             {error && (
-                <Alert variant="destructive" className="rounded-md">
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-destructive/30 bg-destructive/10 px-3 py-3">
+                    <AlertCircle className="h-4 w-4 shrink-0 text-destructive" aria-hidden="true" />
+                    <span className="text-xs text-destructive">{error}</span>
+                    <button
+                        type="button"
+                        onClick={() => (selectedClassId ? fetchRankingData(selectedClassId) : loadUserAndClasses())}
+                        className="inline-flex min-h-[44px] items-center text-xs font-semibold text-destructive underline underline-offset-2"
+                    >
+                        Coba lagi
+                    </button>
+                </div>
             )}
 
-            <Card className="rounded-md border bg-card overflow-hidden w-full max-w-full min-w-0">
-                <CardContent className="p-0">
-                        <div className="overflow-x-auto p-4">
-                            <Table className="border rounded-md border-collapse">
-                                <TableHeader className="bg-muted/50">
-                                    <TableRow className="hover:bg-transparent border-none">
-                                        <TableHead className="text-muted-foreground font-semibold w-[50px] border-r border-border text-center sticky left-0 z-[10] bg-muted/50 py-1 md:py-2 text-[11px]">
-                                            Rank
+            {/* Filter kontrol */}
+            <div className="rounded-md border border-foreground/30 bg-card p-3">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                    <div className="flex flex-col gap-1">
+                        <Label htmlFor="class-select" className="text-xs font-medium text-foreground/80">
+                            Pilih Kelas Perwalian
+                        </Label>
+                        <Select
+                            value={selectedClassId}
+                            onValueChange={(value) => {
+                                setSelectedClassId(value);
+                                setSearchQuery('');
+                            }}
+                            disabled={loadingData || classes.length === 0}
+                        >
+                            <SelectTrigger id="class-select" aria-label="Pilih kelas perwalian">
+                                <SelectValue placeholder="Pilih kelas..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {classes.map((cls) => (
+                                    <SelectItem key={cls.rombongan_belajar_id} value={cls.rombongan_belajar_id} className="text-xs">
+                                        {cls.nm_kelas}
+                                    </SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                        <Label htmlFor="search-siswa" className="text-xs font-medium text-foreground/80">
+                            Cari Siswa
+                        </Label>
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/80" aria-hidden="true" />
+                            <Input
+                                id="search-siswa"
+                                placeholder="Cari nama atau NISN..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className="pl-8 text-xs"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                        <Label htmlFor="limit-select" className="text-xs font-medium text-foreground/80">
+                            Tampilkan Peringkat
+                        </Label>
+                        <Select value={limitFilter} onValueChange={(v) => setLimitFilter(v as typeof limitFilter)}>
+                            <SelectTrigger id="limit-select" aria-label="Batas peringkat">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all" className="text-xs">Semua siswa</SelectItem>
+                                <SelectItem value="3" className="text-xs">3 besar</SelectItem>
+                                <SelectItem value="5" className="text-xs">5 besar</SelectItem>
+                                <SelectItem value="10" className="text-xs">10 besar</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                </div>
+            </div>
+
+            {/* Ringkasan metrik */}
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <User className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Total Siswa</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums">{rankingData.length}</p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <Star className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Rerata Tertinggi</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums text-primary">
+                            {rankingData.length > 0 ? rankingData[0].average.toFixed(2) : '-'}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <Trophy className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Peringkat 1</p>
+                        <p className="truncate text-xs font-semibold leading-tight">
+                            {rankingData.length > 0 ? rankingData[0].nm_siswa : '-'}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-md border border-foreground/30 bg-card px-3 py-2.5">
+                    <div className="rounded-md bg-muted p-1.5">
+                        <Medal className="h-3.5 w-3.5 text-foreground/80" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                        <p className="text-[11px] font-medium text-foreground/80">Rerata Kelas</p>
+                        <p className="text-lg font-semibold leading-tight tabular-nums">{classAverage}</p>
+                    </div>
+                </div>
+            </div>
+
+            {/* Tabel peringkat */}
+            <div className="w-full min-w-0 max-w-full overflow-hidden rounded-md border border-foreground/30 bg-card">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-foreground/30 bg-table-header px-3 py-2 text-table-header-foreground">
+                    <h2 className="text-sm font-semibold">
+                        Daftar Peringkat {selectedClassName}
+                    </h2>
+                    <p className="text-[11px] font-medium tabular-nums">
+                        {displayData.length} dari {rankingData.length} siswa
+                    </p>
+                </div>
+
+                <div className="p-3">
+                    <div className="max-h-[70vh] overflow-auto rounded-md border border-foreground/25">
+                        <Table className="border-collapse [&_tr]:border-foreground/25">
+                            <TableHeader className="sticky top-0 z-10 bg-table-header [&_th]:text-table-header-foreground">
+                                <TableRow className="hover:bg-transparent">
+                                    <TableHead className="sticky left-0 z-20 w-[62px] border-r border-foreground/25 bg-table-header text-center">
+                                        Rank
+                                    </TableHead>
+                                    <TableHead className="sticky left-[62px] z-20 min-w-[200px] border-r border-foreground/25 bg-table-header">
+                                        Nama Siswa
+                                    </TableHead>
+                                    <TableHead className="w-[112px] min-w-[112px] whitespace-nowrap border-r border-foreground/25 px-2 text-center">NISN</TableHead>
+
+                                    {subjects.map((sub) => (
+                                        <TableHead
+                                            key={sub.mata_pelajaran_id}
+                                            className="min-w-[52px] border-r border-foreground/25 px-1 text-center"
+                                            title={sub.nm_mapel}
+                                        >
+                                            <span>{sub.nm_ringkas || sub.nm_mapel.substring(0, 5)}</span>
                                         </TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border min-w-[200px] sticky left-[50px] z-[10] bg-muted/50 py-1 md:py-2 text-[11px]">
-                                            Nama Siswa
-                                        </TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center px-1 text-[11px]">
-                                            NISN
-                                        </TableHead>
-                                        
-                                        {/* Dynamic Subject Columns */}
-                                        {subjects.map((sub) => (
-                                            <TableHead 
-                                                key={sub.mata_pelajaran_id}
-                                                className="text-muted-foreground font-semibold border-r border-border text-center text-[11px] min-w-[50px] px-1"
-                                                title={sub.nm_mapel}
-                                            >
-                                                <div className="flex flex-col items-center leading-none">
-                                                    <span>{sub.nm_ringkas || sub.nm_mapel.substring(0, 4)}</span>
-                                                </div>
-                                            </TableHead>
-                                        ))}
-    
-                                        <TableHead className="text-muted-foreground font-semibold border-r border-border text-center bg-muted/50 min-w-[70px] text-[11px]">Total</TableHead>
-                                        <TableHead className="text-muted-foreground font-semibold border-border text-center bg-muted/50 min-w-[70px] text-[11px]">Rerata</TableHead>
-                                    </TableRow>
-                                </TableHeader>
+                                    ))}
+
+                                    <TableHead className="min-w-[68px] border-r border-foreground/25 bg-table-header text-center">Total</TableHead>
+                                    <TableHead className="min-w-[68px] border-r border-foreground/25 bg-table-header text-center">Rerata</TableHead>
+                                </TableRow>
+                            </TableHeader>
                             <TableBody>
                                 {loadingData ? (
                                     Array.from({ length: 10 }).map((_, i) => (
                                         <TableRow key={i}>
-                                            <TableCell className="sticky left-0 z-[1] bg-white"><Skeleton className="h-4 w-4 mx-auto" /></TableCell>
-                                            <TableCell className="sticky left-[60px] z-[1] bg-white"><Skeleton className="h-4 w-full" /></TableCell>
-                                            <TableCell><Skeleton className="h-4 w-12 mx-auto" /></TableCell>
+                                            <TableCell className="sticky left-0 z-[1] bg-card py-1.5 text-center">
+                                                <Skeleton className="mx-auto h-3 w-6" />
+                                            </TableCell>
+                                            <TableCell className="sticky left-[62px] z-[1] bg-card py-1.5">
+                                                <Skeleton className="h-3 w-full" />
+                                            </TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="mx-auto h-3 w-12" /></TableCell>
                                             {subjects.map((s) => (
-                                                <TableCell key={s.mata_pelajaran_id}><Skeleton className="h-4 w-8 mx-auto" /></TableCell>
+                                                <TableCell key={s.mata_pelajaran_id} className="py-1.5">
+                                                    <Skeleton className="mx-auto h-3 w-6" />
+                                                </TableCell>
                                             ))}
-                                            <TableCell><Skeleton className="h-4 w-10 mx-auto" /></TableCell>
-                                            <TableCell><Skeleton className="h-4 w-10 mx-auto" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="mx-auto h-3 w-8" /></TableCell>
+                                            <TableCell className="py-1.5"><Skeleton className="mx-auto h-3 w-8" /></TableCell>
                                         </TableRow>
                                     ))
-                                ) : rankingData.length === 0 ? (
+                                ) : displayData.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={subjects.length + 5} className="h-32 text-center text-muted-foreground">
-                                            {selectedClassId ? 'Tidak ada data siswa' : 'Silakan pilih kelas perwalian terlebih dahulu'}
+                                        <TableCell colSpan={subjects.length + 5} className="h-32 text-center text-xs font-medium text-foreground/80">
+                                            {!selectedClassId
+                                                ? 'Belum ada kelas perwalian pada semester aktif. Hubungi administrator sekolah untuk pendataan wali kelas.'
+                                                : rankingData.length === 0
+                                                    ? 'Belum ada nilai untuk kelas ini. Tunggu guru mapel mengisi nilai semester berjalan.'
+                                                    : 'Tidak ada siswa yang sesuai pencarian atau batas peringkat. Ubah filter untuk melihat semua siswa.'}
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    rankingData.map((item, index) => (
-                                        <TableRow 
-                                            key={item.peserta_didik_id} 
-                                            className={cn(
-"hover:bg-muted/50 transition-colors",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background/50'
-                                            )}
-                                        >
-                                            <TableCell className={cn(
-"text-center font-semibold border-r sticky left-0 z-[5] w-[50px] py-1.5 text-[11px]",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background'
-                                            )}>
-                                                <div className="flex items-center justify-center gap-1 text-foreground">
-                                                    {getRankIcon(item.rank)}
-                                                    <span className={cn(item.rank <= 3 ? "text-sm" : "text-[11px]")}>
-                                                        {item.rank}
-                                                    </span>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell className={cn(
-"font-medium text-foreground border-r sticky left-[50px] z-[5] min-w-[200px] py-1.5 text-[11px]",
-                                                index % 2 === 0 ? 'bg-white' : 'bg-background'
-                                            )}>
-                                                <span className="truncate block">{item.nm_siswa}</span>
-                                            </TableCell>
-                                            <TableCell className="text-center text-[11px] text-muted-foreground font-medium border-r border-border py-1.5">
-                                                {item.nisn || '-'}
-                                            </TableCell>
-                                            
-                                            {subjects.map((sub) => {
-                                                const val = item.grades[sub.mata_pelajaran_id];
-                                                return (
-                                                    <TableCell 
-                                                        key={sub.mata_pelajaran_id} 
-                                                        className={cn(
-"text-center border-r border-border text-[11px] py-1.5",
-                                                            val && val < 75 ? "text-destructive font-semibold" : "text-foreground font-medium"
+                                    displayData.map((item) => {
+                                        const isTopThree = item.rank <= 3;
+                                        const isTied = tieGroups.has(item.rank);
+                                        return (
+                                            <TableRow
+                                                key={item.peserta_didik_id}
+                                                className={cn(
+                                                    'hover:bg-muted/50',
+                                                    isTopThree && 'bg-muted/40'
+                                                )}
+                                            >
+                                                <TableCell
+                                                    className={cn(
+                                                        'sticky left-0 z-[5] w-[62px] border-r border-foreground/25 bg-card px-1 py-1.5 text-center',
+                                                        isTopThree && 'shadow-[inset_3px_0_0_hsl(var(--primary))]'
+                                                    )}
+                                                >
+                                                    <div className="flex flex-col items-center justify-center gap-0.5">
+                                                        <div className="flex items-center justify-center gap-1">
+                                                            {getRankIcon(item.rank)}
+                                                            <span className={cn('tabular-nums', isTopThree ? 'text-xs font-semibold' : 'text-[11px] text-foreground/80')}>
+                                                                {item.rank}
+                                                            </span>
+                                                        </div>
+                                                        {isTied && (
+                                                            <span className="rounded bg-accent px-1 py-0.5 text-[9px] font-semibold leading-none text-accent-foreground">
+                                                                Seri
+                                                            </span>
                                                         )}
+                                                    </div>
+                                                </TableCell>
+                                                <TableCell className="sticky left-[62px] z-[5] min-w-[200px] border-r border-foreground/25 bg-card px-3 py-1.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleCopyName(item.peserta_didik_id, item.nm_siswa)}
+                                                        title="Klik untuk salin nama"
+                                                        className="group/copy flex w-full items-center justify-between gap-1.5 text-left"
                                                     >
-                                                        {val ?? '-'}
-                                                    </TableCell>
-                                                );
-                                            })}
-    
-                                            <TableCell className="text-center font-semibold text-foreground border-r border-border bg-muted/50 py-1.5 text-[11px]">
-                                                {item.total}
-                                            </TableCell>
-                                            <TableCell className="text-center border-border bg-muted/40 py-1.5 text-[11px] font-semibold text-foreground">
-                                                {item.average}
-                                            </TableCell>
-                                        </TableRow>
-                                    ))
+                                                        <span className="max-w-[170px] truncate text-xs font-medium text-foreground">
+                                                            {item.nm_siswa}
+                                                        </span>
+                                                        {copiedId === item.peserta_didik_id ? (
+                                                            <Check className="h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
+                                                        ) : (
+                                                            <Copy className="h-3 w-3 shrink-0 text-foreground/80 opacity-0 transition-opacity group-hover/copy:opacity-100" aria-hidden="true" />
+                                                        )}
+                                                    </button>
+                                                </TableCell>
+                                                <TableCell className="whitespace-nowrap border-r border-foreground/25 px-2 py-1.5 text-center text-[11px] font-mono tabular-nums text-foreground/80">
+                                                    {item.nisn || '-'}
+                                                </TableCell>
+
+                                                {subjects.map((sub) => {
+                                                    const val = item.grades[sub.mata_pelajaran_id];
+                                                    return (
+                                                        <TableCell
+                                                            key={sub.mata_pelajaran_id}
+                                                            className={cn(
+                                                                'px-1 py-1.5 text-center text-[11px] tabular-nums',
+                                                                val !== undefined && val < 75 ? 'bg-destructive/10 font-medium text-destructive' : 'text-foreground'
+                                                            )}
+                                                        >
+                                                            {val ?? '-'}
+                                                        </TableCell>
+                                                    );
+                                                })}
+
+                                                <TableCell className="border-r border-foreground/25 px-2 py-1.5 text-center text-[11px] font-medium tabular-nums text-foreground/80">
+                                                    {item.total}
+                                                </TableCell>
+                                                <TableCell className="border-r border-foreground/25 px-2 py-1.5 text-center text-[11px] font-semibold tabular-nums text-foreground">
+                                                    {item.average.toFixed(2)}
+                                                </TableCell>
+                                            </TableRow>
+                                        );
+                                    })
                                 )}
                             </TableBody>
                         </Table>
                     </div>
-                </CardContent>
-            </Card>
+                </div>
+            </div>
 
-
-            
-            <div className="text-[11px] text-muted-foreground italic flex items-center gap-1.5 px-1">
-                <ChevronRight className="h-3 w-3" />
-                <span>Catatan: Kolom mata pelajaran menggunakan nama singkatan/pendek. Arahkan kursor ke judul kolom untuk melihat nama lengkap mata pelajaran.</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-foreground/80">
+                <p>
+                    Total dan rerata dihitung dari mata pelajaran yang sudah terisi. Nilai di bawah 75 ditandai merah.
+                </p>
+                <p>Arahkan kursor ke singkatan mapel untuk melihat nama lengkap.</p>
             </div>
         </div>
     );
