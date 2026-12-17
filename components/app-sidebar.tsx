@@ -17,7 +17,6 @@ import {
     RefreshCw,
     FileText,
     Table,
-    LogOut,
     ChevronRight,
     TrendingUp,
     Medal,
@@ -31,7 +30,6 @@ import { cn } from '@/lib/utils';
 import {
     Sidebar,
     SidebarContent,
-    SidebarFooter,
     SidebarGroup,
     SidebarGroupContent,
     SidebarGroupLabel,
@@ -48,9 +46,8 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
-import { getCurrentUser, removeCurrentUser } from '@/lib/auth-client';
+import { getCurrentUser } from '@/lib/auth-client';
 import type { User } from '@/lib/db';
 
 type SubMenuItem = {
@@ -233,11 +230,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         setOpenMenuTitle(activeParent ? activeParent.title : null);
     }, [pathname, filteredMenuItems]);
 
-    const handleLogout = () => {
-        removeCurrentUser();
-        router.push('/login');
-    };
-
     return (
         <Sidebar variant="sidebar" {...props}>
             <SidebarHeader className="flex h-14 items-center border-b px-6">
@@ -324,20 +316,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                     </SidebarGroupContent>
                 </SidebarGroup>
             </SidebarContent>
-
-            <SidebarFooter>
-                <Separator className="mb-2" />
-                <div className="px-3 py-2">
-                    <Button
-                        variant="outline"
-                        className="w-full justify-start"
-                        onClick={handleLogout}
-                    >
-                        <LogOut className="mr-2 h-4 w-4" />
-                        Logout
-                    </Button>
-                </div>
-            </SidebarFooter>
         </Sidebar>
     );
 }

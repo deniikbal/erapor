@@ -231,11 +231,28 @@ export async function GET(request: NextRequest) {
             const gradeCountResult = await sql`
                 SELECT COUNT(DISTINCT ak_this.peserta_didik_id) as count
                 FROM tabel_anggotakelas ak_this
-                JOIN tabel_anggotakelas ak_any ON ak_this.peserta_didik_id = ak_any.peserta_didik_id
-                JOIN tabel_nilaiakhir n ON ak_any.anggota_rombel_id = n.anggota_rombel_id
+                JOIN tabel_anggotakelas ak_any ON ak_any.peserta_didik_id = ak_this.peserta_didik_id
+                JOIN tabel_nilaiakhir n ON n.anggota_rombel_id = ak_any.anggota_rombel_id
                 WHERE ak_this.rombongan_belajar_id = ${rombongan_belajar_id}
                   AND n.mata_pelajaran_id = ${subject.mata_pelajaran_id}
                   AND n.semester_id = ${activeSemesterId}
+                  AND (
+                      ak_any.rombongan_belajar_id = ${rombongan_belajar_id}
+                      OR (
+                          NOT EXISTS (
+                              SELECT 1 FROM tabel_pembelajaran tp_main
+                              WHERE tp_main.semester_id = ${activeSemesterId}
+                                AND tp_main.mata_pelajaran_id = ${subject.mata_pelajaran_id}
+                                AND tp_main.rombongan_belajar_id = ${rombongan_belajar_id}
+                          )
+                          AND EXISTS (
+                              SELECT 1 FROM tabel_pembelajaran tp
+                              WHERE tp.semester_id = ${activeSemesterId}
+                                AND tp.mata_pelajaran_id = ${subject.mata_pelajaran_id}
+                                AND tp.rombongan_belajar_id = ak_any.rombongan_belajar_id
+                          )
+                      )
+                  )
             `;
             
             const descCountResult = await sql`
@@ -245,6 +262,23 @@ export async function GET(request: NextRequest) {
                 WHERE ak_this.rombongan_belajar_id = ${rombongan_belajar_id}
                   AND d.mata_pelajaran_id = ${subject.mata_pelajaran_id}
                   AND d.semester_id = ${activeSemesterId}
+                  AND (
+                      d.rombongan_belajar_id = ${rombongan_belajar_id}
+                      OR (
+                          NOT EXISTS (
+                              SELECT 1 FROM tabel_pembelajaran tp_main
+                              WHERE tp_main.semester_id = ${activeSemesterId}
+                                AND tp_main.mata_pelajaran_id = ${subject.mata_pelajaran_id}
+                                AND tp_main.rombongan_belajar_id = ${rombongan_belajar_id}
+                          )
+                          AND EXISTS (
+                              SELECT 1 FROM tabel_pembelajaran tp
+                              WHERE tp.semester_id = ${activeSemesterId}
+                                AND tp.mata_pelajaran_id = ${subject.mata_pelajaran_id}
+                                AND tp.rombongan_belajar_id = d.rombongan_belajar_id
+                          )
+                      )
+                  )
             `;
 
             return {

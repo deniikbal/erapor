@@ -404,6 +404,7 @@ export default function NilaiRaporPage() {
                 namaKepalaSekolah: sekolahData.sekolah?.nm_kepsek || 'Kepala Sekolah',
                 nipKepalaSekolah: sekolahData.sekolah?.nip_kepsek ? `NIP. ${sekolahData.sekolah.nip_kepsek}` : '',
                 statusKepsek: tanggalRaporData.data?.[0]?.status_kepsek || 'Kepala Sekolah',
+                namaSekolah: sekolahData.sekolah?.nama,
                 layout: marginSettings.ttd_layout || 'classic'
             };
 
@@ -723,6 +724,7 @@ export default function NilaiRaporPage() {
                         namaKepalaSekolah: sekolahData.sekolah?.nm_kepsek || 'Kepala Sekolah',
                         nipKepalaSekolah: sekolahData.sekolah?.nip_kepsek ? `NIP. ${sekolahData.sekolah.nip_kepsek}` : '',
                         statusKepsek: tanggalRaporData.data?.[0]?.status_kepsek || 'Kepala Sekolah',
+                namaSekolah: sekolahData.sekolah?.nama,
                         layout: marginSettings.ttd_layout || 'classic'
                     };
 

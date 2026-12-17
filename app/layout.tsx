@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/sonner';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://erapor.sman1bantarujeg.sch.id'),
   title: 'ERAP+ | Interface Modern untuk e-Rapor',
   description: 'ERAP+ (e-Rapor Plus) - Interface modern dan mudah untuk mengakses data e-Rapor sekolah. Portal pintar untuk guru dan admin.',
   openGraph: {

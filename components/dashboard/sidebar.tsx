@@ -6,7 +6,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Separator } from '@/components/ui/separator';
 import {
   Home,
   LayoutDashboard,
@@ -16,7 +15,6 @@ import {
   BarChart,
   Package,
   ShoppingCart,
-  LogOut,
   ChevronDown,
   ChevronRight,
   School,
@@ -31,7 +29,7 @@ import {
   Table,
   Activity,
 } from 'lucide-react';
-import { removeCurrentUser, getCurrentUser } from '@/lib/auth-client';
+import { getCurrentUser } from '@/lib/auth-client';
 import type { User } from '@/lib/db';
 
 type SubMenuItem = {
@@ -150,11 +148,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     );
   };
 
-  const handleLogout = () => {
-    removeCurrentUser();
-    router.push('/login');
-  };
-
   return (
     <div className="flex h-full flex-col gap-2 bg-background border-r">
       <div className="flex h-14 items-center border-b px-4 lg:h-16 lg:px-6">
@@ -225,13 +218,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           ))}
         </div>
       </ScrollArea>
-      <div className="mt-auto p-4">
-        <Separator className="mb-4" />
-        <Button variant="outline" className="w-full justify-start" onClick={handleLogout}>
-          <LogOut className="mr-2 h-4 w-4" />
-          Logout
-        </Button>
-      </div>
     </div>
   );
 }

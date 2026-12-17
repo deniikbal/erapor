@@ -31,11 +31,26 @@ export function Header() {
   }, []);
 
   const getInitials = (nama: string) => {
-    return nama
-      .split(' ')
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase();
+    const parts = nama.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'U';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  };
+
+  // 6 hue; rasio kontras teks putih >= 4.5:1
+  const AVATAR_COLORS = [
+    'hsl(190 72% 21%)',
+    'hsl(32 95% 32%)',
+    'hsl(145 75% 28%)',
+    'hsl(215 90% 42%)',
+    'hsl(275 70% 45%)',
+    'hsl(187 85% 30%)',
+  ];
+
+  const getAvatarColor = (nama: string) => {
+    let hash = 0;
+    for (let i = 0; i < nama.length; i++) hash = (hash * 31 + nama.charCodeAt(i)) >>> 0;
+    return AVATAR_COLORS[hash % AVATAR_COLORS.length];
   };
 
   const handleLogout = () => {
@@ -62,12 +77,19 @@ export function Header() {
 
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative w-8 rounded-full">
-            <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+          <Button variant="ghost" className="relative h-8 w-8 rounded-full p-0" aria-label="Menu akun">
+            <Avatar className="h-8 w-8 ring-2 ring-primary/20 transition-shadow hover:ring-primary/60">
+              <AvatarFallback
+                className="text-xs font-semibold text-primary-foreground"
+                style={{ backgroundColor: user ? getAvatarColor(user.nama) : undefined }}
+              >
                 {user ? getInitials(user.nama) : 'U'}
               </AvatarFallback>
             </Avatar>
+            <span
+              className="absolute bottom-0 right-0 h-2 w-2 rounded-full border border-card bg-primary"
+              aria-hidden="true"
+            />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56" align="end" forceMount>

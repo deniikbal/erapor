@@ -10,6 +10,7 @@ export interface SignatureData {
     namaKepalaSekolah?: string;
     nipKepalaSekolah?: string;
     statusKepsek?: string; // Dynamic label from database (e.g., 'Kepala Sekolah', 'Plt. Kepala Sekolah', etc.)
+    namaSekolah?: string; // Nama sekolah untuk label dinamis "Kepala <nama sekolah>"
     layout?: string; // 'classic' atau 'parallel'
 }
 
@@ -54,6 +55,9 @@ export async function generateSignatureSection(
     const signatureLineY = yPos + 25;
     const tempat = signatureData.tempat || 'Bantarujeg';
     const tanggal = signatureData.tanggal || '22 Desember 2025';
+    const statusKepsekLabel = signatureData.namaSekolah
+        ? `Kepala ${signatureData.namaSekolah}`
+        : (signatureData.statusKepsek || 'Kepala Sekolah');
 
     // Render classic mode elements (parent left, teacher right) only if NOT parallel
     if (layout !== 'parallel') {
@@ -96,9 +100,8 @@ export async function generateSignatureSection(
         await setDejaVuFont(doc, 'normal');
         doc.setFontSize(10);
         const labelY = yPos;
-        const statusKepsek = signatureData.statusKepsek || 'Kepala Sekolah';
         doc.text('Orang Tua Murid', leftMargin, labelY, { align: 'left' });
-        doc.text(statusKepsek, leftMargin + columnWidth, labelY, { align: 'left' });
+        doc.text(statusKepsekLabel, leftMargin + columnWidth, labelY, { align: 'left' });
         doc.text(`${tempat}, ${tanggal}`, leftMargin + (columnWidth * 2), labelY, { align: 'left' });
         doc.text('Wali Kelas', leftMargin + (columnWidth * 2), labelY + 5, { align: 'left' });
 
@@ -152,18 +155,23 @@ export async function generateSignatureSection(
         // Use center column for classic principal
         const col2X = leftMargin + columnWidth;
 
-        const statusKepsek = signatureData.statusKepsek || 'Kepala Sekolah';
-        doc.text(statusKepsek, col2X, kepsekY, { align: 'left' });
+        const labelKepsek = statusKepsekLabel;
+
+        const namaKepsek = signatureData.namaKepalaSekolah || 'Kepala Sekolah';
+        await setDejaVuFont(doc, 'bold');
+        const kepsekWidth = doc.getTextWidth(namaKepsek);
+        const kepsekCenterX = col2X + kepsekWidth / 2;
+
+        await setDejaVuFont(doc, 'normal');
+        doc.text(labelKepsek, kepsekCenterX, kepsekY, { align: 'center' });
 
         await setDejaVuFont(doc, 'bold');
-        const namaKepsek = signatureData.namaKepalaSekolah || 'Kepala Sekolah';
-        const kepsekWidth = doc.getTextWidth(namaKepsek);
         doc.text(namaKepsek, col2X, kepsekSignY, { align: 'left' });
         doc.line(col2X, kepsekSignY + 0.5, col2X + kepsekWidth, kepsekSignY + 0.5);
 
         await setDejaVuFont(doc, 'normal');
         const nipKepsek = signatureData.nipKepalaSekolah || '';
-        doc.text(nipKepsek, col2X, kepsekSignY + 5, { align: 'left' });
+        doc.text(nipKepsek, col2X + kepsekWidth / 2, kepsekSignY + 5, { align: 'center' });
 
         return kepsekSignY + 10;
     }
