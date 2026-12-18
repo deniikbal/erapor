@@ -29,6 +29,21 @@ function detectPeminatan(nm_kelas: string): string | null {
     return null;
 }
 
+const mapelPilihanByPeminatan: Record<string, string[]> = {
+    MIPA: ['MATEMATIKA TINGKAT LANJUT', 'BIOLOGI', 'FISIKA', 'KIMIA'],
+    IPS: ['GEOGRAFI', 'SEJARAH TINGKAT LANJUT', 'SOSIOLOGI', 'EKONOMI'],
+    GBIM: ['GEOGRAFI', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+    SBIM: ['SEJARAH', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+    EBIM: ['EKONOMI', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+};
+
+function isMapelPilihanAllowed(nm_mapel: string | null | undefined, peminatan: string | null): boolean {
+    if (!peminatan) return true;
+    const daftar = mapelPilihanByPeminatan[peminatan] || [];
+    const nama = (nm_mapel || '').toUpperCase();
+    return daftar.some((mapel) => nama.includes(mapel));
+}
+
 /**
  * Format nama kelompok berdasarkan klp_id (replikasi dari mapel-kelompok/route.ts)
  */
@@ -42,6 +57,7 @@ function formatNamaKelompok(klpId: number, namaKelompok?: string | null): string
 interface BatchStudentInput {
     peserta_didik_id: string;
     tingkat: string;
+    nm_kelas?: string;
 }
 
 /**
@@ -76,7 +92,12 @@ export async function POST(request: NextRequest) {
         const students: BatchStudentInput[] = body.students.map((s: any) => ({
             peserta_didik_id: String(s.peserta_didik_id),
             tingkat: String(s.tingkat || '10'),
+            nm_kelas: s.nm_kelas ? String(s.nm_kelas) : undefined,
         }));
+        const requestedKelas = new Map<string, string>();
+        for (const s of students) {
+            if (s.nm_kelas) requestedKelas.set(s.peserta_didik_id, s.nm_kelas);
+        }
 
         // De-dup student ids (safety)
         const studentIds = Array.from(new Set(students.map(s => s.peserta_didik_id)));
@@ -241,19 +262,23 @@ export async function POST(request: NextRequest) {
             }
         }
 
-        // 7. Batch query ekstrakurikuler
+        // 7. Batch query ekstrakurikuler (dedupe: satu siswa bisa punya >1 baris untuk ekskul yang sama)
         const ekstraBatch = await retryQuery(async () => sql`
-            SELECT
-                ne.peserta_didik_id,
-                re.nm_ekskul as nama_ekstra,
-                ne.nilai_ekstra,
-                ne.deskripsi
-            FROM tabel_nilai_ekstra ne
-            LEFT JOIN refekstra_kurikuler re ON ne.id_ekskul_baru = re.id_ekskul
-            WHERE ne.peserta_didik_id = ANY(${studentIds})
-              AND ne.semester_id = ${semesterId}
-              AND ne.deskripsi IS NOT NULL
-            ORDER BY ne.peserta_didik_id, re.nm_ekskul
+            SELECT peserta_didik_id, nama_ekstra, nilai_ekstra, deskripsi
+            FROM (
+                SELECT DISTINCT ON (ne.peserta_didik_id, ne.id_ekskul_baru)
+                    ne.peserta_didik_id,
+                    re.nm_ekskul as nama_ekstra,
+                    ne.nilai_ekstra,
+                    ne.deskripsi
+                FROM tabel_nilai_ekstra ne
+                LEFT JOIN refekstra_kurikuler re ON ne.id_ekskul_baru = re.id_ekskul
+                WHERE ne.peserta_didik_id = ANY(${studentIds})
+                  AND ne.semester_id = ${semesterId}
+                  AND ne.deskripsi IS NOT NULL
+                ORDER BY ne.peserta_didik_id, ne.id_ekskul_baru, ne.kd_nilai_ekstra
+            ) AS unik
+            ORDER BY peserta_didik_id, nama_ekstra
         `);
         const ekstraMapByStudent = new Map<string, any[]>();
         for (const e of ekstraBatch) {
@@ -324,11 +349,17 @@ export async function POST(request: NextRequest) {
                 const mapelRows = mapelByTingkat.get(tingkat) || [];
                 const nilaiMap = nilaiMapByStudent.get(peserta_didik_id) || new Map();
                 const deskripsiMap = deskripsiMapByStudent.get(peserta_didik_id) || new Map();
+                const siswaInfo = siswaInfoMap.get(peserta_didik_id);
+                const kelasName = requestedKelas.get(peserta_didik_id) || siswaInfo?.nm_kelas || '';
+                const peminatan = detectPeminatan(kelasName);
 
                 // Group by kelompok (logika identik dengan mapel-kelompok/route.ts)
                 const kelompokMap = new Map<number, any>();
                 for (const mapel of mapelRows) {
                     const klpId = Number(mapel.klp_mpl);
+                    if (klpId === 2 && !isMapelPilihanAllowed(mapel.nm_lokal, peminatan)) {
+                        continue;
+                    }
                     const kelompokName = formatNamaKelompok(klpId, mapel.nama_kelompok);
 
                     if (!kelompokMap.has(klpId)) {
@@ -376,19 +407,14 @@ export async function POST(request: NextRequest) {
                 // Filter kelompok kosong
                 const finalKelompokData = kelompokData.filter(k => k.mapels.length > 0);
 
-                const siswaInfo = siswaInfoMap.get(peserta_didik_id);
-                const peminatan = siswaInfo
-                    ? (detectPeminatan(siswaInfo.nm_kelas) || 'Belum ada peminatan (Kelas X)')
-                    : 'Belum ada peminatan (Kelas X)';
-
                 resultMap[peserta_didik_id] = {
                     mapel: {
                         // Field tambahan untuk konsistensi dengan response lama (tidak dipakai renderer, tapi ada)
                         success: true,
                         peserta_didik_id,
                         nama_siswa: siswaInfo?.nm_siswa || '',
-                        nm_kelas: siswaInfo?.nm_kelas || '',
-                        peminatan,
+                        nm_kelas: kelasName,
+                        peminatan: peminatan || 'Belum ada peminatan (Kelas X)',
                         tingkat,
                         total_kelompok: finalKelompokData.length,
                         total_mapel: finalKelompokData.reduce((sum, k) => sum + k.mapels.length, 0),

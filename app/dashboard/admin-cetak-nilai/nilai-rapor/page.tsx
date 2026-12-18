@@ -241,7 +241,7 @@ export default function AdminNilaiRaporPage() {
                 guruRes
             ] = await Promise.all([
                 fetch('/api/sekolah'),
-                fetch(`/api/nilai/mapel-kelompok?peserta_didik_id=${siswa.peserta_didik_id}&tingkat=${siswa.tingkat_pendidikan_id || '10'}`),
+                fetch(`/api/nilai/mapel-kelompok?peserta_didik_id=${siswa.peserta_didik_id}&tingkat=${siswa.tingkat_pendidikan_id || '10'}&nm_kelas=${encodeURIComponent(siswa.nm_kelas || '')}`),
                 fetch(`/api/kehadiran?peserta_didik_id=${siswa.peserta_didik_id}`),
                 fetch(`/api/catatan-wali?peserta_didik_id=${siswa.peserta_didik_id}&semester_id=${activeSemester?.semester_id}`),
                 fetch(`/api/kenaikan?peserta_didik_id=${siswa.peserta_didik_id}&semester_id=${activeSemester?.semester_id}`),
@@ -535,6 +535,7 @@ export default function AdminNilaiRaporPage() {
                         students: siswaList.map(s => ({
                             peserta_didik_id: s.peserta_didik_id,
                             tingkat: s.tingkat_pendidikan_id || '10',
+                            nm_kelas: s.nm_kelas || '',
                         })),
                         semester_id: activeSemester?.semester_id,
                     }),
@@ -602,7 +603,7 @@ export default function AdminNilaiRaporPage() {
                         kenaikanData = studentData.kenaikan || { kenaikan: null, tingkat: null };
                     } else {
                         const [mapelRes, kehadiranRes, catatanWaliRes, kenaikanRes] = await Promise.all([
-                            fetchWithRetry(`/api/nilai/mapel-kelompok?peserta_didik_id=${siswa.peserta_didik_id}&tingkat=${siswa.tingkat_pendidikan_id || '10'}`, undefined, 2, 500),
+                            fetchWithRetry(`/api/nilai/mapel-kelompok?peserta_didik_id=${siswa.peserta_didik_id}&tingkat=${siswa.tingkat_pendidikan_id || '10'}&nm_kelas=${encodeURIComponent(siswa.nm_kelas || '')}`, undefined, 2, 500),
                             fetchWithRetry(`/api/kehadiran?peserta_didik_id=${siswa.peserta_didik_id}`, undefined, 2, 500),
                             fetchWithRetry(`/api/catatan-wali?peserta_didik_id=${siswa.peserta_didik_id}&semester_id=${activeSemester?.semester_id}`, undefined, 2, 500),
                             fetchWithRetry(`/api/kenaikan?peserta_didik_id=${siswa.peserta_didik_id}&semester_id=${activeSemester?.semester_id}`, undefined, 2, 500),

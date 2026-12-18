@@ -33,6 +33,21 @@ function detectPeminatan(nm_kelas: string): string | null {
     return null; // Kelas X or unknown
 }
 
+const mapelPilihanByPeminatan: Record<string, string[]> = {
+    MIPA: ['MATEMATIKA TINGKAT LANJUT', 'BIOLOGI', 'FISIKA', 'KIMIA'],
+    IPS: ['GEOGRAFI', 'SEJARAH TINGKAT LANJUT', 'SOSIOLOGI', 'EKONOMI'],
+    GBIM: ['GEOGRAFI', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+    SBIM: ['SEJARAH', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+    EBIM: ['EKONOMI', 'BIOLOGI', 'BAHASA INGGRIS', 'MATEMATIKA'],
+};
+
+function isMapelPilihanAllowed(nm_mapel: string | null | undefined, peminatan: string | null): boolean {
+    if (!peminatan) return true;
+    const daftar = mapelPilihanByPeminatan[peminatan] || [];
+    const nama = (nm_mapel || '').toUpperCase();
+    return daftar.some((mapel) => nama.includes(mapel));
+}
+
 
 export async function GET(request: NextRequest) {
     try {
@@ -40,6 +55,7 @@ export async function GET(request: NextRequest) {
         const peserta_didik_id = searchParams.get('peserta_didik_id');
         const tingkat = searchParams.get('tingkat') || '10'; // Default kelas X
         const kurikulum_id = searchParams.get('kurikulum_id') || '10311'; // Kurikulum Merdeka
+        const nmKelasParam = searchParams.get('nm_kelas');
 
         if (!peserta_didik_id) {
             return NextResponse.json(
@@ -79,7 +95,8 @@ export async function GET(request: NextRequest) {
         }
 
         const siswa = siswaKelas[0];
-        const peminatan = detectPeminatan(siswa.nm_kelas || '');
+        const kelasName = nmKelasParam || siswa.nm_kelas || '';
+        const peminatan = detectPeminatan(kelasName);
 
         // Get mata pelajaran dengan kelompok untuk tingkat tertentu
         // Relaxing kurikulum filter to be more inclusive if needed
@@ -104,6 +121,9 @@ export async function GET(request: NextRequest) {
 
         mapelData.forEach((mapel) => {
             const klpId = Number(mapel.klp_mpl);
+            if (klpId === 2 && !isMapelPilihanAllowed(mapel.nm_lokal, peminatan)) {
+                return;
+            }
             let kelompokName = '';
 
             if (klpId === 1) {
@@ -221,18 +241,22 @@ export async function GET(request: NextRequest) {
 
         const kokurikulerDeskripsi = kokurikuler.length > 0 ? kokurikuler[0].deskripsi : null;
 
-        // Fetch ekstrakurikuler data
+        // Fetch ekstrakurikuler data (dedupe: satu siswa bisa punya >1 baris untuk ekskul yang sama)
         const ekstrakurikuler = await sql`
-            SELECT 
-                re.nm_ekskul as nama_ekstra,
-                ne.nilai_ekstra,
-                ne.deskripsi
-            FROM tabel_nilai_ekstra ne
-            LEFT JOIN refekstra_kurikuler re ON ne.id_ekskul_baru = re.id_ekskul
-            WHERE ne.peserta_didik_id = ${peserta_didik_id}
-              AND ne.semester_id = ${activeSemesterId}
-              AND ne.deskripsi IS NOT NULL
-            ORDER BY re.nm_ekskul
+            SELECT nama_ekstra, nilai_ekstra, deskripsi
+            FROM (
+                SELECT DISTINCT ON (ne.id_ekskul_baru)
+                    re.nm_ekskul as nama_ekstra,
+                    ne.nilai_ekstra,
+                    ne.deskripsi
+                FROM tabel_nilai_ekstra ne
+                LEFT JOIN refekstra_kurikuler re ON ne.id_ekskul_baru = re.id_ekskul
+                WHERE ne.peserta_didik_id = ${peserta_didik_id}
+                  AND ne.semester_id = ${activeSemesterId}
+                  AND ne.deskripsi IS NOT NULL
+                ORDER BY ne.id_ekskul_baru, ne.kd_nilai_ekstra
+            ) AS unik
+            ORDER BY nama_ekstra
         `;
 
         const ekstraList = ekstrakurikuler.map(ek => ({
@@ -245,7 +269,7 @@ export async function GET(request: NextRequest) {
             success: true,
             peserta_didik_id,
             nama_siswa: siswa.nm_siswa,
-            nm_kelas: siswa.nm_kelas,
+            nm_kelas: kelasName,
             peminatan: peminatan || 'Belum ada peminatan (Kelas X)',
             tingkat,
             total_kelompok: finalKelompokData.length,
