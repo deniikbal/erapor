@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, useMemo } from 'react';
+import { Button } from '@/components/ui/button';
 import {
     Table,
     TableBody,
@@ -20,8 +21,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { getCurrentUser } from '@/lib/auth-client';
-import { Trophy, Medal, Star, User, AlertCircle, Search, Copy, Check } from 'lucide-react';
+import { Trophy, Medal, Star, User, AlertCircle, Search, Copy, Check, Printer, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { preloadPdfGenerator, usePdfGeneratorPreload } from '@/hooks/usePdfGenerator';
+import { formatNamaDenganGelar } from '@/lib/pdf/nameFormatter';
+import { formatDate } from '@/lib/pdf/helpers';
 
 interface ClassInfo {
     rombongan_belajar_id: string;
@@ -47,6 +52,7 @@ interface RankingItem {
 }
 
 export default function PeringkatKelasPage() {
+    usePdfGeneratorPreload();
     const [user, setUser] = useState<any>(null);
     const [classes, setClasses] = useState<ClassInfo[]>([]);
     const [selectedClassId, setSelectedClassId] = useState<string>('');
@@ -57,6 +63,7 @@ export default function PeringkatKelasPage() {
     const [copiedId, setCopiedId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [loadingData, setLoadingData] = useState(false);
+    const [generatingPdf, setGeneratingPdf] = useState(false);
     const [error, setError] = useState('');
 
     const handleCopyName = useCallback(async (id: string, name: string) => {
@@ -193,6 +200,92 @@ export default function PeringkatKelasPage() {
         return null;
     };
 
+    const handleCetakPeringkat = async () => {
+        if (rankingData.length === 0 || !selectedClassId) {
+            toast.error('Belum ada data peringkat untuk dicetak');
+            return;
+        }
+
+        setGeneratingPdf(true);
+        try {
+            const { jsPDF, loadDejaVuFonts, generatePeringkatRaport } = await preloadPdfGenerator();
+            const [sekolahRes, semesterRes, tanggalRes, kelasRes, guruRes] = await Promise.all([
+                fetch('/api/sekolah'),
+                fetch('/api/semester/active'),
+                fetch('/api/tanggalrapor'),
+                fetch('/api/kelas'),
+                fetch('/api/guru'),
+            ]);
+            const [sekolahData, semesterData, tanggalData, kelasData, guruData] = await Promise.all([
+                sekolahRes.json(),
+                semesterRes.json(),
+                tanggalRes.json(),
+                kelasRes.json(),
+                guruRes.json(),
+            ]);
+
+            const kelasInfo = (kelasData.kelas || []).find(
+                (k: any) => k.rombongan_belajar_id === selectedClassId
+            );
+            let namaWaliKelas = kelasInfo?.nama_wali_kelas || user?.nama || 'Wali Kelas';
+            if (kelasInfo?.ptk_id) {
+                const guruInfo = (guruData.guru || []).find((g: any) => g.ptk_id === kelasInfo.ptk_id);
+                if (guruInfo) {
+                    namaWaliKelas = formatNamaDenganGelar(
+                        guruInfo.nama ?? kelasInfo.nama_wali_kelas ?? namaWaliKelas,
+                        guruInfo.gelar_depan,
+                        guruInfo.gelar_belakang
+                    );
+                } else if (kelasInfo?.gelar_depan || kelasInfo?.gelar_belakang) {
+                    namaWaliKelas = formatNamaDenganGelar(
+                        kelasInfo.nama_wali_kelas ?? namaWaliKelas,
+                        kelasInfo.gelar_depan,
+                        kelasInfo.gelar_belakang
+                    );
+                }
+            }
+
+            const tanggalRapor = tanggalData.data?.[0];
+            const doc = new jsPDF({ compress: true, floatPrecision: 2 });
+            await loadDejaVuFonts(doc);
+
+            await generatePeringkatRaport(doc, {
+                namaSekolah: sekolahData.sekolah?.nama || 'SMAN 1 BANTARUJEG',
+                alamatSekolah: sekolahData.sekolah?.alamat,
+                kelas: selectedClassName || '-',
+                semester: semesterData.data?.nama,
+                siswa: rankingData,
+                signature: {
+                    tempat: tanggalRapor?.tempat_ttd || 'Bantarujeg',
+                    tanggal: formatDate(tanggalRapor?.tanggal || new Date().toISOString()),
+                    namaWaliKelas,
+                    nipWaliKelas: kelasInfo?.nip_wali_kelas ? `NIP ${kelasInfo.nip_wali_kelas}` : '',
+                },
+            });
+
+            const blob = doc.output('blob');
+            const url = URL.createObjectURL(blob);
+            const fileName = `Peringkat_10_Besar_${(selectedClassName || 'Kelas').replace(/\s+/g, '_')}.pdf`;
+            const win = window.open(url, '_blank');
+            if (!win) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            setTimeout(() => URL.revokeObjectURL(url), 120000);
+            toast.success('Daftar peringkat 10 besar berhasil dibuat');
+        } catch (err) {
+            const errMsg = err instanceof Error ? err.message : String(err);
+            console.error('Error generating peringkat PDF:', err);
+            toast.error('Gagal membuat PDF peringkat: ' + errMsg);
+        } finally {
+            setGeneratingPdf(false);
+        }
+    };
+
     if (loading) {
         return (
             <div className="space-y-3 pb-4">
@@ -208,11 +301,28 @@ export default function PeringkatKelasPage() {
 
     return (
         <div className="min-w-0 max-w-full space-y-3 pb-4">
-            <div className="flex flex-col gap-1">
-                <h1 className="text-xl font-semibold">Peringkat Siswa</h1>
-                <p className="text-xs text-foreground/80">
-                    Peringkat dan sebaran nilai pengetahuan siswa per mata pelajaran di kelas perwalian.
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex flex-col gap-1">
+                    <h1 className="text-xl font-semibold">Peringkat Siswa</h1>
+                    <p className="text-xs text-foreground/80">
+                        Peringkat dan sebaran nilai pengetahuan siswa per mata pelajaran di kelas perwalian.
+                    </p>
+                </div>
+                <Button
+                    onClick={handleCetakPeringkat}
+                    disabled={generatingPdf || loadingData || rankingData.length === 0}
+                    variant="outline"
+                    size="sm"
+                    aria-label="Cetak PDF peringkat 10 besar"
+                    title="Cetak 10 besar (A4)"
+                >
+                    {generatingPdf ? (
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    ) : (
+                        <Printer className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span className="ml-1">Cetak 10 Besar</span>
+                </Button>
             </div>
 
             {error && (

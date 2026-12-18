@@ -22,6 +22,7 @@ export type PdfGeneratorModules = {
   generateNilaiRaporFooter: any;
   generateStudentHeaderInfo: any;
   generateSerahTerimaRaport: any;
+  generatePeringkatRaport: any;
   fetchWithRetry: any;
 };
 
@@ -54,6 +55,7 @@ export function preloadPdfGenerator(): Promise<PdfGeneratorModules> {
       footerMod,
       headerInfoMod,
       serahTerimaMod,
+      peringkatMod,
       fetchRetryMod,
     ] = await Promise.all([
       import('jspdf'),
@@ -70,6 +72,7 @@ export function preloadPdfGenerator(): Promise<PdfGeneratorModules> {
       import('@/lib/pdf/nilaiRaporFooter'),
       import('@/lib/pdf/studentHeaderInfo'),
       import('@/lib/pdf/serahTerimaRaport'),
+      import('@/lib/pdf/peringkatRaport'),
       import('@/lib/fetchRetryHelper'),
     ]);
 
@@ -99,6 +102,7 @@ export function preloadPdfGenerator(): Promise<PdfGeneratorModules> {
       generateNilaiRaporFooter: footerMod.generateNilaiRaporFooter,
       generateStudentHeaderInfo: headerInfoMod.generateStudentHeaderInfo,
       generateSerahTerimaRaport: serahTerimaMod.generateSerahTerimaRaport,
+      generatePeringkatRaport: peringkatMod.generatePeringkatRaport,
       fetchWithRetry: fetchRetryMod.fetchWithRetry,
     };
   })();
