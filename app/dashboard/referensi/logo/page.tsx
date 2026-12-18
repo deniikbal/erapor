@@ -16,6 +16,7 @@ import type { Logo } from '@/lib/db';
 import { Image as ImageIcon, Upload, Loader2, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import Image from 'next/image';
+import { clearKopSekolahCache } from '@/lib/pdf/kopSekolah';
 
 interface Sekolah {
   sekolah_id: string;
@@ -178,6 +179,7 @@ export default function DataLogoPage() {
       }
 
       toast.success('Logo berhasil diunggah');
+      clearKopSekolahCache();
 
       setFilePemda(null);
       setFileSek(null);

@@ -29,7 +29,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import type { Siswa, User } from '@/lib/db';
-import { Loader2, Download, DownloadCloud, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Loader2, Download, DownloadCloud, AlertCircle, ChevronLeft, ChevronRight, ClipboardList } from 'lucide-react';
 import { toast } from 'sonner';
 import { getCurrentUser } from '@/lib/auth-client';
 import { preloadPdfGenerator, usePdfGeneratorPreload } from '@/hooks/usePdfGenerator';
@@ -49,6 +49,7 @@ export default function NilaiRaporPage() {
     const [activeSemester, setActiveSemester] = useState<any>(null);
     const [generatingPdf, setGeneratingPdf] = useState<string | null>(null);
     const [generatingBulk, setGeneratingBulk] = useState(false);
+    const [generatingSerahTerima, setGeneratingSerahTerima] = useState(false);
     const [bulkProgress, setBulkProgress] = useState({ current: 0, total: 0, currentStudent: '' });
 
     // Margin settings state
@@ -794,6 +795,53 @@ export default function NilaiRaporPage() {
         }
     };
 
+    const handleGenerateSerahTerima = async () => {
+        const selectedClassData = availableClasses.find(k => k.rombongan_belajar_id === selectedClass);
+        const filteredSiswa = siswaList.filter(s => s.nm_kelas === selectedClassData?.nm_kelas);
+
+        if (filteredSiswa.length === 0) {
+            toast.error('Tidak ada siswa di kelas yang dipilih');
+            return;
+        }
+
+        setGeneratingSerahTerima(true);
+        try {
+            const { jsPDF, loadDejaVuFonts, generateSerahTerimaRaport } = await preloadPdfGenerator();
+            const sekolahRes = await fetch('/api/sekolah');
+            const sekolahData = await sekolahRes.json();
+
+            const doc = new jsPDF({ compress: true, floatPrecision: 2, format: [215, 330] });
+            await loadDejaVuFonts(doc);
+
+            const kelasName = selectedClassData?.nm_kelas || filteredSiswa[0]?.nm_kelas || '-';
+            await generateSerahTerimaRaport(doc, {
+                namaSekolah: sekolahData.sekolah?.nama || 'SMAN 1 BANTARUJEG',
+                alamatSekolah: sekolahData.sekolah?.alamat,
+                kelas: kelasName,
+                semester: activeSemester?.nama,
+                siswa: filteredSiswa,
+            }, marginSettings);
+
+            const fileName = `Daftar_Serah_Terima_Rapor_${kelasName.replace(/\s+/g, '_')}.pdf`;
+            const blob = doc.output('blob');
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            toast.success('Daftar serah terima rapor berhasil diunduh!');
+        } catch (err) {
+            const errS = String(err);
+            console.error('Error generating serah terima PDF:', err);
+            toast.error('Gagal membuat daftar serah terima: ' + errS);
+        } finally {
+            setGeneratingSerahTerima(false);
+        }
+    };
+
     if (loading) {
         return (
             <div className="space-y-3 pb-4">
@@ -948,6 +996,21 @@ export default function NilaiRaporPage() {
                     </div>
                     <div className="flex items-center gap-2">
                         <p className="text-[11px] font-medium tabular-nums">{siswaList.length} siswa</p>
+                        <Button
+                            onClick={handleGenerateSerahTerima}
+                            disabled={generatingBulk || generatingSerahTerima || siswaList.length === 0}
+                            variant="outline"
+                            size="sm"
+                            aria-label="Cetak daftar serah terima rapor"
+                            title="Daftar serah terima rapor"
+                        >
+                            {generatingSerahTerima ? (
+                                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                            ) : (
+                                <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                            )}
+                            <span className="ml-1 hidden sm:inline">Serah Terima</span>
+                        </Button>
                         <Button
                             onClick={handleOpenBulkModal}
                             disabled={generatingBulk || siswaList.length === 0}

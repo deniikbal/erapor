@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/command';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Siswa, User, MarginSettings, Kelas } from '@/lib/db';
-import { FileText, Settings as SettingsIcon, Loader2, Download, DownloadCloud, Check, ChevronsUpDown, ChevronLeft, ChevronRight, AlertCircle, Filter } from 'lucide-react';
+import { FileText, Settings as SettingsIcon, Loader2, Download, DownloadCloud, Check, ChevronsUpDown, ChevronLeft, ChevronRight, AlertCircle, Filter, ClipboardList } from 'lucide-react';
 import { toast } from 'sonner';
 import { getCurrentUser } from '@/lib/auth-client';
 import { preloadPdfGenerator, usePdfGeneratorPreload } from '@/hooks/usePdfGenerator';
@@ -48,6 +48,7 @@ export default function AdminNilaiRaporPage() {
     const [activeSemester, setActiveSemester] = useState<any>(null);
     const [generatingPdf, setGeneratingPdf] = useState<string | null>(null);
     const [generatingBulk, setGeneratingBulk] = useState(false);
+    const [generatingSerahTerima, setGeneratingSerahTerima] = useState(false);
     const [bulkProgress, setBulkProgress] = useState({ current: 0, total: 0, currentStudent: '' });
     const [openCombobox, setOpenCombobox] = useState(false);
 
@@ -424,6 +425,56 @@ export default function AdminNilaiRaporPage() {
             toast.error('Gagal generate PDF: ' + errMsg);
         } finally {
             setGeneratingPdf(null);
+        }
+    };
+
+    const handleGenerateSerahTerima = async () => {
+        if (!selectedKelas || siswaList.length === 0) {
+            toast.error('Pilih kelas yang memiliki siswa');
+            return;
+        }
+
+        setGeneratingSerahTerima(true);
+        try {
+            const { jsPDF, loadDejaVuFonts, generateSerahTerimaRaport } = await preloadPdfGenerator();
+            const sekolahRes = await fetch('/api/sekolah');
+            const sekolahData = await sekolahRes.json();
+
+            const doc = new jsPDF({ compress: true, floatPrecision: 2, format: [215, 330] });
+            await loadDejaVuFonts(doc);
+
+            const kelasName = siswaList[0]?.nm_kelas
+                || kelasList.find(k => k.rombongan_belajar_id === selectedKelas)?.nm_kelas
+                || '-';
+
+            await generateSerahTerimaRaport(doc, {
+                namaSekolah: sekolahData.sekolah?.nama || 'SMAN 1 BANTARUJEG',
+                alamatSekolah: sekolahData.sekolah?.alamat,
+                kelas: kelasName,
+                semester: activeSemester?.nama,
+                siswa: siswaList,
+            }, marginSettings);
+
+            const fileName = `Daftar_Serah_Terima_Rapor_${kelasName.replace(/\s+/g, '_')}.pdf`;
+            const blob = doc.output('blob');
+            const url = URL.createObjectURL(blob);
+            const win = window.open(url, '_blank');
+            if (!win) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+            setTimeout(() => URL.revokeObjectURL(url), 120000);
+            toast.success('Daftar serah terima rapor dibuka di tab baru');
+        } catch (err) {
+            const errMsg = err instanceof Error ? err.message : String(err);
+            console.error('Error generating serah terima PDF:', err);
+            toast.error('Gagal membuat daftar serah terima: ' + errMsg);
+        } finally {
+            setGeneratingSerahTerima(false);
         }
     };
 
@@ -898,18 +949,32 @@ export default function AdminNilaiRaporPage() {
 
                         {siswaList.length > 0 && (
                             <div className="flex flex-col items-end gap-1">
-                                <Button
-                                    onClick={handleGenerateBulkPDFs}
-                                    size="sm"
-                                    variant="outline"
-                                    disabled={generatingBulk || siswaList.length === 0}
-                                >
-                                    {generatingBulk ? (
-                                        <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat {bulkProgress.current}/{bulkProgress.total}</>
-                                    ) : (
-                                        <><DownloadCloud className="h-3.5 w-3.5" aria-hidden="true" /> Cetak PDF semua siswa</>
-                                    )}
-                                </Button>
+                                <div className="flex flex-wrap items-center justify-end gap-2">
+                                    <Button
+                                        onClick={handleGenerateSerahTerima}
+                                        size="sm"
+                                        variant="outline"
+                                        disabled={generatingBulk || generatingSerahTerima || siswaList.length === 0}
+                                    >
+                                        {generatingSerahTerima ? (
+                                            <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat...</>
+                                        ) : (
+                                            <><ClipboardList className="h-3.5 w-3.5" aria-hidden="true" /> Daftar Serah Terima</>
+                                        )}
+                                    </Button>
+                                    <Button
+                                        onClick={handleGenerateBulkPDFs}
+                                        size="sm"
+                                        variant="outline"
+                                        disabled={generatingBulk || generatingSerahTerima || siswaList.length === 0}
+                                    >
+                                        {generatingBulk ? (
+                                            <><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Membuat {bulkProgress.current}/{bulkProgress.total}</>
+                                        ) : (
+                                            <><DownloadCloud className="h-3.5 w-3.5" aria-hidden="true" /> Cetak PDF semua siswa</>
+                                        )}
+                                    </Button>
+                                </div>
                                 {generatingBulk && bulkProgress.total > 0 && (
                                     <span className="text-[11px] font-medium">
                                         {bulkProgress.currentStudent || 'Memulai...'}

@@ -1,5 +1,6 @@
 import type { jsPDF } from 'jspdf';
 import { setDejaVuFont } from './optimizedFontLoader';
+import { drawKopSekolah, getKopSekolahDataUrl } from './kopSekolah';
 
 interface StudentData {
     nm_siswa: string;
@@ -41,6 +42,11 @@ export async function generateNilaiRaporHeader(
 ): Promise<number> {
     const pageWidth = doc.internal.pageSize.getWidth();
     let yPos = margins.margin_top;
+
+    const kopSekolah = await getKopSekolahDataUrl();
+    if (kopSekolah) {
+        yPos = await drawKopSekolah(doc, kopSekolah, margins, yPos);
+    }
 
     // Set font untuk header
     await setDejaVuFont(doc, 'normal');
