@@ -288,7 +288,11 @@ async function syncForcedTable(localDb: Pool, neonDb: any, tableName: string, sc
         }
 
         // Get all data from local database
-        const localDataResult = await localDb.query(`SELECT * FROM "${schema}"."${tableName}"`);
+        // tabel_nilaiakhir punya baris duplikat di DB lokal; dedupe saat copy (ambil nilai_peng terkecil, sama dengan leger resmi)
+        const dedupeQuery = `SELECT DISTINCT ON (peserta_didik_id, mata_pelajaran_id, semester_id, anggota_rombel_id, id_minat, rapor_ke, semester) *
+            FROM "${schema}"."${tableName}"
+            ORDER BY peserta_didik_id, mata_pelajaran_id, semester_id, anggota_rombel_id, id_minat, rapor_ke, semester, nilai_peng ASC NULLS LAST, id_nilai_akhir`;
+        const localDataResult = await localDb.query(tableName === 'tabel_nilaiakhir' ? dedupeQuery : `SELECT * FROM "${schema}"."${tableName}"`);
         const localData = localDataResult.rows;
 
         if (localData.length === 0) {

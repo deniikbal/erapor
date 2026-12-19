@@ -181,7 +181,8 @@ export async function GET(request: NextRequest) {
                 ORDER BY 
                     ak.peserta_didik_id, 
                     n.mata_pelajaran_id, 
-                    k.jenis_rombel DESC NULLS LAST
+                    k.jenis_rombel DESC NULLS LAST,
+                    n.nilai_peng ASC NULLS LAST -- match official leger when tabel_nilaiakhir has duplicate rows
             `;
         });
 

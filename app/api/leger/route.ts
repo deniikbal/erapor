@@ -162,6 +162,7 @@ export async function GET(request: NextRequest) {
         // 4. Get All Grades for the Class
         // For Class XII with multi-enrollment: prioritize nilai from per-subject classes (jenis_rombel=16) over main class (jenis_rombel=1)
         // Use DISTINCT ON to get one grade per student per subject, ordered by jenis_rombel DESC
+        // Duplicates exist in tabel_nilaiakhir; nilai_peng ASC tie-breaker matches official e-Rapor leger
         const grades = await retryQuery(async () => {
             return await sql`
             SELECT DISTINCT ON (ak.peserta_didik_id, n.mata_pelajaran_id)
@@ -180,7 +181,8 @@ export async function GET(request: NextRequest) {
             ORDER BY 
                 ak.peserta_didik_id,
                 n.mata_pelajaran_id,
-                k.jenis_rombel DESC NULLS LAST
+                k.jenis_rombel DESC NULLS LAST,
+                n.nilai_peng ASC NULLS LAST -- tie-breaker: official leger takes the lower row when tabel_nilaiakhir has duplicates
         `;
         });
 
